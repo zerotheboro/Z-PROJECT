@@ -1,0 +1,991 @@
+{
+  "date": "2026-12-05",
+  "decision": "BLOCKED FOR PUBLIC RELEASE; EMULATOR ACCOUNTING VERIFIED",
+  "publicReleaseEnabled": false,
+  "automatedPaidInference": 0,
+  "accounting": {
+    "status": "PASS",
+    "emulator": "Existing Firestore 1.22.0 JAR on 127.0.0.1:18787; Java 21.0.13; demo-edulience-phase2a only",
+    "rootCause": "No Firestore process was listening and the temporary firebase-tools CLI installation is incomplete. Java and cached Emulator artifact work. No production fallback or project dependency reinstall was used.",
+    "checks": [
+      "Actual HTTP health 200",
+      "Five production-path transaction scenarios",
+      "Eight shared-credit/bridge scenarios",
+      "Concurrent global caps",
+      "Free/Premium allowances",
+      "Failed/unusable replies zero product credit",
+      "Durable replay after restart",
+      "Chat/Suggestion concurrency and UTC reset"
+    ],
+    "auth": "Synthetic verifier; not real Firebase Auth/browser acceptance",
+    "cleanup": "Only exact new synthetic documents removed. Verification-owned Java process stopped cleanly; port 18787 is not left as an unmanaged background dependency."
+  },
+  "ownerTesting": {
+    "available": true,
+    "reason": "active",
+    "attemptsUsed": 4,
+    "turnsRemaining": 6,
+    "reservedMicrousd": 20000,
+    "remainingReservationMicrousd": 30000,
+    "expiresAt": null,
+    "wallClockExpiration": "owner-removed",
+    "ownerMatchesApproved": true,
+    "quotaAdapterWritable": true,
+    "providerKeyPresent": true,
+    "publicReleaseConfigured": false,
+    "model": "gpt-6-luna",
+    "localBridgeFieldsPresent": true,
+    "paidCalls": 0,
+    "providerMetadata": "PASS: authenticated non-billing models.retrieve returned gpt-6-luna from https://api.openai.com/v1; maxRetries=0; no inference/records/trial issuance",
+    "liveQuotaBridge": "BLOCKED: unauthenticated capability URL returns 404. Route is absent or server-side bridge flag is disabled; remote config/source access is unavailable to distinguish these. Correct deployment/configuration is required, not a new architecture.",
+    "normalFrontend": "http://localhost:5173/#/training/profile; frontend and existing Chat health HTTP 200",
+    "signedInBrowser": "Awaiting owner confirmation; no browser credentials extracted",
+    "canAssertGenuineChatReady": false,
+    "sharedProductBalance": "Read-only signed-in balance not independently extracted; use existing UI. Provider grant remaining counts are not a fabricated product balance."
+  },
+  "modelAndCost": {
+    "model": "gpt-6-luna (existing alias, not switched)",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "reasoning": "none",
+    "serviceTier": "default",
+    "verifiedOn": "2026-12-05",
+    "officialSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "standardUSDPerMillionTokens": {
+      "input": 0.1,
+      "cachedInput": 0.01,
+      "cacheWrite": 0.125,
+      "output": 0.5
+    },
+    "historicalUsageEstimates": [
+      {
+        "inputTokens": 715,
+        "outputTokens": 93,
+        "estimatedUSD": 0.000118
+      },
+      {
+        "inputTokens": 1865,
+        "outputTokens": 129,
+        "estimatedUSD": 0.000251
+      },
+      {
+        "inputTokens": 1068,
+        "outputTokens": 73,
+        "estimatedUSD": 0.00014330000000000001
+      },
+      {
+        "inputTokens": 1745,
+        "outputTokens": 322,
+        "estimatedUSD": 0.0003355
+      }
+    ],
+    "typicalHistoricalRangeUSD": {
+      "min": 0.000118,
+      "max": 0.0003355
+    },
+    "caveat": "Repriced four existing receipts, not new inference or a billing statement. No assumed cache discount, tax or hosting cost included.",
+    "maximumTokens": {
+      "input": 4096,
+      "output": 800
+    },
+    "maximumStandardTokenCostUSD": 0.0008096,
+    "conservativeCacheWriteCostUSD": 0.000912
+  },
+  "allowances": {
+    "free": 3,
+    "premium": 10,
+    "premiumDeepWithinShared": 1,
+    "reset": "00:00 UTC",
+    "guests": "Chat denied",
+    "unchanged": true
+  },
+  "exposure": {
+    "publicChatNow": "No new public Chat dispatch authorized: public/provider release flags remain disabled/unset. No public spending caps approved or activated.",
+    "ownerLifetimeGrantUSD": 0.05,
+    "ownerAlreadyReservedUSD": 0.02,
+    "ownerRemainingReservationUSD": 0.03,
+    "ownerRemainingAttempts": 6,
+    "publicPerUser": "For reservation R, user daily cap U, attempt cap A and global remainder G: at most R * min(A, floor(U/R), floor(G/R)) reserved in a UTC day. Successful-response credits impose an additional limit, not a limit on failed provider attempts.",
+    "publicGlobalChat": "At most R*floor(G/R) reserved daily, where G is the approved global Chat cap. No value selected. Daily reset is not a lifetime budget.",
+    "combinedPlatform": "NO finite combined Chat+Suggestion dollar ceiling verified. Suggestion shares product credits but does not use the new Chat provider-spend counter; Deep uses gpt-6.1-sol, not Luna. Do not multiply credits by Luna cost and call it a platform cap.",
+    "recommendedSafeguards": [
+      "Keep current input/output ceilings, zero retries/fallbacks, durable reserve-before-dispatch, fail-closed incomplete outcomes and fresh pricing expiry.",
+      "Owner must approve reservation, per-user/global Chat daily budgets and attempt limits; values remain unconfigured.",
+      "Use the provider project's enforced hard spend limit, not only alerts, to cover both existing Suggestion and Chat; owner must verify the shared key's billed project. No provider billing settings changed.",
+      "Retain provider rate limits, billing alerts, restricted server-side key/model access, consent and the existing global public kill switch."
+    ],
+    "providerSpendLimitSource": "https://developers.openai.com/api/docs/guides/spend-limits"
+  },
+  "vulnerabilities": {
+    "productionTree": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 12,
+      "critical": 3,
+      "total": 24
+    },
+    "allDependencies": {
+      "info": 0,
+      "low": 1,
+      "moderate": 13,
+      "high": 22,
+      "critical": 3,
+      "total": 39
+    },
+    "countMeaning": "Affected package entries, not unique exploitable vulnerabilities. Installed local lock was audited; deployed Render lock parity is not verified.",
+    "changes": "No npm audit fix, dependency upgrade, package pin or lockfile mutation",
+    "findings": [
+      {
+        "name": "@firebase/firestore",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/@firebase/firestore",
+            "version": "4.17.2",
+            "chains": [
+              [
+                "firebase",
+                "@firebase/firestore"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase",
+          "version": "9.14.0",
+          "isSemVerMajor": true
+        },
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "@firebase/firestore-compat",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/@firebase/firestore-compat",
+            "version": "0.4.14",
+            "chains": [
+              [
+                "firebase",
+                "@firebase/firestore-compat"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase",
+          "version": "9.14.0",
+          "isSemVerMajor": true
+        },
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "@grpc/grpc-js",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/@grpc/grpc-js",
+            "version": "1.9.16",
+            "chains": [
+              [
+                "firebase",
+                "@firebase/firestore",
+                "@grpc/grpc-js"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "@grpc/grpc-js: In certain configurations, getAuthContext can return unauthorized certificates as though they were authorized",
+            "url": "https://github.com/advisories/GHSA-m9gg-hp2v-232j",
+            "range": "<1.13.6"
+          },
+          {
+            "title": "@grpc/grpc-js: The server transmits some error messages thrown by method handlers to the client in status messages",
+            "url": "https://github.com/advisories/GHSA-f596-whhp-79r4",
+            "range": "<1.13.6"
+          }
+        ],
+        "fixAvailable": {
+          "name": "firebase",
+          "version": "9.14.0",
+          "isSemVerMajor": true
+        },
+        "relevance": "Affected 1.9.16 belongs to client Firebase, not loaded by the server in the exact-path check. Review Firebase's Node usage separately; do not accept npm's suggested Firebase 9 downgrade."
+      },
+      {
+        "name": "body-parser",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/body-parser",
+            "version": "2.3.0",
+            "chains": [
+              [
+                "express",
+                "body-parser"
+              ]
+            ],
+            "loadedAtServerImport": true
+          }
+        ],
+        "advisories": [
+          {
+            "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+            "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+            "range": ">=2.0.0 <2.4.0"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "RELEASE BLOCKER: 2.3.0 is loaded by Express JSON parsers with default inflation. Confirmed compressed-body crash vector; target a tested 2.4.0+ patch before public release. Do not run broad audit fix --force."
+      },
+      {
+        "name": "cross-spawn",
+        "severity": "critical",
+        "installed": [
+          {
+            "path": "node_modules/cross-spawn",
+            "version": "7.0.6",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax",
+                "rimraf",
+                "glob",
+                "foreground-child",
+                "cross-spawn"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "cross-spawn: Command injection on Windows when spawning batch files",
+            "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "range": ">=7.0.0 <7.1.0"
+          },
+          {
+            "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+            "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+            "range": ">=7.0.4 <7.1.0"
+          },
+          {
+            "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+            "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+            "range": ">=7.0.0 <7.1.1"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "7.0.6 present through Firebase Admin optional Storage dependencies, not loaded in server import check. Windows batch-spawn vulnerability, not the Linux Render Chat request path. Target 7.1.0+ in separately tested dependency maintenance."
+      },
+      {
+        "name": "fast-xml-parser",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/fast-xml-parser",
+            "version": "5.11.1",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/storage",
+                "fast-xml-parser"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+            "url": "https://github.com/advisories/GHSA-474x-hrwr-fgx4",
+            "range": "<=5.11.2"
+          },
+          {
+            "title": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
+            "url": "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc",
+            "range": "<=5.12.0"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "firebase",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/firebase",
+            "version": "12.19.0",
+            "chains": [
+              [
+                "firebase"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": {
+          "name": "firebase",
+          "version": "9.14.0",
+          "isSemVerMajor": true
+        },
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "gaxios",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/@google-cloud/firestore-api/node_modules/gcp-metadata/node_modules/gaxios",
+            "version": "7.1.3",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax",
+                "google-auth-library",
+                "gcp-metadata",
+                "gaxios"
+              ]
+            ],
+            "loadedAtServerImport": true
+          },
+          {
+            "path": "node_modules/gaxios",
+            "version": "6.7.1",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/storage",
+                "gaxios"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "gcp-metadata",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/@google-cloud/firestore-api/node_modules/gcp-metadata",
+            "version": "8.1.4",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax",
+                "google-auth-library",
+                "gcp-metadata"
+              ]
+            ],
+            "loadedAtServerImport": true
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "glob",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/glob",
+            "version": "10.5.0",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax",
+                "rimraf",
+                "glob"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "range": ">=9.0.0 <13.0.7"
+          },
+          {
+            "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+            "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+            "range": "<=14.0.5"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "google-gax",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/@google-cloud/firestore-api/node_modules/google-gax",
+            "version": "5.0.8",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax"
+              ]
+            ],
+            "loadedAtServerImport": true
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "immutable",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/immutable",
+            "version": "5.1.4",
+            "chains": [
+              [
+                "sass",
+                "immutable"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "Immutable is vulnerable to Prototype Pollution",
+            "url": "https://github.com/advisories/GHSA-wf6x-7x77-mvgw",
+            "range": ">=5.0.0 <5.1.5"
+          },
+          {
+            "title": "Immutable: Hash-collision algorithmic complexity denial of service in Immutable.Map/Set",
+            "url": "https://github.com/advisories/GHSA-xvcm-6775-5m9r",
+            "range": ">=5.0.0-beta.1 <5.1.8"
+          },
+          {
+            "title": "Immutable.js `List` 32-bit trie overflow → unrecoverable DoS",
+            "url": "https://github.com/advisories/GHSA-v56q-mh7h-f735",
+            "range": ">=5.0.0-beta.1 <5.1.8"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Sass/build dependency, not Render request execution."
+      },
+      {
+        "name": "minimatch",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/glob/node_modules/minimatch",
+            "version": "9.0.9",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax",
+                "rimraf",
+                "glob",
+                "minimatch"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "range": ">=7.0.0 <11.0.1"
+          },
+          {
+            "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+            "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+            "range": ">=7.4.0 <=11.0.7"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "picomatch",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/micromatch/node_modules/picomatch",
+            "version": "2.3.1",
+            "chains": [
+              [
+                "sass",
+                "@parcel/watcher",
+                "micromatch",
+                "picomatch"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+            "url": "https://github.com/advisories/GHSA-3v7f-55p6-f55p",
+            "range": "<2.3.2"
+          },
+          {
+            "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+            "url": "https://github.com/advisories/GHSA-c2c7-rcm5-vvqj",
+            "range": "<2.3.2"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Sass/build dependency, not Render request execution."
+      },
+      {
+        "name": "proxy-addr",
+        "severity": "critical",
+        "installed": [
+          {
+            "path": "node_modules/proxy-addr",
+            "version": "2.0.7",
+            "chains": [
+              [
+                "express",
+                "proxy-addr"
+              ]
+            ],
+            "loadedAtServerImport": true
+          }
+        ],
+        "advisories": [
+          {
+            "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+            "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+            "range": ">=1.1.0 <2.0.8"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Loaded 2.0.7. Critical advisory requires malformed IPv4-mapped IPv6 trust-subnet configuration; server uses numeric trust proxy=1, so that particular condition is absent. Review a targeted 2.0.8+ update; preserve trusted Render hop configuration."
+      },
+      {
+        "name": "qs",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/qs",
+            "version": "6.15.3",
+            "chains": [
+              [
+                "express",
+                "qs"
+              ]
+            ],
+            "loadedAtServerImport": true
+          }
+        ],
+        "advisories": [
+          {
+            "title": "qs array-limit bypass via bracket-key comma parsing",
+            "url": "https://github.com/advisories/GHSA-x5fp-wj9c-mxmx",
+            "range": ">=6.14.2 <=6.15.3"
+          },
+          {
+            "title": "qs: Denial of Service via Attacker Controlled isBuffer",
+            "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+            "range": ">=2.2.5 <6.16.0"
+          },
+          {
+            "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+            "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+            "range": ">=6.7.0 <=6.16.0"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Loaded by Express, but default simple query parsing and JSON bodies do not use the advisory's comma stringify/custom isBuffer operations. Review targeted 6.16.1+ with Express compatibility before broadening parser options."
+      },
+      {
+        "name": "re2js",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/re2js",
+            "version": "2.8.6",
+            "chains": [
+              [
+                "firebase",
+                "@firebase/firestore",
+                "re2js"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "RE2JS: Quadratic-time denial of service in re2js lookbehind matching",
+            "url": "https://github.com/advisories/GHSA-gg6h-894w-4m9c",
+            "range": ">=2.2.0 <2.8.7"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "react-router",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/react-router",
+            "version": "7.9.6",
+            "chains": [
+              [
+                "react-router-dom",
+                "react-router"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "React Router vulnerable to XSS via Open Redirects",
+            "url": "https://github.com/advisories/GHSA-2w69-qvjg-hvjx",
+            "range": ">=7.0.0 <=7.11.0"
+          },
+          {
+            "title": "React Router's vendored turbo-stream v2 allows arbitrary constructor invocation via TYPE_ERROR deserialization leading to Unauth RCE",
+            "url": "https://github.com/advisories/GHSA-49rj-9fvp-4h2h",
+            "range": ">=7.0.0 <=7.14.1"
+          },
+          {
+            "title": "React Router vulnerable to XSS in unstable RSC redirect handling via javascript: redirect targets",
+            "url": "https://github.com/advisories/GHSA-8646-j5j9-6r62",
+            "range": ">=7.7.0 <7.13.2"
+          },
+          {
+            "title": "React Router vulnerable to DoS via unbounded path expansion in __manifest endpoint",
+            "url": "https://github.com/advisories/GHSA-8x6r-g9mw-2r78",
+            "range": ">=7.0.0 <7.15.0"
+          },
+          {
+            "title": "React Router vulnerable to Denial of Service via reflected user input in single-fetch",
+            "url": "https://github.com/advisories/GHSA-rxv8-25v2-qmq8",
+            "range": ">=7.0.0 <7.14.0"
+          },
+          {
+            "title": "React Router has CSRF issue in Action/Server Action Request Processing",
+            "url": "https://github.com/advisories/GHSA-h5cw-625j-3rxh",
+            "range": ">=7.0.0 <=7.11.0"
+          },
+          {
+            "title": "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+            "url": "https://github.com/advisories/GHSA-wrjc-x8rr-h8h6",
+            "range": ">=6.0.0 <7.18.0"
+          },
+          {
+            "title": "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+            "url": "https://github.com/advisories/GHSA-337j-9hxr-rhxg",
+            "range": ">=6.4.0 <7.18.0"
+          },
+          {
+            "title": "React Router: Unauthenticated Denial of Service via Inefficient Route Matching",
+            "url": "https://github.com/advisories/GHSA-chx6-hx7r-mcp5",
+            "range": ">=7.0.0 <7.18.0"
+          },
+          {
+            "title": "React Router's same-origin redirect with path starting // causes open redirect via protocol-relative URL reinterpretation",
+            "url": "https://github.com/advisories/GHSA-2j2x-hqr9-3h42",
+            "range": ">=7.0.0 <7.14.1"
+          },
+          {
+            "title": "React Router: Open redirect leading to XSS",
+            "url": "https://github.com/advisories/GHSA-jjmj-jmhj-qwj2",
+            "range": ">=7.9.6 <=7.12.0"
+          },
+          {
+            "title": "React Router has stored XSS via unescaped Location header in prerendered redirect HTML",
+            "url": "https://github.com/advisories/GHSA-f22v-gfqf-p8f3",
+            "range": ">=7.5.1 <7.13.2"
+          },
+          {
+            "title": "React Router SSR XSS in ScrollRestoration",
+            "url": "https://github.com/advisories/GHSA-8v8x-cx79-35w7",
+            "range": ">=7.0.0 <7.12.0"
+          },
+          {
+            "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+            "url": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f",
+            "range": ">=7.0.0 <7.18.5"
+          },
+          {
+            "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+            "url": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj",
+            "range": ">=7.0.0 <7.18.5"
+          },
+          {
+            "title": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
+            "url": "https://github.com/advisories/GHSA-7m2v-44vx-v55w",
+            "range": ">=6.4.0 <7.18.3"
+          },
+          {
+            "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+            "url": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87",
+            "range": ">=6.0.0 <7.18.3"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Frontend dependency; no React Router SSR server in the Render Chat path. Do not dismiss all browser advisories; requires a separate targeted frontend compatibility/security review."
+      },
+      {
+        "name": "react-router-dom",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/react-router-dom",
+            "version": "7.9.6",
+            "chains": [
+              [
+                "react-router-dom"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": true,
+        "relevance": "Frontend dependency; assess with react-router before frontend release."
+      },
+      {
+        "name": "rimraf",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/rimraf",
+            "version": "5.0.10",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/firestore",
+                "@google-cloud/firestore-api",
+                "google-gax",
+                "rimraf"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [],
+        "fixAvailable": true,
+        "relevance": "Transitive propagation or optional SDK/build dependency; see exact chain and parent advisory. No independent Chat exploit established."
+      },
+      {
+        "name": "source-map-js",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/source-map-js",
+            "version": "1.2.1",
+            "chains": [
+              [
+                "sass",
+                "source-map-js"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+            "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+            "range": ">=1.0.0 <1.2.2"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Sass/build dependency, not Render request execution."
+      },
+      {
+        "name": "uuid",
+        "severity": "moderate",
+        "installed": [
+          {
+            "path": "node_modules/uuid",
+            "version": "9.0.1",
+            "chains": [
+              [
+                "firebase-admin",
+                "@google-cloud/storage",
+                "gaxios",
+                "uuid"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+            "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+            "range": "<11.1.1"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Affected version is an optional Storage/gaxios path, not loaded for normal server imports; related moderate notices propagate through loaded google-gax/gcp-metadata. Review that exact UUID chain rather than replacing Firebase."
+      },
+      {
+        "name": "websocket-driver",
+        "severity": "critical",
+        "installed": [
+          {
+            "path": "node_modules/websocket-driver",
+            "version": "0.7.5",
+            "chains": [
+              [
+                "firebase",
+                "@firebase/database",
+                "faye-websocket",
+                "websocket-driver"
+              ],
+              [
+                "firebase-admin",
+                "@firebase/database-compat",
+                "@firebase/database",
+                "faye-websocket",
+                "websocket-driver"
+              ]
+            ],
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+            "url": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r",
+            "range": "<0.8.0"
+          },
+          {
+            "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+            "url": "https://github.com/advisories/GHSA-v36f-rjg3-3v46",
+            "range": "<0.8.0"
+          },
+          {
+            "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+            "url": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr",
+            "range": "<0.8.0"
+          },
+          {
+            "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+            "url": "https://github.com/advisories/GHSA-7487-9gcw-9w8w",
+            "range": "<0.8.1"
+          },
+          {
+            "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+            "url": "https://github.com/advisories/GHSA-v674-7268-hvqh",
+            "range": "<0.8.1"
+          },
+          {
+            "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+            "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
+            "range": "<0.8.2"
+          },
+          {
+            "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+            "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+            "range": "<0.8.3"
+          },
+          {
+            "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+            "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+            "range": "<0.8.3"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "0.7.5 in Firebase Realtime Database dependencies. Chat is HTTP and modular Auth/Firestore, not a websocket server; package not loaded in server import check. Not proof of a remotely exploitable Chat endpoint; update to 0.8.3+ when reviewing parent dependency chain."
+      },
+      {
+        "name": "zod",
+        "severity": "high",
+        "installed": [
+          {
+            "path": "node_modules/zod",
+            "version": "4.1.12",
+            "loadedAtServerImport": false
+          }
+        ],
+        "advisories": [
+          {
+            "title": "Zod can exhaust memory while validating oversized constrained collections",
+            "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+            "range": "<4.6.6"
+          }
+        ],
+        "fixAvailable": true,
+        "relevance": "Not imported by the manual Profile Chat response validation path; no attacker-sized Zod collections are validated there. Remains a lockfile maintenance issue."
+      }
+    ],
+    "publicBlocker": "Patch/test body-parser 2.4.0+ before public exposure; review the remaining exact parent chains and frontend risks without a broad/major forced upgrade."
+  },
+  "isolation": {
+    "codeCorrection": "src/pages/LearningProfilePage.tsx: development-only lazy import now excludes CumulativeLearningProfilePage/SyntheticProfilePreview chunks from production output. Existing local gates and student UI unchanged.",
+    "privateExperimentInRuntime": false,
+    "developmentPreviewAssetsInBuild": [],
+    "fiveAcademicQuestionDraftsActive": false,
+    "localV3ProductionV2GatesUnchanged": true,
+    "ownerAuthorizationAndExperimentSourceHashes": "Verified separately against prior manifests; no private records or secret values published"
+  },
+  "tests": {
+    "initialFocusedRun": {
+      "passed": 50,
+      "failed": 1
+    },
+    "receipt": ".local-experiment-state/final-release-focused-tests.json",
+    "correctedPageRerun": {
+      "passed": 3,
+      "failed": 0,
+      "receipt": ".local-experiment-state/final-release-page-tests.json"
+    },
+    "note": "Initial sole failure was a HEAD-confirmed stale dashboard-copy expectation. Updated only that assertion; the remaining 50 focused checks passed. Page rerun overlaps two earlier passing tests; totals are not additive.",
+    "currentStatus": "PASS after stale assertion correction"
+  },
+  "frontendTypecheck": "PASS",
+  "productionBuild": "PASS (existing chunk-size warning)",
+  "browserAcceptance": "NOT VERIFIED",
+  "releaseManifest": "review/PROFILE_CHAT_PUBLIC_RELEASE_MANIFEST.json",
+  "remainingBlockers": [
+    "Render owner bridge capability URL 404: deploy/configure the existing owner-only bridge after owner deployment approval. Four local fields are already present; preserve the current secret/grant.",
+    "Targeted production dependency security remediation, particularly body-parser's reachable compressed-body crash.",
+    "Owner-approved public reservation/attempt budgets and pricing expiry; verified provider project-wide hard spending configuration to include Suggestion.",
+    "Real signed-in owner capability/balance/browser acceptance and a later explicit public launch approval. No automatic paid test is needed or authorized here."
+  ],
+  "filesChangedThisTask": [
+    "src/pages/LearningProfilePage.tsx",
+    "src/pages/LearningProfilePage.test.tsx",
+    "review/PROFILE_CHAT_PUBLIC_RELEASE_MANIFEST.json",
+    "review/PROFILE_CHAT_FINAL_RELEASE_READINESS.json"
+  ],
+  "noDeploymentCommitPush": true
+}

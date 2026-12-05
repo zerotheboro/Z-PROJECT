@@ -8,7 +8,8 @@ import { localCumulativeProfileConfig } from "../services/localCumulativeProfile
 import { useManualTrainingHistory } from "../hooks/useManualTrainingHistory";
 import ProfileAssistantLayout from "../components/ProfileAssistantLayout";
 
-const LocalCumulativeProfilePage = lazy(() => import("./CumulativeLearningProfilePage"));
+const LocalCumulativeProfilePage = import.meta.env.DEV
+  ? lazy(() => import("./CumulativeLearningProfilePage")) : null;
 const DevelopmentStudyStrategy = import.meta.env.DEV ? lazy(() => import("../components/YourStudyStrategy")) : null;
 
 function LatestLearningProfilePage() {
@@ -42,7 +43,7 @@ function LatestLearningProfilePage() {
 export default function LearningProfilePage() {
   const location = useLocation();
   // Preserve the verified local-only cumulative gate and the latest-snapshot escape hatch.
-  if (localCumulativeProfileConfig() && new URLSearchParams(location.search).get("view") !== "latest") {
+  if (LocalCumulativeProfilePage && localCumulativeProfileConfig() && new URLSearchParams(location.search).get("view") !== "latest") {
     return <Suspense fallback={<div className="profile-workspace"><main className="cumulative-profile profile-state" id="cumulative-profile-main" tabIndex={-1}><p role="status">Loading recorded learning evidence...</p></main></div>}><LocalCumulativeProfilePage /></Suspense>;
   }
   return <LatestLearningProfilePage />;

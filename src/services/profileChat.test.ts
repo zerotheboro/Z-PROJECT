@@ -32,9 +32,9 @@ it("denies Firebase anonymous guests before sending an access or inference reque
   await expect(profileChatAccess("a", new AbortController().signal)).rejects.toThrow("authentication");
   expect(mocks.fetch).not.toHaveBeenCalled();
 });
-it("only opts in for explicit demo configuration, never the production frontend", () => {
+it("keeps explicit local testing separate from the production Recommendation backend", () => {
   expect(profileChatBase()).toBe("http://127.0.0.1:18084"); mocks.config = null; expect(profileChatBase()).toBeNull();
-  mocks.config = { apiBase: "http://127.0.0.1:18084" }; vi.stubEnv("PROD", true); expect(profileChatBase()).toBeNull();
+  mocks.config = { apiBase: "http://127.0.0.1:18084" }; vi.stubEnv("PROD", true); expect(profileChatBase()).toBe("https://z-project-ba3t.onrender.com");
   vi.stubEnv("PROD", false); vi.stubEnv("VITE_PROFILE_CHAT", ""); expect(profileChatBase()).toBeNull(); expect(mocks.fetch).not.toHaveBeenCalled();
 });
 it("can target a separate loopback chat process while leaving the Training API base unchanged", () => {
@@ -106,7 +106,7 @@ it("routes mock-only chat independently of Training/demo flags and refuses a liv
   mocks.fetch.mockResolvedValue({ ok: true, json: async () => ({ available: true, scope: "legacy-profile-only", acceptedEvidence: "not-enabled", conversationMode: "educational", profileState: { status: "withheld" }, transportMode: "live" }) });
   await expect(profileChatAccess("a", new AbortController().signal)).rejects.toThrow("Mock-only");
   expect(mocks.fetch.mock.calls[0][1].headers["X-Edulience-Chat-Mode"]).toBe("mock");
-  vi.stubEnv("PROD", true); expect(profileChatBase()).toBeNull();
+  vi.stubEnv("PROD", true); expect(profileChatBase()).toBe("https://z-project-ba3t.onrender.com");
 });
 it("withholds checkpoint metadata independently of inference mode and never presents a mocked response as genuine inference", async () => {
   vi.stubEnv("VITE_PROFILE_CHAT_RECORDS", "none");

@@ -39,6 +39,7 @@ import { METHOD_POOL } from "./methodPool.js";
 import { attachRecommendationHowTo, hasReviewedHowTo } from "./recommendationHowTo.js";
 import { createFirebaseProfileChatReader, createProfileChatService, localProfileChatEnabled } from "./profileChat.js";
 import { mountProfileChatQuotaBridge, readProfileChatQuotaBridgeConfig } from "./profileChatQuotaBridge.js";
+import { mountProductionProfileChat,profileChatProductionConfig as readProductionChatConfig } from "./profileChatProduction.js";
 import {
   createFirebaseTrainingQuotaManager,
   TrainingQuotaExceededError,
@@ -740,6 +741,9 @@ export function createRecommendationApp({
   profileChatConversationMode = "profile-only",
   profileChatMessageQuota,
   profileChatQuotaBridgeConfig = readProfileChatQuotaBridgeConfig(),
+  profileChatProductionConfig,
+  profileChatProductionReader,
+  profileChatProductionContext,
   openAIClient,
   verifyFirebaseToken = verifyFirebaseIdToken,
   aiRecommendationQuotaManager,
@@ -758,6 +762,7 @@ export function createRecommendationApp({
 } = {}) {
   const app = express();
   const client = openAIClient ?? createOpenAIClient();
+  const productionChatConfig=profileChatProductionConfig ?? (process.env.NODE_ENV==="production"?readProductionChatConfig():null);
   const aiRecommendationQuota =
     aiRecommendationQuotaManager
     ?? createFirebaseAIRecommendationQuotaManager({
@@ -858,7 +863,7 @@ export function createRecommendationApp({
     }
   );
   app.use(createFirebaseAuthMiddleware({
-    includeProjectId: Boolean(profileChatMessageQuota || profileChatQuotaBridgeConfig),
+    includeProjectId: Boolean(profileChatMessageQuota || profileChatQuotaBridgeConfig || productionChatConfig),
     verifyToken: verifyFirebaseToken,
     logger,
     now
@@ -906,7 +911,17 @@ export function createRecommendationApp({
       }
     }
   );
+  if(productionChatConfig)app.use("/api/profile-chat",express.json({limit:"32kb"}));
   app.use(express.json({ limit: profileChatConversationMode === "educational" ? "32kb" : "16kb" }));
+
+  if(productionChatConfig){
+    let readers;
+    const loadReaders=()=>readers??=import("./scripts/profile-chat-records.mjs").then(module=>({read:module.createOwnProfileRecordReader({normalProjectId:productionChatConfig.projectId,allowDemo:false,allowMissingOwnerDocument:true}),select:module.prepareLocalRecordContext}));
+    mountProductionProfileChat(app,{config:productionChatConfig,quota:aiRecommendationQuota,client,now,
+      readProfile:profileChatProductionReader??(async(...args)=>(await loadReaders()).read(...args)),
+      selectContext:profileChatProductionContext??(async(...args)=>{const context=(await loadReaders()).select(...args);return{...context,state:{...context.state,recordsShared:true}};}),
+      rateLimit:createTrainingRateLimitMiddleware({limit:30,windowMs:RECOMMEND_RATE_WINDOW_MS,now})});
+  }
 
   const chatQuota = profileChatMessageQuota ?? createSharedProfileChatQuota({ manager: aiRecommendationQuota });
   const profileChat = createProfileChatService({ client, model: AI_RECOMMENDATION_STANDARD_MODEL, enabled: profileChatEnabled,

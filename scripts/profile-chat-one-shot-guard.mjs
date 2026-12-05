@@ -5,6 +5,8 @@ import { mkdir, open } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { PROFILE_CHAT_RUN_ID } from "../test-support/profileChatOneShotFixture.mjs";
+import {profileChatWireRequest as oneShotWireRequest,profileChatTokenCountRequest as oneShotCountRequest} from "../profileChatProviderRequest.js";
+export {oneShotWireRequest,oneShotCountRequest};
 
 export const ONE_SHOT_LIMITS = Object.freeze({ inputTokens: 4096, outputTokens: 800, reservationMicrousd: 10000, attempts: 1, timeoutMs: 15000 });
 export const REVISED_PROFILE_CHAT_RUN_ID = "edulience-profile-chat-live-2026-11-17-02";
@@ -24,20 +26,6 @@ export function assertOneShotApproval(preview, approval, now = Date.now()) {
     preview.limits.inputTokens !== ONE_SHOT_LIMITS.inputTokens || preview.limits.outputTokens !== ONE_SHOT_LIMITS.outputTokens ||
     preview.limits.reservationMicrousd !== ONE_SHOT_LIMITS.reservationMicrousd || preview.limits.attempts !== ONE_SHOT_LIMITS.attempts ||
     preview.limits.timeoutMs !== ONE_SHOT_LIMITS.timeoutMs) throw new Error("Exact request and reservation are not owner-approved");
-}
-
-export function oneShotWireRequest(backendRequest) {
-  const allowed = ["model", "instructions", "input", "store", "max_output_tokens", "text"];
-  if (Object.keys(backendRequest).some(k => !allowed.includes(k)) || backendRequest.model !== "gpt-6-luna" || backendRequest.store !== false ||
-    backendRequest.max_output_tokens !== ONE_SHOT_LIMITS.outputTokens || typeof backendRequest.instructions !== "string" || typeof backendRequest.input !== "string")
-    throw new Error("Unreviewed backend request");
-  // Luna does not support the legacy in_memory retention value. With explicit
-  // mode and no breakpoints in this string-only request, no prompt cache is used.
-  return { ...structuredClone(backendRequest), reasoning: { effort: "none" }, service_tier: "default", prompt_cache_options: { mode: "explicit" },
-    tools: [], tool_choice: "none", parallel_tool_calls: false, stream: false, background: false, truncation: "disabled" };
-}
-export function oneShotCountRequest(wire) {
-  return Object.fromEntries(["model", "instructions", "input", "text", "reasoning", "tools", "tool_choice", "parallel_tool_calls", "truncation"].map(k => [k, structuredClone(wire[k])]));
 }
 
 /** Crash-safe single-host exclusive claim. Never deleted/refunded on any exit.

@@ -5,7 +5,7 @@ import type { ProfileAssistantContext, ProfileChatConnector, ProfileAnswerKind, 
 import { profileSourceCitations, profileSessionElementId } from "../services/profileChatSources";
 import ProfileChatAnswer from "./ProfileChatAnswer";
 import { ProfileIcon } from "./ProfileVisuals";
-import { localProfileChatConnector, profileChatSessionAccess, profileChatBase, educationalProfileChat, mockProfileChat, profileChatRecordsWithheld, ProfileChatConnectionError, ProfileRecordContextError, ProfileChatRequestError, getProfileChatRecordContext, fact } from "../services/profileChat";
+import { localProfileChatConnector, profileChatSessionAccess, profileChatBase, educationalProfileChat, mockProfileChat, productionProfileChat, profileChatRecordsWithheld, ProfileChatConnectionError, ProfileRecordContextError, ProfileChatRequestError, getProfileChatRecordContext, fact } from "../services/profileChat";
 import type { ProfileChatSession, ProfileRecordContext } from "../services/profileChat";
 import { useProfileChatResize } from "../hooks/useProfileChatResize";
 import { auth } from "../firebase";
@@ -48,9 +48,10 @@ export default function ProfileAssistantLayout({ context, connector, children }:
   const educational = educationalProfileChat();
   const sessionState = session?.context === connectionContext ? session.value : null;
   const trialLive = mockProfileChat() && sessionState?.mode === "live";
+  const production = productionProfileChat(),liveRecords = production || trialLive;
   const mock = mockProfileChat() && !trialLive;
   const recordsWithheld = profileChatRecordsWithheld();
-  const useRecords = mockProfileChat() && local && !connector && Boolean(context.ownerUid && auth.currentUser?.uid === context.ownerUid && !auth.currentUser.isAnonymous);
+  const useRecords = (mockProfileChat() || production && (sessionState?.publicRelease===true||sessionState?.ownerAcceptance===true)) && local && !connector && Boolean(context.ownerUid && auth.currentUser?.uid === context.ownerUid && !auth.currentUser.isAnonymous);
   const recordData = useRecords && recordContext?.context === recordSource ? recordContext.data : null;
   const storageKey = context.ownerUid && auth.currentUser?.uid === context.ownerUid ? `edulience-profile-chat-v1:${auth.app?.options.projectId ?? "configured"}:${context.ownerUid}:${useRecords ? "shared" : "unshared"}` : null;
   const [restoredFor, setRestoredFor] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
   const recovering = failedSubmission.current?.context.ownerUid === context.ownerUid && failedSubmission.current?.text === question.trim();
   const activeConnector = connector ?? (local && (access === connectionContext || recovering && sessionState) ? localProfileChatConnector : undefined);
   const consented = providerConsent === ownerSession;
-  const available = Boolean(activeConnector && context.ownerUid) && (recovering || !expired && sessionState?.messageAllowance?.remaining !== 0 && (mock || sessionState?.sharedCredits?.remaining !== 0)) && (!trialLive || consented), fresh = scope === ownerSession;
+  const available = Boolean(activeConnector && context.ownerUid) && (recovering || !expired && sessionState?.messageAllowance?.remaining !== 0 && (mock || sessionState?.sharedCredits?.remaining !== 0)) && (!liveRecords || consented), fresh = scope === ownerSession;
   useEffect(() => {
     const refresh = (event: Event) => {
       if (event.type !== "focus" && (event as CustomEvent).detail?.uid !== context.ownerUid) return;
@@ -102,11 +103,13 @@ export default function ProfileAssistantLayout({ context, connector, children }:
     setClock(Date.now()); const timer = setTimeout(() => setClock(Date.now()), Math.max(0, expiresAt-Date.now()));
     return () => clearTimeout(timer);
   }, [open, expiresAt]);
-  const unavailableReason = !mock && sessionState?.sharedCredits?.remaining === 0 ? "credits-exhausted" : sessionState?.messageAllowance?.remaining === 0 ? "trial-limit" : expired ? "expired" : unavailable?.context === connectionContext ? unavailable.reason : trialLive && !consented ? "consent" : null;
+  const unavailableReason = !mock && sessionState?.sharedCredits?.remaining === 0 ? "credits-exhausted" : sessionState?.messageAllowance?.remaining === 0 ? "trial-limit" : expired ? "expired" : unavailable?.context === connectionContext ? unavailable.reason : liveRecords && !consented ? "consent" : null;
   const unavailableText = !context.ownerUid || unavailableReason === "authentication" ? "Sign in to use AI chat."
     : unavailableReason === "credits-exhausted" ? "No AI credits remain today. Your balance resets daily at 00:00 UTC."
       : unavailableReason === "credits" || unavailableReason === "credits-unavailable" ? "AI credits are unavailable right now. Please try again later."
       : unavailableReason === "credits-read-only" ? "Your balance is connected. Chat is unavailable until shared credit charging is connected."
+      : unavailableReason === "release-disabled" ? "AI chat is not available yet."
+      : unavailableReason === "provider-limit" || unavailableReason === "provider-unavailable" ? "AI chat is unavailable right now. Please try again later."
       : unavailableReason === "trial-limit" ? "Your currently authorized chat allowance is used."
       : unavailableReason === "expired" || unavailableReason === "closed" ? "This chat session has ended."
         : unavailableReason === "limit" ? "Chat is unavailable for this session."
@@ -216,8 +219,8 @@ export default function ProfileAssistantLayout({ context, connector, children }:
             <div ref={log} className="profile-chat-log" role="log" aria-label="Profile conversation" aria-live="polite">
               {sessionState?.sharedCredits ? <p role="status">{`AI credits remaining: ${sessionState.sharedCredits.remaining}`}</p> : context.ownerUid && <p role="status">AI credits: balance unavailable</p>}
               <p className="profile-chat-privacy">Uses your own saved Learning Profile. Relevant details are shared with OpenAI only with your permission.</p>
-              {trialLive && (sessionState?.available || recovering) && !consented && <button type="button" className="profile-chat-consent" onClick={() => setProviderConsent(ownerSession)}>Allow sharing with AI</button>}
-              {trialLive && consented && <button type="button" className="profile-chat-consent" onClick={() => { request.current?.abort(); setProviderConsent(null); }}>Stop sharing with AI</button>}
+              {liveRecords && (sessionState?.available || recovering) && !consented && <button type="button" className="profile-chat-consent" onClick={() => setProviderConsent(ownerSession)}>Allow sharing with AI</button>}
+              {liveRecords && consented && <button type="button" className="profile-chat-consent" onClick={() => { request.current?.abort(); setProviderConsent(null); }}>Stop sharing with AI</button>}
               {useRecords && recordContext?.context === recordSource && recordContext.error && <div role="alert"><p>{recordContext.error}</p><button type="button" onClick={() => setRecordReload(v => v + 1)}>Retry loading results</button></div>}
               {checking ? <p role="status">Connecting…</p> : !available && <div className="profile-chat-unavailable" role="status"><strong>Chat unavailable</strong><p>{unavailableText}</p>
                 {local && context.ownerUid && unavailableReason && <button type="button" onClick={() => setCheckVersion(v => v + 1)}>{unavailableReason === "credits-read-only" ? "Check availability" : "Retry connection"}</button>}</div>}

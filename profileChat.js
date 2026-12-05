@@ -92,12 +92,12 @@ function numericalClaims(answer, cited) {
 
 /** Explicit, bounded legacy projection. Never reads protected scalability
  * collections, credentials, reflections, drafts, answers or personal biography. */
-export function createFirebaseProfileChatReader({ getFirestore, recordLimit = 5, contextFor = () => "", includeProvenance = false, includeRatings = false, methodContextFor = (_metadata, id) => ({ methodName: id, subject: null, topic: null }), sessionHref = () => undefined }) {
+export function createFirebaseProfileChatReader({ getFirestore, recordLimit = 5, contextFor = () => "", includeProvenance = false, includeRatings = false, allowMissingOwnerDocument = false, methodContextFor = (_metadata, id) => ({ methodName: id, subject: null, topic: null }), sessionHref = () => undefined }) {
   return async uid => {
     if (!safeId(uid)) throw new Error("Invalid owner");
     const root = getFirestore().collection("users").doc(uid);
     const [snapshot, manual, assessments] = await Promise.all([root.get(), root.collection("manualTrainingSessions").orderBy("completedAt", "desc").limit(6).get(), root.collection("assessments").orderBy("__name__").limit(6).get()]);
-    if (!snapshot.exists) throw new Error("Profile owner unavailable");
+    if (!snapshot.exists && !allowMissingOwnerDocument) throw new Error("Profile owner unavailable");
     const facts = [], data = snapshot.exists ? snapshot.data() : {}, profile = data?.learningProfile;
     const add = (id, label, value, source, date, checkpoint, correct = null, total = null, provenance) => {
       const validCounts = count(correct) && count(total) && total > 0 && correct <= total && ratio(value) && Math.abs(correct / total - value) < 1e-9;

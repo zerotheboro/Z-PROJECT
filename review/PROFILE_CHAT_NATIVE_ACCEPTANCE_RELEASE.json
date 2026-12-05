@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "status": "PREPARED FOR APPROVED SERVER-NATIVE OWNER ACCEPTANCE; NOT DEPLOYED OR ACTIVATED",
+  "supersedes": "The owner bridge activation requirement in PROFILE_CHAT_FINAL_RELEASE_READINESS.json / PROFILE_CHAT_PUBLIC_RELEASE_MANIFEST.json. This acceptance uses the final Render Chat service directly, not the bridge.",
+  "publicChatEnabled": false,
+  "paidInferenceCalls": 0,
+  "architecture": {
+    "path": "Verified Firebase user -> same /api/profile-chat endpoints on existing Render Suggestion service -> existing owner-scoped reader/consent/validation -> existing shared Firestore quota manager -> same gpt-6-luna provider adapter -> durable response and one successful-response credit.",
+    "acceptanceOnly": "Public switch remains off. Only the UID embedded in the verified existing grant snapshot can use acceptance. Other accounts cannot load Chat context or dispatch. The public architecture retains normal Free/Premium eligibility after separate launch approval.",
+    "scopeUnchanged": "Same owner UID, Firebase project, provider/model, 4096/800 token caps, explicit per-request external-sharing consent, legacy read-only Profile context and accepted-evidence gates. Render must use the previously authorized provider organization/project; do not silently change the billed account.",
+    "notANewAllowance": "Original grant ID and immutable approval digest retained. Existing consumed attempts/reservations are imported, never reset. Lifetime owner spend resides in a distinct grant-counter document within existing aiRecommendationDailyUsage, not a new collection or user balance.",
+    "attemptSerialization": "Reserve against lifetime grant and active shared-credit receipt atomically before token counting/model dispatch; one in-flight owner dispatch across instances. Ambiguous outcomes retain the lock and reservation; no retry/fallback inference. UTC resets product credits but never this grant.",
+    "oldPath": "Existing local grant/bridge are untouched now. At the approved handoff, hold the old grant's existing exclusive lock before snapshotting to prevent two paths consuming one grant. Retire the bridge only after successful owner acceptance; retain receipts and the frozen predecessor."
+  },
+  "currentAuthorization": {
+    "grantId": "owner-record-chat-2026-12-02-01",
+    "approvalDigest": "994e6bbede4eddae5ea85b37a97efeb822f269bcd974f8945841bd5abeb36330",
+    "consumedAttempts": 4,
+    "consumedReservationMicrousd": 20000,
+    "remainingAttempts": 6,
+    "remainingReservationMicrousd": 30000,
+    "maxAttempts": 10,
+    "totalReservationMicrousd": 50000,
+    "previewCannotActivate": true,
+    "transferred": false
+  },
+  "release": {
+    "backendPatch": [
+      {
+        "path": "aiRecommendationQuota.js",
+        "sha256": "be7e01aa77d8e4f10486f4fa23680421647ca9fca0391671812eaaef31f7998f"
+      },
+      {
+        "path": "profileChatAcceptance.js",
+        "sha256": "cc2809b3347598bfe5008f9d6dddb4aa50b1368155080ac735484717d0ef0bcf"
+      },
+      {
+        "path": "profileChatProduction.js",
+        "sha256": "e782e562b0651a857208222883a3abfee92c2be9cab833a7e19e52dacfe7121d"
+      },
+      {
+        "path": "profileChatProviderRequest.js",
+        "sha256": "ab7c84b46b91084b62da28254d0f19093f5cbf2dc961257075469009e6d0dc40"
+      },
+      {
+        "path": "profileChat.js",
+        "sha256": "134454db534c3a63db9a506f9176281266fd938dd205d58121a020982209b8dd"
+      },
+      {
+        "path": "server.js",
+        "sha256": "99512c155f2c81ba397739f95b253f49547ef2cf4a13e7f175b8d031d730027c"
+      },
+      {
+        "path": "scripts/profile-chat-records.mjs",
+        "sha256": "36f8e5e985b73d8e55ac2292d7372dc0049ebe06410d3d70bc01bbff6fbdf07b"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "4ae1a9a4a6f4b8d56a2e5c8abf354f14b7496201c688a44d8a5303dadc0a2ab2"
+      }
+    ],
+    "backendRuntimeClosure": [
+      {
+        "path": "aiRecommendationQuota.js",
+        "sha256": "be7e01aa77d8e4f10486f4fa23680421647ca9fca0391671812eaaef31f7998f"
+      },
+      {
+        "path": "backend/completionFirestore.ts",
+        "sha256": "3ddbdbfe02c56883f40566dddc2c1a26dc892f04e055d08189a8dff279562586"
+      },
+      {
+        "path": "backend/completionFirestoreValues.ts",
+        "sha256": "840c63052407fca7f61147b91fb347557fd164436b25ff56ea230b160c72de9a"
+      },
+      {
+        "path": "backend/trainingCompletion.ts",
+        "sha256": "2d30670fe7b2d40fa88712af98584851b193d4c9244456f7120494da6dcef4c4"
+      },
+      {
+        "path": "backend/trainingCompletionContract.ts",
+        "sha256": "b52a57bb9542b58841198f6bd8348d8dc7aafc1d229bdc38f9104ff72292df26"
+      },
+      {
+        "path": "billing.js",
+        "sha256": "751782d5856a01e2b6156d12eca6658af377393b8253c54a05bb0d3d813c64a3"
+      },
+      {
+        "path": "firebaseAdmin.js",
+        "sha256": "8f6c61f039f1c162f053c53eb1396332619c91865d98c3f637093409024b1759"
+      },
+      {
+        "path": "methodPool.js",
+        "sha256": "bcd26ca8de60d6f609076912b90e2318ab3870c30f11198bd726a026eb5de8da"
+      },
+      {
+        "path": "profileChat.js",
+        "sha256": "134454db534c3a63db9a506f9176281266fd938dd205d58121a020982209b8dd"
+      },
+      {
+        "path": "profileChatAcceptance.js",
+        "sha256": "cc2809b3347598bfe5008f9d6dddb4aa50b1368155080ac735484717d0ef0bcf"
+      },
+      {
+        "path": "profileChatProduction.js",
+        "sha256": "e782e562b0651a857208222883a3abfee92c2be9cab833a7e19e52dacfe7121d"
+      },
+      {
+        "path": "profileChatProviderRequest.js",
+        "sha256": "ab7c84b46b91084b62da28254d0f19093f5cbf2dc961257075469009e6d0dc40"
+      },
+      {
+        "path": "profileChatQuotaBridge.js",
+        "sha256": "38f31ac662f62c34b25638d840ec0d4d947a2e811ef4a4435a60b0e2279380b1"
+      },
+      {
+        "path": "recommendationHowTo.js",
+        "sha256": "a2b574e299eb19da784de2c1a153ce32938427a924b06675eda5160aa1013ee1"
+      },
+      {
+        "path": "scripts/profile-chat-counts.mjs",
+        "sha256": "b9a8baff045c92aaf0f1b541e8103dc7e2fd92cd56e251c94f80a5316aa17a5c"
+      },
+      {
+        "path": "scripts/profile-chat-record-preview.mjs",
+        "sha256": "b3969acd18cc70e040faddf1fec55839f345fae4593f5a9d7cffb7bfecc3a63d"
+      },
+      {
+        "path": "scripts/profile-chat-records.mjs",
+        "sha256": "36f8e5e985b73d8e55ac2292d7372dc0049ebe06410d3d70bc01bbff6fbdf07b"
+      },
+      {
+        "path": "scripts/profile-chat-selection.mjs",
+        "sha256": "d725abe707757ab5eb6a9197984532a85cded1bd2741c3f51abd304445a1da97"
+      },
+      {
+        "path": "server.js",
+        "sha256": "99512c155f2c81ba397739f95b253f49547ef2cf4a13e7f175b8d031d730027c"
+      },
+      {
+        "path": "src/quiz/completedEvidenceIdentity.ts",
+        "sha256": "39447ef45c58ce90a703fa86284ac88b7a959b66b2ef5841e9e612c35a8a1062"
+      },
+      {
+        "path": "src/quiz/cumulativeProfile.ts",
+        "sha256": "41dd41f72c5a753a9465f3c79cc75d5044e89f1c49aa06a051a3bde8217a42c6"
+      },
+      {
+        "path": "src/quiz/cumulativeProfileSummary.ts",
+        "sha256": "89c206e8bbdf52b95b526703917c05d631abf97a5ad6c686b3b688f81e050a6a"
+      },
+      {
+        "path": "src/quiz/economics9708/academicCandidate.ts",
+        "sha256": "9eedfcbddc95a69961b7cb857e0dccae9983188cb4c1dacce95a72277720a2f1"
+      },
+      {
+        "path": "src/quiz/economics9708/assessmentEvidence.ts",
+        "sha256": "c7bc8d7367ab3c5cfd902ad202b3efe9c74dca9ac6e0123a5b2806440b2135e1"
+      },
+      {
+        "path": "src/quiz/economics9708/formats.ts",
+        "sha256": "633636a4eeb51add8fc5aa09e31a2b0aeef58b913eb6698cedd8e1fdf09d0141"
+      },
+      {
+        "path": "src/quiz/economics9708/interleaving.ts",
+        "sha256": "5b0709c8c805fdf18d6d471d816ed4089e549770f34de59a79cce00cd01e5190"
+      },
+      {
+        "path": "src/quiz/economics9708/learningIntelligencePolicy.ts",
+        "sha256": "af0c1363b806190eeaf789084dc45a47dbeb5a8e42c4277ce13ee3d1057e593e"
+      },
+      {
+        "path": "src/quiz/economics9708/learningPillars.ts",
+        "sha256": "eca964d9682793929f497bdf520db91c54262a2f94062304aa55589da27aeeab"
+      },
+      {
+        "path": "src/quiz/economics9708/methodContentMapping.ts",
+        "sha256": "6e0da33ec0fd0c3069b4f12c30b040cc94cf10b8f22358b91a3368bfccc291e4"
+      },
+      {
+        "path": "src/quiz/economics9708/mnemonicCues.ts",
+        "sha256": "25eb99b903da3d4c48b55dfb650459a3f6bb92401ef867d211453e68a33aec9b"
+      },
+      {
+        "path": "src/quiz/economics9708/objectiveHistory.ts",
+        "sha256": "5b4c0e07e1e805c75b65328b35a5c3bc242f530549d39b478502938993de042a"
+      },
+      {
+        "path": "src/quiz/economics9708/objectives.ts",
+        "sha256": "6fea1479303dda2a0160113a91a67945582e0058471cbd9e8e4d39ccf52131ca"
+      },
+      {
+        "path": "src/quiz/economics9708/packs.ts",
+        "sha256": "78edcec834e7e3079c48a67f66641c8010aaeb910ae9af8633c319064a5e7942"
+      },
+      {
+        "path": "src/quiz/economics9708/parallelExtra.ts",
+        "sha256": "2168e11d3d2e9a5d822d034a245f8b0931cf073eaccc87e3b584e03a24861889"
+      },
+      {
+        "path": "src/quiz/economics9708/parallelUnit1.ts",
+        "sha256": "816d5982b4d8ffb08afc38017459f4182308eabceea8179fdb8ce5c9e029ec42"
+      },
+      {
+        "path": "src/quiz/economics9708/parallelUnit2.ts",
+        "sha256": "d593cdf254d0ce3880e83424b9b5ddf480624298a947a3e2fa49799b4fc62f61"
+      },
+      {
+        "path": "src/quiz/economics9708/pillarProgress.ts",
+        "sha256": "6e721ae93a8508f5c4130aa003c5474144c1f259093819fb39c4696a37049822"
+      },
+      {
+        "path": "src/quiz/economics9708/presentationRecords.ts",
+        "sha256": "f2f8aa1b01940b291eb7757dbfbc556660d4b4e97cc980aaf99cb9c725518b42"
+      },
+      {
+        "path": "src/quiz/economics9708/questionTasks.ts",
+        "sha256": "c3ff551796ed26c66f1a14965da6c3a2f5490e0228d6098cad70281fb975b6cd"
+      },
+      {
+        "path": "src/quiz/economics9708/recordedContext.ts",
+        "sha256": "6f9567f9cbb385ae8961576263b85b8dc6cf8d75edf4de538f4a153027f05a44"
+      },
+      {
+        "path": "src/quiz/economics9708/runtime.ts",
+        "sha256": "8422673efa8fcac7006520a333e2fbb19c22351e904b2e5c63f2f10113dda4f5"
+      },
+      {
+        "path": "src/quiz/economics9708/selection.ts",
+        "sha256": "28ce862c236065eb94f0f3e45d707c2f720d537b1b7fdd9e21d636e79d314e34"
+      },
+      {
+        "path": "src/quiz/economics9708/studyRecommendations.ts",
+        "sha256": "5f790d38ae1f9e958fe84c2d6ea99a23bc15daa90d02e178375008c9c00860be"
+      },
+      {
+        "path": "src/quiz/economics9708/syllabus.ts",
+        "sha256": "db02b65a68be296993142c41acf299c3ff0b8d4a39ea054d3a5a9743280dd1d1"
+      },
+      {
+        "path": "src/quiz/economics9708/taskGuidance.ts",
+        "sha256": "bf16cf0f9507651486d08e4931226dfe613f20f451267e93bf20e40367e3953b"
+      },
+      {
+        "path": "src/quiz/economics9708/types.ts",
+        "sha256": "b419f6759b65696cdb21184e7b49f9ae623467db7f55e8caf5030399a7ff3b09"
+      },
+      {
+        "path": "src/quiz/economics9708/unit1.ts",
+        "sha256": "251eae75a23b29b391406e1a215c387762bfd02d040e4d40306f57f0664e5471"
+      },
+      {
+        "path": "src/quiz/economics9708/unit2.ts",
+        "sha256": "056b9ee407312cf46f3aa552325e45686522138e370de3061b6c4a32c2ffb682"
+      },
+      {
+        "path": "src/quiz/economics9708/version.ts",
+        "sha256": "dddfd1709cbe78f253d3b5bab6a82b11c16774484d24bfe04ad9fe8e003ec9c2"
+      },
+      {
+        "path": "src/quiz/economics9708/videos.ts",
+        "sha256": "2e90344d3c73657dd3650998350d86a9fdf3176981ca1eaf59735e0ad6762c48"
+      },
+      {
+        "path": "src/quiz/learningEvidence.ts",
+        "sha256": "8665faefaea647b80c7e34ce9e8d2aedfdf6f1bf073595a99f12381c5ff4277a"
+      },
+      {
+        "path": "src/quiz/learningEvidenceExposure.ts",
+        "sha256": "cf796fb2a2fe65ee6eb5cd16926f305fcb08529cdaa8bf9d04ddd3a7639ea30d"
+      },
+      {
+        "path": "src/quiz/legacyAssessmentEvidence.ts",
+        "sha256": "2be29f375e5ea02412c682eb852fe559f56fed65c10c75d9f9cc669e065174b6"
+      },
+      {
+        "path": "src/quiz/methodIntroductionData.ts",
+        "sha256": "93fffb25ed4a0a2f9250048e81aeedcb3882de0ac224bd0d69744cf7976e25a1"
+      },
+      {
+        "path": "src/quiz/methodMatchSelector.ts",
+        "sha256": "476bb149977f56dd8490632671a7c04e5fa1d316c917cbd42eb88ccc88c5cf8b"
+      },
+      {
+        "path": "src/quiz/profileBuilder.ts",
+        "sha256": "0f1597829f314e751da537b53f3b99197bd2b84f8a91c5fa38c7171b12a9934f"
+      },
+      {
+        "path": "src/quiz/type.ts",
+        "sha256": "ce342a4d072643c529ed4278271252ec88c5c7c5ab6ac8084c9355b84443acc2"
+      },
+      {
+        "path": "src/services/manualTrainingRecordValidation.ts",
+        "sha256": "a1060bd04e441e71ec6277333ab03cd9e0179127050cf5bee40fd2bb6cbbe0aa"
+      },
+      {
+        "path": "src/services/profileChatGuidance.ts",
+        "sha256": "cd0134ff9cadc51d1db54bfd053a7dc359ad28f3d95288583dc96e9bdb5cad3f"
+      },
+      {
+        "path": "src/services/profileChatHistory.ts",
+        "sha256": "bb6646196daf0077547e75bec88f5fd00c7f4cd9ca374be721dbee2c1693a0a7"
+      },
+      {
+        "path": "src/services/profileChatSources.ts",
+        "sha256": "92cb6af76da716fa20d64473f014dc347c9a8e3afd329497fc5a8ccdfe22c24d"
+      },
+      {
+        "path": "src/services/trainingCompletionOutbox.ts",
+        "sha256": "0dd38e0a767b9dd052efa603fed5b8ad11a6bf2c306b7e4f3e5fe80c2796e9a5"
+      },
+      {
+        "path": "trainingMethodIds.js",
+        "sha256": "0bf327ecd4ac5ca065bed8ec42b0d03ea9ccec1e8489f5e50447a8031627bec7"
+      },
+      {
+        "path": "trainingQuota.js",
+        "sha256": "1727e16c0b263e9209f79eef779f07e8214b81795cda710b65a70b5fbb34d9d5"
+      },
+      {
+        "path": "writingJudge.js",
+        "sha256": "9ae64a05f525ba2f69721093de601e0c96c9cf8dd675bcecaab56749e62dfd88"
+      }
+    ],
+    "buildInputs": [
+      {
+        "path": "package.json",
+        "sha256": "1b177b21e34e41076276d5849d653f7a1a304220d307c9812f19166d65b6fdd7"
+      },
+      {
+        "path": "tsconfig.backend.json",
+        "sha256": "3756005a52c21f08ce826b56e8666beafaaf809c1a09b95ed216673194f7f29a"
+      },
+      {
+        "path": "scripts/build-backend.mjs",
+        "sha256": "214e36e92239f4d64b5097fdcd2ba5f21983cc2f19757f8c5827c186dc2df285"
+      },
+      {
+        "path": "scripts/build-profile-chat-history.mjs",
+        "sha256": "073a4531f4f5923be1145f75360a7868e7a06957685fbd5c42921a5ccb8bb771"
+      }
+    ],
+    "build": "npm ci --include=dev && npm run build:backend",
+    "start": "npm start",
+    "target": "Existing Render Suggestion backend only. No full frontend, private experiment, QA page or .env upload.",
+    "localClientCompatibility": [
+      {
+        "path": "src/services/profileChat.ts",
+        "sha256": "0e63645c182278fc44c1ca7bdf429d9e8ba1b77b9de7ad3bf721f262f3ab2193"
+      },
+      {
+        "path": "src/components/ProfileAssistantLayout.tsx",
+        "sha256": "e6ce9786f087dd73d6b4e3a4e589cefde35117d2bd32441c11baa9e971e71d79"
+      }
+    ],
+    "localHandoffTool": {
+      "path": "scripts/prepare-render-profile-chat-acceptance.mjs",
+      "sha256": "87b332cf968958acbab8869568c11bd70f9521d92cf8a024351e44b5b069c280"
+    },
+    "configurationTemplate": ".env.profile-chat-production.example",
+    "excluded": [
+      "local-experiment/**",
+      ".local-profile-chat-state/**",
+      ".local-experiment-state/**",
+      "all real .env/keys/credentials",
+      "five inactive academic question drafts",
+      "local v3/publication activation",
+      "unrelated section_of_each_tips.jsx edits"
+    ]
+  },
+  "environment": {
+    "always": {
+      "NODE_ENV": "production",
+      "FIREBASE_PROJECT_ID": "edulience-920ba",
+      "PROFILE_CHAT_PUBLIC_RELEASE": "disabled"
+    },
+    "stageDisabled": {
+      "PROFILE_CHAT_PROVIDER_MODE": "disabled",
+      "PROFILE_CHAT_OWNER_ACCEPTANCE": "disabled"
+    },
+    "onlyAfterApprovedHandoff": {
+      "PROFILE_CHAT_PROVIDER_MODE": "approved-render",
+      "PROFILE_CHAT_OWNER_ACCEPTANCE": "enabled",
+      "PROFILE_CHAT_OWNER_ACCEPTANCE_MANIFEST": "Paste the exact single JSON object from the frozen-manifest.json generated below. Never use preview-manifest.json.",
+      "PROFILE_CHAT_OWNER_ACCEPTANCE_SHA256": "Use manifestSha256 printed by the FREEZE command, not the preview checksum.",
+      "PROFILE_CHAT_INPUT_MICROUSD_PER_TOKEN": "0.25: preserve the original owner's conservative input-cost rate, above current Standard pricing",
+      "PROFILE_CHAT_OUTPUT_MICROUSD_PER_TOKEN": "0.5",
+      "PROFILE_CHAT_PRICING_VERIFIED_UNTIL": "Owner-reviewed future ISO timestamp required. This is pricing freshness, not a new wall-clock trial."
+    },
+    "unchangedSecrets": [
+      "Existing Render OPENAI_API_KEY",
+      "Existing Firebase Admin authority/credentials"
+    ],
+    "notRequiredForThisPath": [
+      "PROFILE_CHAT_QUOTA_BRIDGE_SECRET",
+      "PROFILE_CHAT_QUOTA_OWNER_UID",
+      "any bridge capability handshake",
+      "another local inference service"
+    ],
+    "leavePublicSpendingUnactivated": [
+      "PROFILE_CHAT_TURN_RESERVATION_MICROUSD",
+      "PROFILE_CHAT_USER_DAILY_MICROUSD",
+      "PROFILE_CHAT_GLOBAL_DAILY_MICROUSD",
+      "PROFILE_CHAT_USER_DAILY_ATTEMPTS"
+    ]
+  },
+  "orderedSteps": [
+    "Owner approves deploying this narrow backend patch, with PUBLIC_RELEASE disabled and OWNER_ACCEPTANCE disabled initially. No deployment was performed in this task.",
+    "Confirm Render's provider credential belongs to the already authorized OpenAI organization/project, Firebase Admin targets edulience-920ba, and current pricing is verified. Do not substitute credentials or expose them in VITE variables. In Render Shell, run the renderMetadataOnly command in this manifest before freezing the old grant. It checks model access without inference or Profile data; it does not prove the billed project, which the owner must confirm.",
+    "After that deployment is healthy and owner authorizes the handoff, run the sanitized FREEZE command below. It rechecks the original issuance anchor, no-expiry amendment, terminal attempt receipts, remaining budget and absence of an in-flight/ambiguous outcome; it freezes the old grant before taking the final snapshot.",
+    "Paste only the frozen manifest and its printed SHA into Render server Environment. Set approved-render provider mode and owner acceptance enabled, verified pricing fields and review expiry; keep PUBLIC_RELEASE disabled. The preview is rejected by the server.",
+    "For normal local Vite testing, set only VITE_PROFILE_CHAT=production in a local override and restart the existing frontend. Use the existing Render Suggestion API origin; do not change Training routing, API keys or quotas. No new page or frontend public deployment is required.",
+    "Sign in as the existing owner on http://localhost:5173/#/training/profile. /api/profile-chat/access must report publicRelease:false, ownerAcceptance:true, available:true and the real shared balance. Context must be own-account only; consent is still required before Send. Another signed-in account must remain release-disabled. Opening Chat uses no provider attempt.",
+    "The owner, not automation, may then submit one genuine question under the remaining original allowance. Verify recorded counts/citations and exactly one shared credit for a usable reply, durable replay on retry and unchanged Suggestion balance authority.",
+    "Only after that acceptance succeeds, disable the old bridge and stop relying on the local provider path. Keep its grant frozen and retain all receipts. Public launch, public dollar limits and any further authorization remain separate approval decisions."
+  ],
+  "commands": {
+    "preview": "node scripts/run-sanitized.mjs scripts/prepare-render-profile-chat-acceptance.mjs --preview",
+    "freezeOnlyAfterApproval": "node scripts/run-sanitized.mjs scripts/prepare-render-profile-chat-acceptance.mjs --freeze-for-render --acknowledge-local-pause",
+    "frozenOutput": ".local-profile-chat-state/render-acceptance/frozen-manifest.json",
+    "renderMetadataOnly": "node --input-type=module -e 'import OpenAI from \"openai\"; const m = await new OpenAI({maxRetries:0}).models.retrieve(\"gpt-6-luna\",{timeout:15000,maxRetries:0}); console.log(JSON.stringify({model:m.id,inferenceCalls:0}));'"
+  },
+  "rollback": [
+    "Set PROFILE_CHAT_OWNER_ACCEPTANCE=disabled and PROFILE_CHAT_PROVIDER_MODE=disabled; leave PUBLIC_RELEASE disabled. Do not erase the lifetime counter or shared-credit receipts.",
+    "Do not simply remove the old local inflight.lock after Render has been eligible: its old counters would permit duplicate spending. Reconcile authoritative Render attempts and uncertain outcomes before any return to the predecessor. No automatic reverse migration or allowance renewal is implemented.",
+    "A failed handoff stays frozen and fail-closed. Preserve snapshot/receipts; investigate rather than recreating a grant. Turning flags off is sufficient to stop new acceptance dispatch after process reload."
+  ],
+  "security": {
+    "patched": [
+      {
+        "package": "body-parser",
+        "from": "2.3.0",
+        "to": "2.4.0",
+        "source": "https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828"
+      },
+      {
+        "package": "body-parser/node_modules/content-type",
+        "from": "2.0.0",
+        "to": "2.1.0"
+      },
+      {
+        "package": "qs",
+        "from": "6.15.3",
+        "to": "6.17.1"
+      }
+    ],
+    "compatibility": "Only those three lockfile package entries changed, direct dependency pins unchanged, install scripts disabled, exact tarball integrity/version verified. Malformed gzip=400, subsequent valid gzip=200, request limit=413; actual server route suite passes.",
+    "remainingAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 11,
+      "critical": 3,
+      "total": 22
+    },
+    "parserAndQsStillFlagged": false,
+    "priority": [
+      "proxy-addr critical: loaded via Express, but the advisory's malformed IPv4-mapped subnet condition is absent with numeric trust proxy=1. Review a compatible 2.0.8+ maintenance update; preserve Render's trusted hop.",
+      "cross-spawn critical: Windows batch execution path, not Linux Render HTTP Chat; unused optional Admin/Storage dependency during normal requests.",
+      "websocket-driver critical: legacy Realtime Database WebSocket server path, not the HTTP/modular Auth/Firestore Chat path. Not loaded in the previous exact runtime import check.",
+      "Frontend React Router and build-only Sass findings are separate from this backend-only acceptance release; no breaking upgrades applied. See prior exact dependency relevance audit."
+    ],
+    "unchangedDirectDependencyPins": true
+  },
+  "spending": {
+    "allowances": "Free 3 / Premium 10 shared daily successful-response credits; UTC reset; unchanged. Owner provider authorization remains original ten attempts / USD0.05 lifetime, including all consumed reservations.",
+    "recommendedPublicPlatformLimit": {
+      "amountUSD": 5,
+      "period": "calendar month",
+      "scope": "Enforced provider project or API-key hard limit for the billed project/key used by BOTH Chat and Suggestion, including paid attempts whose replies fail app validation. Alerts are not an enforcement substitute.",
+      "status": "PROPOSAL ONLY — NOT CONFIGURED OR AUTHORIZED",
+      "alertsPercent": [
+        50,
+        80,
+        100
+      ],
+      "caveat": "Confirm all contributing keys/billed projects. If Writing Judge shares the same key/project, this limit also affects that paid service; obtain owner scope approval. Provider tracking/enforcement can allow a small in-flight overrun; this is not a zero-overshoot pre-dispatch dollar reservation."
+    },
+    "strictCombinedApplicationCap": "Not implemented or approved. Current public Chat reservation cap covers Chat only; existing shared product credits cannot bound billable failures in Suggestion. If a strict daily combined pre-dispatch reservation is required, separately review wiring the EXISTING quota transaction's provider reservations into Suggestion as well. Do not claim that gate exists today.",
+    "approvalRequired": [
+      "Any new public monthly project/key hard-limit amount and scope (proposed USD5)",
+      "Any public daily global/per-user reservation cap and provider-attempt cap",
+      "Pricing review expiry and confirmation of the billed provider project",
+      "Public launch switch and any authorization beyond the original owner's remaining allowance"
+    ],
+    "source": "https://developers.openai.com/api/docs/guides/spend-limits",
+    "noLimitsActivated": true
+  },
+  "verification": {
+    "tests": {
+      "passed": 93,
+      "failed": 0,
+      "note": "Unique assertions across initial run and targeted reruns; initial parser failure was stale installed files, then child-process time allowance; direct probe and final secure server suite passed."
+    },
+    "frontendTypecheck": "PASS",
+    "backendTypecheck": "PASS",
+    "productionBuild": "PASS; existing chunk-size warning",
+    "backendClosureBundle": "PASS; no local owner-trial implementation or private experiment imported",
+    "emulator": "Previously completed accounting verification retained; not rerun in this task",
+    "realRenderAcceptance": "NOT VERIFIED — requires approved deployment and frozen handoff",
+    "realPaidInference": "NOT RUN",
+    "ownerGrantFiles": "11/11 original authorization/receipt files unchanged; no real freeze executed",
+    "privateExperiment": "7/7 original audited sources unchanged; excluded from build",
+    "normalLocalhost": "Frontend and existing Chat health 200, unauthenticated Chat access 401; retained running"
+  },
+  "filesChangedThisTask": [
+    "profileChatAcceptance.js",
+    "profileChatProduction.js",
+    "aiRecommendationQuota.js",
+    "scripts/prepare-render-profile-chat-acceptance.mjs",
+    "src/services/profileChat.ts",
+    "src/components/ProfileAssistantLayout.tsx",
+    "package-lock.json",
+    ".env.profile-chat-production.example",
+    "backend/profileChatProduction.test.js",
+    "backend/profileChatAcceptanceHandoff.test.js",
+    "backend/bodyParserSecurity.test.js",
+    "src/services/profileChatProduction.test.tsx",
+    "test-support/bodyParserSecurity.child.mjs",
+    "review/PROFILE_CHAT_NATIVE_ACCEPTANCE_RELEASE.json",
+    "review/PROFILE_CHAT_NATIVE_ACCEPTANCE_STEPS.txt"
+  ],
+  "noCommitPushDeploy": true
+}

@@ -16,7 +16,7 @@ import LearningProfilePage from "./LearningProfilePage";
 afterEach(() => { config.enabled = false; cleanup(); });
 it("renders the redesigned actual latest-snapshot route when the local cumulative flag is disabled", () => {
   render(<MemoryRouter><LearningProfilePage /></MemoryRouter>); expect(screen.getByRole("heading", { name: "Your Learning Profile" })).toBeTruthy();
-  expect(screen.getByText(/not your complete Training history/)).toBeTruthy();
+  expect(screen.getByText("Your saved practice and latest Test Me snapshot, with their scopes kept clear.")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Learning Overview" })).toBeTruthy();
   expect(screen.queryByText("Local cumulative view")).toBeNull();
 });

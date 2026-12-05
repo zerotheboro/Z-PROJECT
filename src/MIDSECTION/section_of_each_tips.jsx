@@ -397,7 +397,7 @@ function handleClickfor1(section_id){
 
     </div>
 
-
+    
 {/* HOW IT WORKS */}
 
 <section className="home-process">
@@ -489,48 +489,6 @@ function handleClickfor1(section_id){
       </div>
 
     </article>
-
-  </div>
-
-</section>
-
-
-{/* FINAL CTA */}
-
-<section className="home-final-cta">
-
-  <div className="home-final-cta__content">
-
-    <span className="home-eyebrow">
-      READY TO START?
-    </span>
-
-    <h2>
-      Stop searching for the perfect study method.
-    </h2>
-
-    <p>
-      Start testing what works for you.
-    </p>
-
-
-    <div className="home-final-cta__actions">
-
-      <Link
-        to="/training"
-        className="home-primary-action"
-      >
-        Start training →
-      </Link>
-
-      <Link
-        to="/library"
-        className="home-secondary-action"
-      >
-        Explore the Library
-      </Link>
-
-    </div>
 
   </div>
 

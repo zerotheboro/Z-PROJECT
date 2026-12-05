@@ -2,6 +2,7 @@ import {
   createHash,
   randomUUID
 } from "node:crypto";
+import {ownerAcceptanceDocument,ownerAcceptanceState} from "./profileChatAcceptance.js";
 
 import {
   FieldValue
@@ -81,6 +82,16 @@ function normalizeCount(value) {
   return Number.isInteger(value) && value >= 0
     ? value
     : 0;
+}
+function providerCount(value) {
+  if(value===undefined)return 0;
+  if(!Number.isSafeInteger(value)||value<0)throw new Error("Unconfirmed provider spending state");
+  return value;
+}
+function providerUsage(value) {
+  if(value===undefined)return{attempts:0,reservedMicrousd:0};
+  if(!value||typeof value!=="object"||Array.isArray(value)||!Object.hasOwn(value,"attempts")||!Object.hasOwn(value,"reservedMicrousd"))throw new Error("Unconfirmed provider spending state");
+  return{attempts:providerCount(value.attempts),reservedMicrousd:providerCount(value.reservedMicrousd)};
 }
 
 function validateMode(mode) {
@@ -613,6 +624,56 @@ export function createFirebaseAIRecommendationQuotaManager({
           );
         }
       );
+    },
+
+    // Independent provider reservation budget. Failures still consume provider
+    // attempt reservations, but never successful-response product credits.
+    async getProfileChatOwnerAcceptanceAccess(uid,grant) {
+      if(uid!==grant.ownerUid)throw new AIRecommendationReservationError("Owner mismatch");
+      const doc=await getFirestore().collection(AI_DAILY_USAGE_COLLECTION).doc(ownerAcceptanceDocument(grant)).get();
+      return ownerAcceptanceState(grant,doc.exists?doc.data():undefined);
+    },
+    async reserveProfileChatOwnerAcceptance({uid,requestId},grant) {
+      if(uid!==grant.ownerUid)throw new AIRecommendationReservationError("Owner mismatch");
+      const c=receipt({uid,requestId,requestHash:"0".repeat(64)}),dayKey=utcDayKey(now());
+      if(c.dayKey!==dayKey)throw new AIRecommendationReservationError("Request day changed");
+      const db=getFirestore(),refs=references(db,quotaIdentity({uid}),dayKey),lifetime=db.collection(AI_DAILY_USAGE_COLLECTION).doc(ownerAcceptanceDocument(grant));
+      return db.runTransaction(async tx=>{
+        const owner=await tx.get(refs.usage),prior=await tx.get(lifetime),value=owner.exists?owner.data():{};
+        const reservations=normalizeReservations(value.reservations,now()),stored=reservations[c.id],state=ownerAcceptanceState(grant,prior.exists?prior.data():undefined);
+        if(!state.available||!stored||stored.feature!=="profile-chat"||stored.state!=="pending"||stored.responseReady||stored.providerAttemptReserved)throw new AIRecommendationReservationError("Existing owner grant cannot dispatch");
+        reservations[c.id]={...stored,providerAttemptReserved:true,providerReservationMicrousd:5000};
+        tx.set(refs.usage,{...value,reservations,updatedAt:FieldValue.serverTimestamp()});
+        tx.set(lifetime,{grantHash:state.grantHash,attempts:state.attempts+1,reservedMicrousd:state.reservedMicrousd+5000,inflight:c.id,updatedAt:FieldValue.serverTimestamp()});
+      });
+    },
+    async finishProfileChatOwnerAcceptance({uid,requestId},grant) {
+      if(uid!==grant.ownerUid)throw new AIRecommendationReservationError("Owner mismatch");
+      const c=receipt({uid,requestId,requestHash:"0".repeat(64)}),ref=getFirestore().collection(AI_DAILY_USAGE_COLLECTION).doc(ownerAcceptanceDocument(grant));
+      await getFirestore().runTransaction(async tx=>{const doc=await tx.get(ref),value=doc.exists?doc.data():undefined;ownerAcceptanceState(grant,value);
+        if(value?.inflight!==c.id)throw new AIRecommendationReservationError("Owner inflight identity mismatch");
+        tx.set(ref,{...value,inflight:null,updatedAt:FieldValue.serverTimestamp()});});
+    },
+    async getProfileChatProviderAccess(uid,policy) {
+      const dayKey=utcDayKey(now()),db=getFirestore(),refs=references(db,quotaIdentity({uid}),dayKey);
+      const [owner,global]=await Promise.all([refs.usage.get(),db.collection(AI_DAILY_USAGE_COLLECTION).doc(`${dayKey}_profile-chat-provider`).get()]);
+      const spend=providerUsage(owner.exists?owner.data().profileChatProviderSpend:undefined),shared=providerUsage(global.exists?global.data():undefined);
+      return {available:providerCount(spend.attempts)<policy.userDailyAttempts && providerCount(spend.reservedMicrousd)+policy.reservationMicrousd<=policy.userDailyMicrousd && providerCount(shared.reservedMicrousd)+policy.reservationMicrousd<=policy.globalDailyMicrousd};
+    },
+    async reserveProfileChatProviderSpend({uid,requestId}, policy) {
+      const c=receipt({uid,requestId,requestHash:"0".repeat(64)}),dayKey=utcDayKey(now());
+      if(c.dayKey!==dayKey || !policy || ![policy.reservationMicrousd,policy.userDailyMicrousd,policy.globalDailyMicrousd,policy.userDailyAttempts].every(v=>Number.isSafeInteger(v)&&v>0))throw new AIRecommendationReservationError("Provider policy unavailable");
+      const db=getFirestore(),refs=references(db,quotaIdentity({uid}),dayKey),global=db.collection(AI_DAILY_USAGE_COLLECTION).doc(`${dayKey}_profile-chat-provider`);
+      return db.runTransaction(async tx=>{
+        const owner=await tx.get(refs.usage),service=await tx.get(global),value=owner.exists?owner.data():{},shared=service.exists?service.data():{};
+        const reservations=normalizeReservations(value.reservations,now()),stored=reservations[c.id],spend=providerUsage(value.profileChatProviderSpend),globalSpend=providerUsage(service.exists?shared:undefined);
+        if(!stored || stored.feature!=="profile-chat" || stored.state!=="pending" || stored.responseReady || stored.providerAttemptReserved)throw new AIRecommendationReservationError("Provider dispatch is not authorized by an active unused receipt");
+        const attempts=spend.attempts,userReserved=spend.reservedMicrousd,globalReserved=globalSpend.reservedMicrousd;
+        if(attempts>=policy.userDailyAttempts || userReserved+policy.reservationMicrousd>policy.userDailyMicrousd || globalReserved+policy.reservationMicrousd>policy.globalDailyMicrousd)throw new AIRecommendationReservationError("Provider reservation budget exhausted");
+        reservations[c.id]={...stored,providerAttemptReserved:true,providerReservationMicrousd:policy.reservationMicrousd};
+        tx.set(refs.usage,{...value,reservations,profileChatProviderSpend:{attempts:attempts+1,reservedMicrousd:userReserved+policy.reservationMicrousd},updatedAt:FieldValue.serverTimestamp()});
+        tx.set(global,{utcDate:dayKey,feature:"profile-chat-provider",reservedMicrousd:globalReserved+policy.reservationMicrousd,attempts:globalSpend.attempts+1,updatedAt:FieldValue.serverTimestamp()});
+      });
     },
 
     // Same durable reservation lifecycle for in-process and trusted remote work.

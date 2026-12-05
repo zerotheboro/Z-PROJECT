@@ -1,4 +1,4 @@
-// Local preview only. End-user Firestore reads obey the existing deployed rules;
+// Permissioned Profile context. End-user reads obey the existing deployed rules;
 // no Admin credential, arbitrary path, write, model SDK or evidence activation.
 import { createFirebaseProfileChatReader } from "../profileChat.js";
 import { METHOD_POOL } from "../methodPool.js";
@@ -31,9 +31,9 @@ function decode(fields, depth = 0) {
   return out;
 }
 
-export function createOwnProfileRecordReader({ normalProjectId, fetchImpl = fetch }) {
+export function createOwnProfileRecordReader({ normalProjectId, fetchImpl = fetch, allowDemo = true, allowMissingOwnerDocument = false }) {
   return async (uid, identity, request = {}) => {
-    if (!safeUid(uid) || identity?.uid !== uid || !identity.token || ![normalProjectId, "demo-edulience-phase2a"].includes(identity.namespace)) throw new Error("Verified owner required");
+    if (!safeUid(uid) || identity?.uid !== uid || !identity.token || !(identity.namespace===normalProjectId || allowDemo && identity.namespace==="demo-edulience-phase2a")) throw new Error("Verified owner required");
     const project = identity.namespace;
     const base = project === "demo-edulience-phase2a" ? "http://127.0.0.1:18787" : "https://firestore.googleapis.com";
     const root = `${base}/v1/projects/${encodeURIComponent(project)}/databases/(default)/documents`;
@@ -69,7 +69,7 @@ export function createOwnProfileRecordReader({ normalProjectId, fetchImpl = fetc
     }
     // Reuse the existing bounded projection. Its adapter exposes only these
     // fixed owner paths; prompts cannot select collections or other accounts.
-    const reader = createFirebaseProfileChatReader({ recordLimit: request.question ? 11 : 5, contextFor: profileChatRecordLabels,
+    const reader = createFirebaseProfileChatReader({ recordLimit: request.question ? 11 : 5, contextFor: profileChatRecordLabels, allowMissingOwnerDocument,
       includeProvenance: true, includeRatings: query.personal, methodContextFor: profileChatMethodContext, sessionHref: profileSessionHref, getFirestore: () => ({ collection: name => {
       if (name !== "users") throw new Error("Unsupported collection");
       return { doc: requested => {
@@ -131,8 +131,8 @@ export function createOwnProfileRecordReader({ normalProjectId, fetchImpl = fetc
   };
 }
 
-/** Minimal permissioned context, ready for a separately authorized future
- * provider adapter. This function never calls a provider or changes trust. */
+/** Minimal permissioned context. This function never calls a provider or
+ * changes evidence trust; dispatch requires its caller's separate consent. */
 export function prepareLocalRecordContext(summary, question, request = {}) {
   const query = profileChatQuery(question, request.messages), selected = selectProfileChatFacts(summary.facts, query, request.checkpoint);
   return { facts: selected.facts, selection: "question-scoped-1", limitations: summary.limitations,

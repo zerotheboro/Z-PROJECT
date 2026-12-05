@@ -1,0 +1,79 @@
+EDULIENCE: FINAL SERVER-NATIVE OWNER ACCEPTANCE
+Prepared only. Public release OFF. No paid request or grant transfer executed.
+
+This supersedes the temporary quota-bridge activation steps.
+
+1. Owner approves deploying this narrow backend patch, with PUBLIC_RELEASE disabled and OWNER_ACCEPTANCE disabled initially. No deployment was performed in this task.
+
+2. Confirm Render's provider credential belongs to the already authorized OpenAI organization/project, Firebase Admin targets edulience-920ba, and current pricing is verified. Do not substitute credentials or expose them in VITE variables. In Render Shell, run the renderMetadataOnly command in this manifest before freezing the old grant. It checks model access without inference or Profile data; it does not prove the billed project, which the owner must confirm.
+
+3. After that deployment is healthy and owner authorizes the handoff, run the sanitized FREEZE command below. It rechecks the original issuance anchor, no-expiry amendment, terminal attempt receipts, remaining budget and absence of an in-flight/ambiguous outcome; it freezes the old grant before taking the final snapshot.
+
+4. Paste only the frozen manifest and its printed SHA into Render server Environment. Set approved-render provider mode and owner acceptance enabled, verified pricing fields and review expiry; keep PUBLIC_RELEASE disabled. The preview is rejected by the server.
+
+5. For normal local Vite testing, set only VITE_PROFILE_CHAT=production in a local override and restart the existing frontend. Use the existing Render Suggestion API origin; do not change Training routing, API keys or quotas. No new page or frontend public deployment is required.
+
+6. Sign in as the existing owner on http://localhost:5173/#/training/profile. /api/profile-chat/access must report publicRelease:false, ownerAcceptance:true, available:true and the real shared balance. Context must be own-account only; consent is still required before Send. Another signed-in account must remain release-disabled. Opening Chat uses no provider attempt.
+
+7. The owner, not automation, may then submit one genuine question under the remaining original allowance. Verify recorded counts/citations and exactly one shared credit for a usable reply, durable replay on retry and unchanged Suggestion balance authority.
+
+8. Only after that acceptance succeeds, disable the old bridge and stop relying on the local provider path. Keep its grant frozen and retain all receipts. Public launch, public dollar limits and any further authorization remain separate approval decisions.
+
+LOCAL COMMANDS
+Preview (already run, read-only):
+node scripts/run-sanitized.mjs scripts/prepare-render-profile-chat-acceptance.mjs --preview
+
+Only after owner approves deployment and pausing old local inference:
+node scripts/run-sanitized.mjs scripts/prepare-render-profile-chat-acceptance.mjs --freeze-for-render --acknowledge-local-pause
+
+Read .local-profile-chat-state/render-acceptance/frozen-manifest.json privately in the editor. Paste its exact JSON and the command's printed SHA into Render's server Environment. Never paste secrets into chat or GitHub.
+
+RENDER ENVIRONMENT
+NODE_ENV=production
+FIREBASE_PROJECT_ID=edulience-920ba
+PROFILE_CHAT_PUBLIC_RELEASE=disabled
+Before acceptance, keep provider mode and owner acceptance disabled. After the verified frozen handoff:
+PROFILE_CHAT_PROVIDER_MODE=approved-render
+PROFILE_CHAT_OWNER_ACCEPTANCE=enabled
+PROFILE_CHAT_OWNER_ACCEPTANCE_MANIFEST=Paste the exact single JSON object from the frozen-manifest.json generated below. Never use preview-manifest.json.
+PROFILE_CHAT_OWNER_ACCEPTANCE_SHA256=Use manifestSha256 printed by the FREEZE command, not the preview checksum.
+PROFILE_CHAT_INPUT_MICROUSD_PER_TOKEN=0.25: preserve the original owner's conservative input-cost rate, above current Standard pricing
+PROFILE_CHAT_OUTPUT_MICROUSD_PER_TOKEN=0.5
+PROFILE_CHAT_PRICING_VERIFIED_UNTIL=Owner-reviewed future ISO timestamp required. This is pricing freshness, not a new wall-clock trial.
+Existing OpenAI/Firebase credentials stay server-side. No bridge secret is needed for this path.
+
+BACKEND
+Build: npm ci --include=dev && npm run build:backend
+Start: npm start
+Use only the hashed patch and runtime closure in PROFILE_CHAT_NATIVE_ACCEPTANCE_RELEASE.json. Do not publish current mixed frontend assets or private experiment sources.
+
+SPENDING APPROVAL
+The existing owner grant has 6 attempts and USD0.03 in reservation capacity. This is not a new product-credit balance. Free=3, Premium=10 per UTC day stay unchanged.
+For eventual public release, propose a USD5/month ENFORCED provider project/key limit covering Chat and Suggestion, plus 50/80/100% alerts. No amount or provider setting has been activated. Verify scope, any shared Writing Judge impact, and provider in-flight overrun semantics. A strict combined application-level daily reservation cap would need separate review; it is not implemented today.
+
+ROLLBACK
+Set PROFILE_CHAT_OWNER_ACCEPTANCE=disabled and PROFILE_CHAT_PROVIDER_MODE=disabled; leave PUBLIC_RELEASE disabled. Do not erase the lifetime counter or shared-credit receipts.
+Do not simply remove the old local inflight.lock after Render has been eligible: its old counters would permit duplicate spending. Reconcile authoritative Render attempts and uncertain outcomes before any return to the predecessor. No automatic reverse migration or allowance renewal is implemented.
+A failed handoff stays frozen and fail-closed. Preserve snapshot/receipts; investigate rather than recreating a grant. Turning flags off is sufficient to stop new acceptance dispatch after process reload.
+
+CURRENT VALIDATION
+{
+  "tests": {
+    "passed": 93,
+    "failed": 0,
+    "note": "Unique assertions across initial run and targeted reruns; initial parser failure was stale installed files, then child-process time allowance; direct probe and final secure server suite passed."
+  },
+  "frontendTypecheck": "PASS",
+  "backendTypecheck": "PASS",
+  "productionBuild": "PASS; existing chunk-size warning",
+  "backendClosureBundle": "PASS; no local owner-trial implementation or private experiment imported",
+  "emulator": "Previously completed accounting verification retained; not rerun in this task",
+  "realRenderAcceptance": "NOT VERIFIED — requires approved deployment and frozen handoff",
+  "realPaidInference": "NOT RUN",
+  "ownerGrantFiles": "11/11 original authorization/receipt files unchanged; no real freeze executed",
+  "privateExperiment": "7/7 original audited sources unchanged; excluded from build",
+  "normalLocalhost": "Frontend and existing Chat health 200, unauthenticated Chat access 401; retained running"
+}
+
+RENDER NON-BILLING MODEL METADATA CHECK (after approved deployment, before handoff)
+node --input-type=module -e 'import OpenAI from "openai"; const m = await new OpenAI({maxRetries:0}).models.retrieve("gpt-6-luna",{timeout:15000,maxRetries:0}); console.log(JSON.stringify({model:m.id,inferenceCalls:0}));'

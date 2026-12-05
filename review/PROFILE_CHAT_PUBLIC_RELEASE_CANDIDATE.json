@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-05",
+  "status": "ALL-ACCOUNT PRODUCTION ARCHITECTURE PREPARED; PUBLIC RELEASE DISABLED; NOT DEPLOYED",
+  "publicRelease": false,
+  "paidRequestsInThisTask": 0,
+  "architecture": {
+    "hosting": "Existing Edulience Suggestion Render service; same OpenAI connection and Firebase Admin quota authority. No second production Chat server or quota bridge is needed for ordinary users.",
+    "eligibility": "Verified non-anonymous Firebase account in the configured normal project. Free/Premium entitlement and remaining shared daily credits come from the existing quota manager, without an owner UID allowlist.",
+    "allowancesUnchanged": "Existing Free 3 / Premium 10 successful usable AI replies per UTC day, shared across Chat and Suggestion; Premium Deep sublimit unchanged. Guests cannot use Chat.",
+    "records": "Automatically retrieve bounded authenticated-owner records with the user's verified Firebase token and existing Firestore permissions. Question-specific selection occurs again server-side. Client facts, arbitrary owners and arbitrary paths are not trusted.",
+    "consent": "Retrieving the student's own context does not invoke a model. An explicit sharing action and X-Edulience-Profile-Sharing: allow are required before selected context is transmitted. Consent withdrawal and account changes stop further sends.",
+    "permittedSources": "Existing Individual Training, Test Me, Baseline/Lab/Verification projections, loaded Task observation counts, recorded ratings/reflections where already supported, saved Suggestion metadata and canonical curriculum/method guidance. Source qualifications, recorded dates/counts, citations and numerical validation are preserved.",
+    "protectedSources": "Accepted/published cumulative and qualified six-pillar evidence remain behind their existing authorization gates. No new access was granted and no legacy evidence is promoted.",
+    "credits": "Reuse existing transactional startResponse/finishResponse/runChat lifecycle in aiRecommendationDailyUsage. Durable validated response precedes final charge. Failure/unusable reply uses zero product credits; retry replays; ambiguous pending outcomes fail closed.",
+    "providerSpending": "Separate durable per-account attempt/reservation counters and global Chat spending-reservation document in that same existing collection. Reserve before token preflight/model; failed attempts retain conservative provider reservations while successful-response credit remains zero. Concurrent requests cannot exceed these configured caps. These are reservation ceilings, not invoiced costs or a cap on unrelated applications holding the provider key.",
+    "providerContract": "Existing gpt-6-luna request contract, no storage/tools/fallback/automatic retries, 4096 input-token ceiling, 800 output-token ceiling, verified-price expiry and bounded timeout.",
+    "ownerTesting": "Existing local owner grant, bridge, secret, consumed attempts/reservations and account-scoped conversation are preserved. Normal localhost remains on its existing local owner/mock path. Production routing does not import owner grants or synthetic one-shot fixtures.",
+    "frontend": "Production build uses the same environment-configurable Render API origin as Suggestion, ignoring the local Chat-only override. Server capability protocol is checked before access/context. No new cards or redesign; existing consent and citations reused.",
+    "experiment": "Private experiment remains unchanged and excluded from production frontend/backend dependency checks. No enrollment or research operations added."
+  },
+  "filesChanged": {
+    "runtime": ["aiRecommendationQuota.js", "profileChatProduction.js", "profileChatProviderRequest.js", "profileChat.js", "server.js", "scripts/profile-chat-records.mjs", "scripts/profile-chat-one-shot-guard.mjs", "src/services/profileChat.ts", "src/components/ProfileAssistantLayout.tsx"],
+    "configurationTemplateOnly": [".env.profile-chat-production.example"],
+    "tests": ["backend/profileChatProduction.test.js", "backend/profileChatProductionRecords.test.js", "src/services/profileChatProduction.test.tsx", "src/services/profileChat.test.ts", "test-support/profileChatProduction.emulator.mjs"],
+    "report": "review/PROFILE_CHAT_PUBLIC_RELEASE_CANDIDATE.json",
+    "preservedUnrelatedWorkingTreeFile": "src/MIDSECTION/section_of_each_tips.jsx",
+    "rootEnvModifiedInThisTask": false
+  },
+  "verification": {
+    "relevantRegression": {"passed":350,"failed":0,"receipt":".local-experiment-state/production-chat-final-regressions.json"},
+    "postRequestContractExtraction": {"passed":41,"failed":0,"receipt":".local-experiment-state/production-chat-wire-final.json"},
+    "finalScopedRoutingAndDefaultClosedGate": {"passed":68,"failed":0,"receipt":".local-experiment-state/production-chat-final-routing.json","note":"Overlaps earlier checks; totals are not additive."},
+    "frontendTypecheck": "PASS",
+    "backendTypecheckAndBuild": "PASS",
+    "productionFrontendBuild": "PASS; existing large-bundle warning",
+    "backendDependencyBundle": "PASS; no private experiment or synthetic one-shot fixture imports",
+    "whitespace": "PASS for changed tracked code; Git reports only existing line-ending conversion notices",
+    "ownerAuthorizationHashes": "11/11 unchanged",
+    "privateExperimentSourceHashes": "7/7 unchanged",
+    "frontendSecretAndPrivateExperimentMarkers": "None found; secret value was compared internally and not printed",
+    "actualLocalHTTP": {"localhost5173":200,"chat18086Health":200,"chat18086UnauthenticatedAccess":401},
+    "actualLoopbackProductionHTTP": "PASS with synthetic verified identities and mocked provider/records, including Free/Premium, consent, shared credit finalization, concurrency, restart/replay, UTC rollover, corrupt spending state, token/pricing limits and account isolation",
+    "firestoreEmulator": "NOT VERIFIED: ECONNREFUSED 127.0.0.1:18787. Check aborted without production fallback or writes.",
+    "realBrowserAndSignedInRenderAcceptance": "NOT VERIFIED in this task",
+    "realInference": "NOT RUN; not authorized for this task"
+  },
+  "deploymentPreparationOnly": {
+    "backendBuild": "npm ci --include=dev && npm run build:backend",
+    "backendStart": "npm start",
+    "runtimeDependencies": "Deploy the reviewed backend patch with its existing runtime dependency closure. build:backend produces dist-backend/profileChatHistory.js and profileChatGuidance.js used by the permissioned reader. Do not deploy server.js alone or include local receipt/.env/private experiment files.",
+    "credentials": "Reuse existing Render OPENAI_API_KEY, FIREBASE_PROJECT_ID and authorized FIREBASE_SERVICE_ACCOUNT_JSON (or existing supported Admin credential configuration). No new owner UID, bridge secret or frontend credential is required for the public path.",
+    "serverSettings": "NODE_ENV=production; PROFILE_CHAT_PUBLIC_RELEASE=disabled; PROFILE_CHAT_PROVIDER_MODE=disabled until approval. Template lists separate required integer micro-USD reservation/caps, attempt cap, verified per-token rates and pricing expiry. No rates, caps, credentials or release flags were activated.",
+    "frontendSettings": "Existing production VITE_API_BASE_URL points to the authorized Render Suggestion service (default https://z-project-ba3t.onrender.com). No secret-bearing VITE variables. Keep current local owner configuration unchanged during rollout.",
+    "rollback": "Disable PROFILE_CHAT_PUBLIC_RELEASE and restart/redeploy only the backend configuration; this blocks new production context/inference immediately after reload. Disable PROFILE_CHAT_PROVIDER_MODE independently to block fresh model dispatch while preserving existing durable reply recovery. Do not delete ledger receipts or reset credits. The public switch does not silently revoke the separate owner trial.",
+    "remainingApproval": "Owner review of provider pricing, per-user/global Chat reservation caps and attempt caps; authorization for a controlled deployment with public release still off; real Auth/Firestore/Render/browser acceptance; separate explicit launch approval before enabling public release and approved-render provider mode. No paid acceptance request is implied."
+  }
+}
