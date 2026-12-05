@@ -37,8 +37,7 @@ import {
 } from "./aiRecommendationQuota.js";
 import { METHOD_POOL } from "./methodPool.js";
 import { attachRecommendationHowTo, hasReviewedHowTo } from "./recommendationHowTo.js";
-import { createFirebaseProfileChatReader, createProfileChatService, localProfileChatEnabled } from "./profileChat.js";
-import { mountProfileChatQuotaBridge, readProfileChatQuotaBridgeConfig } from "./profileChatQuotaBridge.js";
+import { createFirebaseProfileChatReader, createProfileChatService } from "./profileChat.js";
 import { mountProductionProfileChat,profileChatProductionConfig as readProductionChatConfig } from "./profileChatProduction.js";
 import {
   createFirebaseTrainingQuotaManager,
@@ -736,14 +735,14 @@ function createOpenAIClient() {
 }
 
 export function createRecommendationApp({
-  profileChatEnabled = localProfileChatEnabled(),
+  profileChatEnabled = false,
   profileChatReader,
   profileChatConversationMode = "profile-only",
   profileChatMessageQuota,
-  profileChatQuotaBridgeConfig = readProfileChatQuotaBridgeConfig(),
   profileChatProductionConfig,
   profileChatProductionReader,
   profileChatProductionContext,
+  profileChatPricing,
   openAIClient,
   verifyFirebaseToken = verifyFirebaseIdToken,
   aiRecommendationQuotaManager,
@@ -762,7 +761,9 @@ export function createRecommendationApp({
 } = {}) {
   const app = express();
   const client = openAIClient ?? createOpenAIClient();
-  const productionChatConfig=profileChatProductionConfig ?? (process.env.NODE_ENV==="production"?readProductionChatConfig():null);
+  // The same native Chat API runs in development and on Render. Only offline
+  // tests may inject the historical mock service, never environment flags.
+  const productionChatConfig=profileChatProductionConfig ?? (process.env.NODE_ENV==="test"&&profileChatEnabled?null:readProductionChatConfig());
   const aiRecommendationQuota =
     aiRecommendationQuotaManager
     ?? createFirebaseAIRecommendationQuotaManager({
@@ -863,13 +864,11 @@ export function createRecommendationApp({
     }
   );
   app.use(createFirebaseAuthMiddleware({
-    includeProjectId: Boolean(profileChatMessageQuota || profileChatQuotaBridgeConfig || productionChatConfig),
+    includeProjectId: Boolean(profileChatMessageQuota || productionChatConfig),
     verifyToken: verifyFirebaseToken,
     logger,
     now
   }));
-  mountProfileChatQuotaBridge(app,{quota:aiRecommendationQuota,config:profileChatQuotaBridgeConfig,now,logger,
-    rateLimit:createTrainingRateLimitMiddleware({limit:30,windowMs:RECOMMEND_RATE_WINDOW_MS,now})});
   // Phase 2A is deliberately incapable of production writes. No frontend uses
   // this route. The explicit flag AND loopback/demo checks are server-owned.
   let completionServicePromise;
@@ -917,7 +916,7 @@ export function createRecommendationApp({
   if(productionChatConfig){
     let readers;
     const loadReaders=()=>readers??=import("./scripts/profile-chat-records.mjs").then(module=>({read:module.createOwnProfileRecordReader({normalProjectId:productionChatConfig.projectId,allowDemo:false,allowMissingOwnerDocument:true}),select:module.prepareLocalRecordContext}));
-    mountProductionProfileChat(app,{config:productionChatConfig,quota:aiRecommendationQuota,client,now,
+    mountProductionProfileChat(app,{config:productionChatConfig,quota:aiRecommendationQuota,client,now,pricing:profileChatPricing,
       readProfile:profileChatProductionReader??(async(...args)=>(await loadReaders()).read(...args)),
       selectContext:profileChatProductionContext??(async(...args)=>{const context=(await loadReaders()).select(...args);return{...context,state:{...context.state,recordsShared:true}};}),
       rateLimit:createTrainingRateLimitMiddleware({limit:30,windowMs:RECOMMEND_RATE_WINDOW_MS,now})});
@@ -1521,7 +1520,8 @@ if (entryFile === currentFile) {
 
   const app = createRecommendationApp();
 
-  app.listen(PORT, "0.0.0.0", () => {
+  // Undeployed development code must not expose an enabled API on the LAN.
+  app.listen(PORT, process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1", () => {
     console.log(`Server running on port ${PORT}`);
   });
 }

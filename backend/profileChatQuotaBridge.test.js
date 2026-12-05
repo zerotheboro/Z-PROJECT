@@ -1,13 +1,20 @@
 import { it,expect,vi,afterEach } from "vitest";
 import { once } from "node:events";
 import { randomUUID,createHash } from "node:crypto";
-import { createRecommendationApp,AI_RECOMMENDATION_STANDARD_MODEL as model } from "../server.js";
+import { createRecommendationApp as createNativeApp,AI_RECOMMENDATION_STANDARD_MODEL as model } from "../server.js";
 import { createFirebaseAIRecommendationQuotaManager } from "../aiRecommendationQuota.js";
 import { createRemoteRecommendationCredits,createConfiguredRecommendationCredits } from "../scripts/profile-chat-shared-authority.mjs";
-import { PROFILE_CHAT_QUOTA_PATH,readProfileChatQuotaBridgeConfig,quotaBridgeSignature } from "../profileChatQuotaBridge.js";
+import { mountProfileChatQuotaBridge,PROFILE_CHAT_QUOTA_PATH,readProfileChatQuotaBridgeConfig,quotaBridgeSignature } from "../profileChatQuotaBridge.js";
 import express from "express";
 import { attachLocalProfileChat } from "../scripts/local-profile-chat.mjs";
 import { createWithheldProfileChatReader } from "../profileChat.js";
+// Archived bridge protocol replay only. The normal backend no longer mounts
+// these endpoints, even when obsolete environment variables remain present.
+function createRecommendationApp(options) {
+  const app=createNativeApp(options);
+  mountProfileChatQuotaBridge(app,{quota:options.aiRecommendationQuotaManager,config:options.profileChatQuotaBridgeConfig,now:options.now,logger:options.logger});
+  return app;
+}
 class DB {
   documents=new Map();tail=Promise.resolve();
   collection(name){return{doc:id=>this.ref(`${name}/${id}`)}}

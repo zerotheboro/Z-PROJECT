@@ -1,0 +1,102 @@
+PROFILE CHAT: DEPLOYMENT-CONTROLLED PUBLIC ARCHITECTURE
+
+This supersedes the owner acceptance/bridge activation instructions. Do not
+deploy this backend revision without owner approval: deploying its authenticated
+Chat endpoint makes the API available even before publishing a frontend.
+There is no Chat release switch, owner UID, manifest, hash or trial deadline.
+
+ARCHITECTURE
+Existing server.js handles both Suggestion and Chat. Same OPENAI_API_KEY,
+OpenAI client, Firebase project, account verification, Firestore and shared
+aiRecommendationDailyUsage ledger. Free 3/Premium 10 successful replies per UTC
+day. Relevant owner records only; explicit external-sharing consent is required
+before inference. Existing accepted-evidence gates remain unchanged.
+
+MINIMUM SERVER CONFIGURATION
+Reuse the existing Suggestion OPENAI_API_KEY and FIREBASE_PROJECT_ID. Reuse its
+FIREBASE_SERVICE_ACCOUNT_JSON or existing GOOGLE_APPLICATION_CREDENTIALS.
+Render uses NODE_ENV=production and its existing PORT configuration.
+Four existing durable spending controls remain necessary, without defaults:
+PROFILE_CHAT_TURN_RESERVATION_MICROUSD - worst-case reserved cost per attempt
+PROFILE_CHAT_USER_DAILY_MICROUSD - per-user UTC daily cost ceiling
+PROFILE_CHAT_GLOBAL_DAILY_MICROUSD - cross-account Chat daily cost ceiling
+PROFILE_CHAT_USER_DAILY_ATTEMPTS - per-user attempts, including failures
+Reuse only approved values; do not infer approval from product-credit counts.
+No amount has been increased or activated by this change. These dollar caps
+currently cover Chat; they are not a combined Suggestion+Chat dollar ceiling.
+Pricing is centrally refreshed/verified; unconfirmed pricing fails closed.
+No manual token-price or pricing-expiration configuration is required.
+
+DEVELOPMENT WITHOUT PUBLISHING
+Undeployed code cannot execute on the existing deployed Render service. Run the
+same unified server locally (not a separate Chat server), loopback only:
+  $env:NODE_ENV='development'
+  $env:PORT='18084'
+  npm run server
+Do not replace an occupied 18084 process until its current purpose is confirmed.
+Use the SAME authorized Firebase project/credential and approved spending caps;
+do not substitute demo Emulators for a normal account or create a quota copy.
+For the local frontend set VITE_API_BASE_URL=http://127.0.0.1:18084 in the existing
+ignored .env.development.local, then npm run dev. This is the shared API setting
+for Suggestion and Chat, not a Chat override. Do not change it while 18084 serves
+an incompatible demo environment. Existing public frontend/build stays on Render.
+Profile URL: http://localhost:5173/#/training/profile
+No paid requests are sent automatically on startup or opening the Profile.
+
+CURRENT LOCAL PREREQUISITES
+The inspected root .env has the OpenAI key but no Firebase Admin credential and
+none of the four spending settings. This blocks genuine unified local charging.
+Port 18084 currently runs the existing Stage 4G Training launcher. It was not
+replaced or repointed. The obsolete 18086 Chat process was identified and stopped.
+Do not copy secrets into VITE variables, Git or this document. Configure an
+already authorized server credential locally only through the owner's secure
+credential channel; no credential was created or copied by this task.
+
+HISTORICAL RETIREMENT
+The old local paid launcher and native owner reservation entry are retired.
+The main backend no longer mounts the bridge; normal dev never starts 18086.
+Keep .local-profile-chat-state, source receipts, frozen manifest, in-flight lock,
+Firestore lifetime counters and shared response receipts unchanged. Unused trial
+capacity is NOT transferred into daily budgets. Pending shared receipts continue
+to reserve their credit and cannot silently trigger duplicate inference.
+Read-only local reconciliation:
+  node scripts/run-sanitized.mjs scripts/reconcile-profile-chat-history.mjs
+To reconcile any historical native Render usage, export the existing lifetime
+document read-only using the already authorized backend Admin environment, then
+pass --remote-snapshot <file>. Do not clear unresolved records or unlock the
+predecessor. A local snapshot alone does not prove Render's terminal state.
+Obsolete owner/bridge/expiry environment variables are ignored by the native
+backend; remove them from Render only during the approved deployment cleanup.
+
+RELEASE / ROLLBACK (REQUIRES OWNER DEPLOYMENT APPROVAL)
+1. Review this backend patch and retain the existing deployment/ledger snapshot.
+2. Configure existing approved dollar limits, same OpenAI/Firebase credentials.
+   During approved deployment cleanup, remove the obsolete release/provider,
+   owner-acceptance and quota-bridge variables and manual token-price/expiry
+   settings. Archive their history privately; do not erase stored records.
+   In particular, OWNER_ACCEPTANCE and QUOTA_BRIDGE_MODE must not remain enabled
+   in an old revision after rollback. Missing flags keep that old path closed.
+3. Build with npm ci --include=dev && npm run build:backend; start npm start.
+4. Deploying this revision publishes the authenticated API. No additional switch.
+5. Verify unauthenticated access 401; authenticated normal accounts get their
+   shared balance. Verify consent and context ownership without sending inference.
+6. Only the owner sends an expressly authorized real message. A validated usable
+   reply costs one shared credit; errors cost zero product credits, while actual
+   provider attempt reservations remain durable. Check Suggestion's same balance.
+7. Roll back server code to the retained prior revision to stop the new endpoint.
+   Keep spending counters and response receipts; never reset allowances or
+   re-enable the old frozen trial. Rollback must not revive bridge/owner dispatch.
+No experiment source, rule change, frontend redesign or question activation is
+part of this patch. Existing uncommitted work must not be blindly published.
+
+VERIFICATION IN THIS TASK
+245 distinct focused/regression assertions passed (offline synthetic providers),
+including accounting, UTC reset, Free/Premium access, consent, isolation, source
+identity, numerical validation and historical reconciliation. Frontend/backend
+typechecks and builds passed; frontend retains its chunk-size warning.
+git diff --check passed. Historical owner files 11/11 and private experiment
+sources 7/7 match their prior hashes. Local frozen source: 4 consumed attempts,
+USD0.02 reserved, 0 unresolved local receipts; no records changed. Remote lifetime
+state was not read and must not be reported reconciled. Browser acceptance and
+real inference were not performed. Local frontend responds HTTP200. No paid call,
+balance reset, credential creation, deployment, commit or push occurred.

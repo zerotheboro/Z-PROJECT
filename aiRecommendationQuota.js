@@ -631,21 +631,11 @@ export function createFirebaseAIRecommendationQuotaManager({
     async getProfileChatOwnerAcceptanceAccess(uid,grant) {
       if(uid!==grant.ownerUid)throw new AIRecommendationReservationError("Owner mismatch");
       const doc=await getFirestore().collection(AI_DAILY_USAGE_COLLECTION).doc(ownerAcceptanceDocument(grant)).get();
-      return ownerAcceptanceState(grant,doc.exists?doc.data():undefined);
+      return {...ownerAcceptanceState(grant,doc.exists?doc.data():undefined),available:false,retired:true};
     },
-    async reserveProfileChatOwnerAcceptance({uid,requestId},grant) {
-      if(uid!==grant.ownerUid)throw new AIRecommendationReservationError("Owner mismatch");
-      const c=receipt({uid,requestId,requestHash:"0".repeat(64)}),dayKey=utcDayKey(now());
-      if(c.dayKey!==dayKey)throw new AIRecommendationReservationError("Request day changed");
-      const db=getFirestore(),refs=references(db,quotaIdentity({uid}),dayKey),lifetime=db.collection(AI_DAILY_USAGE_COLLECTION).doc(ownerAcceptanceDocument(grant));
-      return db.runTransaction(async tx=>{
-        const owner=await tx.get(refs.usage),prior=await tx.get(lifetime),value=owner.exists?owner.data():{};
-        const reservations=normalizeReservations(value.reservations,now()),stored=reservations[c.id],state=ownerAcceptanceState(grant,prior.exists?prior.data():undefined);
-        if(!state.available||!stored||stored.feature!=="profile-chat"||stored.state!=="pending"||stored.responseReady||stored.providerAttemptReserved)throw new AIRecommendationReservationError("Existing owner grant cannot dispatch");
-        reservations[c.id]={...stored,providerAttemptReserved:true,providerReservationMicrousd:5000};
-        tx.set(refs.usage,{...value,reservations,updatedAt:FieldValue.serverTimestamp()});
-        tx.set(lifetime,{grantHash:state.grantHash,attempts:state.attempts+1,reservedMicrousd:state.reservedMicrousd+5000,inflight:c.id,updatedAt:FieldValue.serverTimestamp()});
-      });
+    async reserveProfileChatOwnerAcceptance() {
+      // Historical counters remain readable, but cannot authorize new work.
+      throw new AIRecommendationReservationError("Historical owner acceptance is retired; no new authorization was created");
     },
     async finishProfileChatOwnerAcceptance({uid,requestId},grant) {
       if(uid!==grant.ownerUid)throw new AIRecommendationReservationError("Owner mismatch");

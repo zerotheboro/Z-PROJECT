@@ -16,7 +16,7 @@ export const useProfileChat = () => useContext(ChatContext);
 type Message = { role: "user" | "assistant"; text: string; citations?: ProfileFact[]; answerKind?: ProfileAnswerKind; simulated?: boolean };
 const kindLabels: Record<Exclude<ProfileAnswerKind, "profile-evidence">, string> = { "general-explanation": "General explanation", "curriculum-guidance": "General study guidance", "missing-profile-evidence": "Requested evidence unavailable" };
 
-/** Live calls require an explicit local/demo opt-in AND server access check. */
+/** Native calls require verified account access and separate sharing consent. */
 export default function ProfileAssistantLayout({ context, connector, children }: {
   context: ProfileAssistantContext; connector?: ProfileChatConnector; children: ReactNode;
 }) {
@@ -51,7 +51,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
   const production = productionProfileChat(),liveRecords = production || trialLive;
   const mock = mockProfileChat() && !trialLive;
   const recordsWithheld = profileChatRecordsWithheld();
-  const useRecords = (mockProfileChat() || production && (sessionState?.publicRelease===true||sessionState?.ownerAcceptance===true)) && local && !connector && Boolean(context.ownerUid && auth.currentUser?.uid === context.ownerUid && !auth.currentUser.isAnonymous);
+  const useRecords = (mockProfileChat() || production && sessionState?.available===true) && local && !connector && Boolean(context.ownerUid && auth.currentUser?.uid === context.ownerUid && !auth.currentUser.isAnonymous);
   const recordData = useRecords && recordContext?.context === recordSource ? recordContext.data : null;
   const storageKey = context.ownerUid && auth.currentUser?.uid === context.ownerUid ? `edulience-profile-chat-v1:${auth.app?.options.projectId ?? "configured"}:${context.ownerUid}:${useRecords ? "shared" : "unshared"}` : null;
   const [restoredFor, setRestoredFor] = useState<string | null>(null);

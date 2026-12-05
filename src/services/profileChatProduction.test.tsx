@@ -8,7 +8,7 @@ import {profileChatBase,profileChatSessionAccess} from "./profileChat";
 const mocks=vi.hoisted(()=>({auth:{currentUser:null as User|null},fetch:vi.fn()}));
 vi.mock("../firebase",()=>({auth:mocks.auth}));
 vi.mock("./localTrainingCompletionConfig",()=>({localCompletionConfig:()=>null}));
-const meta={protocol:"edulience-profile-chat-production-1",publicRelease:true,available:true,transportMode:"live",paidInference:"release-gated",recordsPolicy:"authenticated-profile-context",scope:"legacy-profile-only",acceptedEvidence:"not-enabled",conversationMode:"educational",profileState:{status:"withheld"}};
+const meta={protocol:"edulience-profile-chat-production-1",available:true,transportMode:"live",paidInference:"budget-controlled",recordsPolicy:"authenticated-profile-context",scope:"legacy-profile-only",acceptedEvidence:"not-enabled",conversationMode:"educational",profileState:{status:"withheld"}};
 const credits=(plan="free")=>({limit:plan==="premium"?10:3,used:0,reserved:0,remaining:plan==="premium"?10:3,plan,deep:{limit:plan==="premium"?1:0,used:0,reserved:0,remaining:plan==="premium"?1:0,available:plan==="premium"},dayKey:"2026-12-05",timezone:"UTC"});
 const context=(uid="free")=>({ownerUid:uid,scope:"saved Profile",facts:[],limitations:[]});
 const fact={id:"owned-Lab",checkpoint:"manual:owned",label:"Abbreviation Lab",value:1,unit:"ratio",correct:4,total:4,date:"2026-11-02T12:00:00Z",source:"legacy individual practice",definition:"Recorded score",provenance:{kind:"individual-training",recordId:"owned",sessionId:"owned",methodId:"abbreviation",methodName:"ABBREVIATION!",phase:"Lab"}};
@@ -30,8 +30,8 @@ it.each(["free","premium"])("routes %s directly to Render, automatically retriev
 it("uses the Render route in production builds even if a local testing API override remains configured",()=>{
   vi.stubEnv("PROD",true);vi.stubEnv("VITE_PROFILE_CHAT","mock-local");vi.stubEnv("VITE_PROFILE_CHAT_API_BASE_URL","http://127.0.0.1:18086");expect(profileChatBase()).toBe("https://z-project-ba3t.onrender.com");
 });
-it("opens the same production UI and consent flow for the authorized acceptance owner while public access stays off",async()=>{
-  mocks.fetch.mockImplementation(async(url)=>url.endsWith("/access")?ok({...meta,publicRelease:false,ownerAcceptance:true,sharedCredits:credits()}):ok({...meta,publicRelease:false,ownerAcceptance:true,facts:[],limitations:[],state:{suggestions:[]}}));
+it("opens normal authenticated context and consent without trial metadata or expiration",async()=>{
+  mocks.fetch.mockImplementation(async(url)=>url.endsWith("/access")?ok({...meta,localSession:{expiresAt:1,reason:"expired"},sharedCredits:credits()}):ok({...meta,localSession:{expiresAt:1,reason:"expired"},facts:[],limitations:[],state:{suggestions:[]}}));
   render(<ProfileAssistantLayout context={context()}>Profile</ProfileAssistantLayout>);fireEvent.click(screen.getByRole("button",{name:"AI chat"}));await screen.findByRole("button",{name:"Allow sharing with AI"});
   await waitFor(()=>expect(mocks.fetch.mock.calls.some(([url])=>url.endsWith("/context"))).toBe(true));expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
   expect(mocks.fetch.mock.calls[0][0]).toBe("https://z-project-ba3t.onrender.com/api/profile-chat/access");
@@ -40,7 +40,7 @@ it("keeps the public release closed without fetching records or sending a provid
   mocks.fetch.mockResolvedValue(ok({...meta,publicRelease:false,available:false,reason:"release-disabled",sharedCredits:credits()}));render(<ProfileAssistantLayout context={context()}>Profile</ProfileAssistantLayout>);fireEvent.click(screen.getByRole("button",{name:"AI chat"}));await screen.findByText("AI chat is not available yet.");expect(mocks.fetch).toHaveBeenCalledOnce();expect(screen.queryByRole("button",{name:"Allow sharing with AI"})).toBeNull();
 });
 it("does not accept a legacy/local owner service as production authorization",async()=>{
-  mocks.fetch.mockResolvedValue(ok({available:true,scope:"legacy-profile-only",acceptedEvidence:"not-enabled",sharedCredits:credits()}));await expect(profileChatSessionAccess("free",new AbortController().signal)).rejects.toThrow("production Chat release");
+  mocks.fetch.mockResolvedValue(ok({available:true,scope:"legacy-profile-only",acceptedEvidence:"not-enabled",sharedCredits:credits()}));await expect(profileChatSessionAccess("free",new AbortController().signal)).rejects.toThrow("native Chat service");
 });
 it("clears consent and ignores a late previous-account context response",async()=>{
   let finish:(v:ReturnType<typeof ok>)=>void=()=>{};mocks.fetch.mockImplementation(async(url,init)=>url.endsWith("/access")?ok({...meta,sharedCredits:credits()}):init.headers.Authorization==="Bearer free-token"?new Promise(resolve=>{finish=resolve;}):ok({...meta,facts:[],limitations:[],state:{suggestions:[]}}));

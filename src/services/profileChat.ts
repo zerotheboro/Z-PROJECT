@@ -7,12 +7,12 @@ import type { AIRecommendationAccess } from "./aiRecommendationAccess";
 import {resolveRecommendationApiBase} from "./recommendationApi";
 
 export const mockProfileChat = () => import.meta.env.DEV && !import.meta.env.PROD && import.meta.env.VITE_PROFILE_CHAT === "mock-local";
-export const productionProfileChat = () => import.meta.env.PROD || import.meta.env.DEV && import.meta.env.VITE_PROFILE_CHAT === "production";
+export const productionProfileChat = () => !mockProfileChat();
 const ownerTrialSessions = new WeakMap<object, boolean>();
 export const ownerTrialProfileChat = () => Boolean(auth.currentUser && ownerTrialSessions.get(auth.currentUser));
 export const profileChatRecordsWithheld = () => import.meta.env.DEV && !import.meta.env.PROD && (mockProfileChat() || import.meta.env.VITE_PROFILE_CHAT_RECORDS === "none");
 export const educationalProfileChat = () => Boolean(profileChatBase()) && (productionProfileChat() || profileChatRecordsWithheld() || import.meta.env.VITE_PROFILE_CHAT_CONVERSATION_MODE === "educational");
-export type ProfileChatSession = { available: boolean; mode: "mock" | "live" | "disabled"; reason: string; expiresAt: number | null; publicRelease?:boolean; ownerAcceptance?:boolean; turnsRemaining?: number; messageAllowance?: ProfileChatMessageAllowance; sharedCredits?: AIRecommendationAccess | null };
+export type ProfileChatSession = { available: boolean; mode: "mock" | "live" | "disabled"; reason: string; expiresAt: number | null; turnsRemaining?: number; messageAllowance?: ProfileChatMessageAllowance; sharedCredits?: AIRecommendationAccess | null };
 function sharedCredits(data: object): AIRecommendationAccess | null | undefined {
   if (!("sharedCredits" in data)) return undefined;
   if (data.sharedCredits === null) return null;
@@ -39,8 +39,8 @@ export class ProfileRecordContextError extends Error {
 const isAnswerKind = (value: unknown): value is ProfileAnswerKind => typeof value === "string" &&
   ["general-explanation", "curriculum-guidance", "profile-evidence", "missing-profile-evidence"].includes(value);
 
-/** Production shares Suggestion's Render origin; development retains its
- * explicitly configured local owner/mock path without an automatic fallback. */
+/** Native Chat always shares Suggestion's configured API origin. Only explicit
+ * synthetic mocks retain the historical loopback adapter for offline tests. */
 export function profileChatBase(): string | null {
   if(productionProfileChat()){try{return resolveRecommendationApiBase();}catch{return null;}}
   if (!import.meta.env.DEV || import.meta.env.PROD || !["owner-approved-local", "mock-local"].includes(import.meta.env.VITE_PROFILE_CHAT ?? "")) return null;
@@ -107,30 +107,29 @@ async function call(ownerUid: string, path: string, signal: AbortSignal, body?: 
 export async function profileChatSessionAccess(ownerUid: string, signal: AbortSignal): Promise<ProfileChatSession> {
   const data = await call(ownerUid, "/access", signal);
   const production=productionProfileChat();
-  const ownerTrial = data && typeof data === "object" && "trialPolicy" in data && data.trialPolicy === "authenticated-owner-records-1" &&
+  const ownerTrial = !production && data && typeof data === "object" && "trialPolicy" in data && data.trialPolicy === "authenticated-owner-records-1" &&
     "transportMode" in data && data.transportMode === "live" && "paidInference" in data && data.paidInference === "owner-approved-bounded";
   if (!data || typeof data !== "object" || !("available" in data) || typeof data.available !== "boolean" ||
     !("scope" in data) || data.scope !== "legacy-profile-only" || !("acceptedEvidence" in data) || data.acceptedEvidence !== "not-enabled")
     throw new Error("Unconfirmed profile chat availability");
-  if(production && (!("protocol" in data)||data.protocol!=="edulience-profile-chat-production-1"||!("publicRelease" in data)||typeof data.publicRelease!=="boolean"||!("transportMode" in data)||data.transportMode!=="live"||!("recordsPolicy" in data)||data.recordsPolicy!=="authenticated-profile-context"))throw new Error("Unconfirmed production Chat release");
+  if(production && (!("protocol" in data)||data.protocol!=="edulience-profile-chat-production-1"||!("transportMode" in data)||data.transportMode!=="live"||!("recordsPolicy" in data)||data.recordsPolicy!=="authenticated-profile-context"))throw new Error("Unconfirmed native Chat service");
   if (!production && educationalProfileChat() && (!("conversationMode" in data) || data.conversationMode !== "educational" ||
     !("profileState" in data) || !data.profileState || typeof data.profileState !== "object" || !("status" in data.profileState) ||
     !(profileChatRecordsWithheld() ? data.profileState.status === "withheld" : data.profileState.status === "empty")))
     throw new Error("Empty account session unavailable");
   if (mockProfileChat() && !ownerTrial && (!("transportMode" in data) || data.transportMode !== "mock" || !("paidInference" in data) || data.paidInference !== "disabled")) throw new Error("Mock-only session unavailable");
   if (!mockProfileChat() && "transportMode" in data && data.transportMode === "mock") throw new Error("Mock backend does not authorize real-model chat");
-  const local = "localSession" in data && data.localSession && typeof data.localSession === "object" ? data.localSession : null;
+  const local = !production && "localSession" in data && data.localSession && typeof data.localSession === "object" ? data.localSession : null;
   const expiresAt = local && "expiresAt" in local && typeof local.expiresAt === "number" && Number.isSafeInteger(local.expiresAt) ? local.expiresAt : null;
   const remaining = local && "turnsRemaining" in local && typeof local.turnsRemaining === "number" && Number.isSafeInteger(local.turnsRemaining) && local.turnsRemaining >= 0 ? local.turnsRemaining : undefined;
-  const allowance = messageAllowance(data);
+  const allowance = production ? undefined : messageAllowance(data);
   const credits = sharedCredits(data);
   const creditAuthorityMissing = (ownerTrial || !mockProfileChat()) && !("sharedCredits" in data);
   const ownerRemovedExpiry = local && "wallClockExpiration" in local && local.wallClockExpiration === "owner-removed" && "expiresAt" in local && local.expiresAt === null;
   if (ownerTrial && (expiresAt === null && !ownerRemovedExpiry || remaining === undefined || remaining > 10 || !allowance && !("sharedCredits" in data) || data.available && credits === null)) throw new Error("Bounded owner trial could not be verified");
   if (auth.currentUser?.uid === ownerUid) ownerTrialSessions.set(auth.currentUser, Boolean(ownerTrial));
   return { available: data.available && !creditAuthorityMissing && allowance?.remaining !== 0 && (mockProfileChat() && !ownerTrial || credits?.remaining !== 0) && (expiresAt === null || Date.now() < expiresAt), mode: production || ownerTrial ? "live" : mockProfileChat() ? "mock" : data.available ? "live" : "disabled",
-    reason: creditAuthorityMissing ? "credits-unavailable" : credits?.remaining === 0 && (ownerTrial || !mockProfileChat()) ? "credits-exhausted" : allowance?.remaining === 0 ? "trial-limit" : expiresAt !== null && Date.now() >= expiresAt ? "expired" : production && "reason" in data && typeof data.reason==="string"?data.reason:local && "reason" in local && typeof local.reason === "string" ? local.reason : data.available ? "active" : "disabled", expiresAt, turnsRemaining: remaining,...(production?{publicRelease:"publicRelease" in data && data.publicRelease===true}:{}),
-    ...(production?{ownerAcceptance:"ownerAcceptance" in data&&data.ownerAcceptance===true}:{}),
+    reason: creditAuthorityMissing ? "credits-unavailable" : credits?.remaining === 0 && (ownerTrial || !mockProfileChat()) ? "credits-exhausted" : allowance?.remaining === 0 ? "trial-limit" : expiresAt !== null && Date.now() >= expiresAt ? "expired" : production && "reason" in data && typeof data.reason==="string"?data.reason:local && "reason" in local && typeof local.reason === "string" ? local.reason : data.available ? "active" : "disabled", expiresAt: production ? null : expiresAt, turnsRemaining: remaining,
     ...(credits !== undefined ? { sharedCredits: credits } : {}),
     ...(allowance ? { messageAllowance: allowance } : {}) };
 }
@@ -142,7 +141,7 @@ export async function getProfileChatRecordContext(ownerUid: string, signal: Abor
   const live = ownerTrialProfileChat();
   const production=productionProfileChat();
   if (!data || typeof data !== "object" || !("recordsPolicy" in data) || data.recordsPolicy !== (production?"authenticated-profile-context":live ? "owner-consented-provider-context" : "student-opt-in-local-preview") ||
-    !("transportMode" in data) || data.transportMode !== (production||live ? "live" : "mock") || !("paidInference" in data) || data.paidInference !== (production?"release-gated":live ? "owner-approved-bounded" : "disabled") ||
+    !("transportMode" in data) || data.transportMode !== (production||live ? "live" : "mock") || !("paidInference" in data) || (production ? !["budget-controlled","release-gated"].includes(String(data.paidInference)) : data.paidInference !== (live ? "owner-approved-bounded" : "disabled")) ||
     // 53 snapshot + 30 manual + 40 assessment (including Baselines) + count.
     !("facts" in data) || !Array.isArray(data.facts) || data.facts.length > 124 || !data.facts.every(fact) ||
     !("limitations" in data) || !Array.isArray(data.limitations) || data.limitations.length > 20 || data.limitations.some(v => typeof v !== "string" || v.length > 2000)) throw new Error("Unconfirmed record summary");

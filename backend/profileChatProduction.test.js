@@ -4,7 +4,7 @@ import {randomUUID} from "node:crypto";
 import {createRecommendationApp} from "../server.js";
 import {createFirebaseAIRecommendationQuotaManager,AI_DAILY_USAGE_COLLECTION} from "../aiRecommendationQuota.js";
 import {profileChatProductionConfig} from "../profileChatProduction.js";
-import {acceptanceHash,OWNER_ACCEPTANCE_PROTOCOL,ownerAcceptanceDocument} from "../profileChatAcceptance.js";
+import {acceptanceHash,ownerAcceptanceDocument} from "../profileChatAcceptance.js";
 class DB {
   documents=new Map();tail=Promise.resolve();
   collection(name){return{doc:id=>this.ref(`${name}/${id}`)}}
@@ -12,32 +12,32 @@ class DB {
   runTransaction(fn){const work=this.tail.then(async()=>{const writes=[];const value=await fn({get:r=>r.get(),set:(r,v,o)=>writes.push([r,v,o])});for(const[r,v,o]of writes)this.documents.set(r.path,o?.merge?{...this.documents.get(r.path),...v}:v);return value;});this.tail=work.catch(()=>{});return work;}
 }
 const initial=Date.UTC(2026,11,5,12),project="normal-project";
-const settings={PROFILE_CHAT_PUBLIC_RELEASE:"enabled",PROFILE_CHAT_PROVIDER_MODE:"approved-render",FIREBASE_PROJECT_ID:project,PROFILE_CHAT_TURN_RESERVATION_MICROUSD:"5000",PROFILE_CHAT_USER_DAILY_MICROUSD:"100000",PROFILE_CHAT_GLOBAL_DAILY_MICROUSD:"1000000",PROFILE_CHAT_USER_DAILY_ATTEMPTS:"20",PROFILE_CHAT_INPUT_MICROUSD_PER_TOKEN:"0.25",PROFILE_CHAT_OUTPUT_MICROUSD_PER_TOKEN:"0.5",PROFILE_CHAT_PRICING_VERIFIED_UNTIL:new Date(initial+86400000).toISOString()};
+const settings={FIREBASE_PROJECT_ID:project,PROFILE_CHAT_TURN_RESERVATION_MICROUSD:"5000",PROFILE_CHAT_USER_DAILY_MICROUSD:"100000",PROFILE_CHAT_GLOBAL_DAILY_MICROUSD:"1000000",PROFILE_CHAT_USER_DAILY_ATTEMPTS:"20",PROFILE_CHAT_INPUT_MICROUSD_PER_TOKEN:"0.25",PROFILE_CHAT_OUTPUT_MICROUSD_PER_TOKEN:"0.5",PROFILE_CHAT_PRICING_VERIFIED_UNTIL:new Date(initial+86400000).toISOString()};
 const fact=uid=>({id:`lab-${uid}`,checkpoint:`manual:${uid}-session`,label:"Active Recall Lab",value:.65,unit:"ratio",correct:13,total:20,date:"2026-11-02T12:00:00Z",source:"individual practice; legacy, not verified V2",definition:"Recorded accuracy",provenance:{kind:"individual-training",recordId:`${uid}-session`,sessionId:`${uid}-session`,methodId:"active-recall",methodName:"Active Recall",phase:"Lab"}});
 const servers=[];afterEach(async()=>{vi.unstubAllEnvs();for(const s of servers.splice(0)){s.closeAllConnections();await new Promise(done=>s.close(done));}});
-async function setup({db=new DB(),config=profileChatProductionConfig(settings),clock={value:initial},empty=false,bad=false}={}){
+async function setup({db=new DB(),config=profileChatProductionConfig(settings),clock={value:initial},empty=false,bad=false,pricing}={}){
   const q=createFirebaseAIRecommendationQuotaManager({getFirestore:()=>db,now:()=>clock.value});
   db.documents.set("users/premium/entitlements/current",{plan:"premium",status:"active"});
   const count=vi.fn(async()=>({object:"response.input_tokens",input_tokens:700}));
   const create=vi.fn(params=>({withResponse:async()=>{const input=JSON.parse(params.input),f=input.SERVER_PROFILE.facts[0];return{data:{model:"gpt-6-luna",output_text:JSON.stringify({answer:bad?"You scored 99%.":f?"Your saved Lab score is 65%.":"No saved scores are available. Opportunity cost is the next best alternative forgone.",factIds:f?[f.id]:[],supported:Boolean(f),answerKind:f?"profile-evidence":"missing-profile-evidence"})},response:{status:200}};}}));
   const reader=vi.fn(async(uid,id)=>{expect(id.uid).toBe(uid);expect(id.namespace).toBe(config?.projectId??project);return{facts:empty?[]:[fact(uid)],limitations:["Task results do not demonstrate mastery."],state:{status:empty?"empty":"available",qualifiedPillars:"not-authorized",acceptedEvidence:"not-enabled"}};});
   const client={baseURL:"https://api.openai.com/v1",maxRetries:0,responses:{inputTokens:{count},create}};
-  const app=createRecommendationApp({aiRecommendationQuotaManager:q,profileChatProductionConfig:config,profileChatProductionReader:reader,profileChatProductionContext:v=>v,openAIClient:client,now:()=>clock.value,
+  const app=createRecommendationApp({aiRecommendationQuotaManager:q,profileChatProductionConfig:config,profileChatProductionReader:reader,profileChatProductionContext:v=>v,profileChatPricing:pricing??{get:async()=>({inputMicrousdPerToken:.25,outputMicrousdPerToken:.5,pricingVerifiedUntil:clock.value+86400000})},openAIClient:client,now:()=>clock.value,
     verifyFirebaseToken:async token=>{if(!["free","premium","second-free","anonymous","wrong-project"].includes(token))throw Error("Invalid token");return{uid:token,aud:token==="wrong-project"?"other-project":config?.projectId??project,firebase:{sign_in_provider:token==="anonymous"?"anonymous":"password"}};},logger:{info(){},warn(){},error(){}}});
   const server=app.listen(0,"127.0.0.1");servers.push(server);await once(server,"listening");const base=`http://127.0.0.1:${server.address().port}`;
-  async function request(tail="/api/profile-chat/access",{uid="free",body,consent=false,id=`chat-${new Date(clock.value).toISOString().slice(0,10)}-${randomUUID()}`}={}){const r=await fetch(base+tail,{method:body===undefined?"GET":"POST",headers:{...(uid?{Authorization:`Bearer ${uid}`}:{ }),"Content-Type":"application/json","X-Edulience-Chat-Request-Id":id,...(consent?{"X-Edulience-Profile-Sharing":"allow"}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});return{status:r.status,body:await r.json()};}
+  async function request(tail="/api/profile-chat/access",{uid="free",body,consent=false,id=`chat-${new Date(clock.value).toISOString().slice(0,10)}-${randomUUID()}`}={}){const r=await fetch(base+tail,{method:body===undefined?"GET":"POST",headers:{...(uid?{Authorization:`Bearer ${uid}`}:{ }),"Content-Type":"application/json","X-Edulience-Chat-Request-Id":id,...(consent?{"X-Edulience-Profile-Sharing":"allow"}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});return{status:r.status,body:await r.json().catch(()=>null)};}
   const ask=(options={})=>request("/api/profile-chat",{body:{question:"Explain my latest Individual Training",messages:[]},consent:true,...options});
   return{db,q,clock,count,create,reader,request,ask,config};
 }
-it("keeps public release and provider dispatch off unless separately configured; wrong/demo realms cannot open release",async()=>{
-  expect(profileChatProductionConfig({}).released).toBe(false);expect(profileChatProductionConfig({...settings,FIREBASE_AUTH_EMULATOR_HOST:"127.0.0.1:9099"}).released).toBe(false);
+it("requires verified provider budgets and a matching non-emulator realm, without a Chat release switch",async()=>{
+  expect(profileChatProductionConfig({}).policy).toBe(null);expect(profileChatProductionConfig({...settings,FIREBASE_AUTH_EMULATOR_HOST:"127.0.0.1:9099"}).realmSafe).toBe(false);
   const s=await setup({config:profileChatProductionConfig({FIREBASE_PROJECT_ID:project})});
-  expect((await s.request()).body).toMatchObject({available:false,reason:"release-disabled",sharedCredits:{limit:3,remaining:3}});
-  expect((await s.request("/api/profile-chat/context")).status).toBe(503);expect((await s.ask()).status).toBe(503);expect(s.reader).not.toHaveBeenCalled();expect(s.count).not.toHaveBeenCalled();expect(s.create).not.toHaveBeenCalled();
+  expect((await s.request()).body).toMatchObject({available:false,reason:"provider-unavailable",sharedCredits:{limit:3,remaining:3}});
+  expect((await s.request("/api/profile-chat/context")).status).toBe(200);expect((await s.ask()).status).toBe(503);expect(s.count).not.toHaveBeenCalled();expect(s.create).not.toHaveBeenCalled();
 });
-it("mounts a closed production route by default instead of falling back to owner or development eligibility",async()=>{
+it("mounts the native route without legacy environment activation or a separate local backend",async()=>{
   vi.stubEnv("NODE_ENV","production");vi.stubEnv("FIREBASE_PROJECT_ID",project);vi.stubEnv("PROFILE_CHAT_PUBLIC_RELEASE","");
-  const s=await setup({config:null});expect((await s.request()).body).toMatchObject({protocol:"edulience-profile-chat-production-1",available:false,reason:"release-disabled"});expect((await s.ask()).status).toBe(503);expect(s.create).not.toHaveBeenCalled();
+  const s=await setup({config:null});expect((await s.request()).body).toMatchObject({protocol:"edulience-profile-chat-production-1",available:false,reason:"provider-unavailable"});expect((await s.ask()).status).toBe(503);expect(s.create).not.toHaveBeenCalled();
 });
 it("uses normal Free/Premium eligibility and the existing shared allowances without an owner UID or service secret",async()=>{
   const s=await setup();expect((await s.request()).body).toMatchObject({available:true,sharedCredits:{plan:"free",limit:3,remaining:3}});
@@ -66,7 +66,13 @@ it("enforces persistent per-user attempts/budget after provider failure and rest
 });
 it("treats high or unconfirmed token counts and expired pricing as unavailable without inference",async()=>{
   const s=await setup();s.count.mockResolvedValue({object:"response.input_tokens",input_tokens:4097});expect((await s.ask()).status).toBe(503);expect(s.create).not.toHaveBeenCalled();expect((await s.q.getAccess({uid:"free"})).used).toBe(0);
-  const expired=await setup({config:profileChatProductionConfig({...settings,PROFILE_CHAT_PRICING_VERIFIED_UNTIL:new Date(initial-1).toISOString()})});expect((await expired.request()).body.reason).toBe("provider-unavailable");expect((await expired.ask()).status).toBe(503);expect(expired.count).not.toHaveBeenCalled();
+  const expired=await setup({pricing:{get:async()=>({inputMicrousdPerToken:.25,outputMicrousdPerToken:.5,pricingVerifiedUntil:initial-1})}});expect((await expired.request()).body.reason).toBe("provider-unavailable");expect((await expired.ask()).status).toBe(503);expect(expired.count).not.toHaveBeenCalled();
+});
+it("uses central pricing without manual per-token or pricing-expiry environment values",async()=>{
+ const env={...settings};for(const key of Object.keys(env))if(/TOKEN|PRICING/.test(key))delete env[key];const s=await setup({config:profileChatProductionConfig(env)});expect((await s.request()).body.available).toBe(true);expect((await s.ask()).status).toBe(200);
+});
+it("does not increase an approved reservation when newly verified token rates would exceed it",async()=>{
+ const s=await setup({pricing:{get:async()=>({inputMicrousdPerToken:2,outputMicrousdPerToken:10,pricingVerifiedUntil:initial+86400000})}});expect((await s.request()).body.reason).toBe("provider-unavailable");expect((await s.ask()).status).toBe(503);expect(s.count).not.toHaveBeenCalled();expect((await s.q.getAccess({uid:"free"})).used).toBe(0);
 });
 it("keeps a fresh empty account honest and preserves unverified conversation context",async()=>{
   const s=await setup({empty:true});const result=await s.ask({body:{question:"What are my scores?",messages:[{role:"user",text:"I scored 65%"},{role:"assistant",text:"An unverified claim"}]}});expect(result.status).toBe(200);expect(result.body.factIds).toEqual([]);expect(result.body.text).toContain("No saved scores");const input=JSON.parse(s.create.mock.calls[0][0].input);expect(input.SERVER_PROFILE.facts).toEqual([]);expect(input.UNVERIFIED_CONVERSATION).toHaveLength(2);
@@ -80,42 +86,28 @@ it("resets daily provider/credit budgets at UTC and replays prior-day responses 
   const config=profileChatProductionConfig({...settings,PROFILE_CHAT_PRICING_VERIFIED_UNTIL:new Date(s.clock.value+86400000).toISOString()}),next=await setup({db:s.db,clock:s.clock,config});expect((await next.ask({id})).body.sharedCredits.used).toBe(0);expect(next.create).not.toHaveBeenCalled();expect((await next.ask()).status).toBe(200);expect(next.create).toHaveBeenCalledOnce();
 });
 it("serves durable reply recovery without fresh provider authorization and does not consume Premium Deep allowance",async()=>{
-  const s=await setup(),id=`chat-2026-12-05-${randomUUID()}`;await s.ask({uid:"premium",id});const expired=await setup({db:s.db,config:profileChatProductionConfig({...settings,PROFILE_CHAT_PROVIDER_MODE:"disabled"})});
+  const s=await setup(),id=`chat-2026-12-05-${randomUUID()}`;await s.ask({uid:"premium",id});const expired=await setup({db:s.db,pricing:{get:async()=>null}});
   expect((await expired.ask({uid:"premium",id})).body).toMatchObject({replayed:true,sharedCredits:{used:1,deep:{remaining:1}}});expect(expired.create).not.toHaveBeenCalled();expect((await expired.ask({uid:"premium"})).status).toBe(503);expect((await expired.q.getAccess({uid:"premium"})).used).toBe(1);
 });
 it("fails closed on corrupted durable provider spending state instead of silently resetting a budget",async()=>{
   const s=await setup();await s.ask();const record=[...s.db.documents.entries()].find(([,v])=>v.profileChatProviderSpend);record[1].profileChatProviderSpend={attempts:1,reservedMicrousd:-1};
   expect((await s.request()).status).toBe(503);expect((await s.ask()).status).toBe(503);expect(s.create).toHaveBeenCalledOnce();expect((await s.q.getAccess({uid:"free"})).used).toBe(1);
 });
-function acceptanceSettings(overrides={}){
-  const grant={protocol:OWNER_ACCEPTANCE_PROTOCOL,grantId:"owner-record-chat-2026-12-02-01",projectId:"edulience-920ba",ownerUid:"premium",model:"gpt-6-luna",inputTokens:4096,outputTokens:800,maxAttempts:10,reservationMicrousd:5000,totalReservationMicrousd:50000,consumedAttempts:8,consumedReservationMicrousd:40000,expiresAt:null,recordsPolicy:"explicit-per-request-owner-consent",acceptedEvidence:"not-enabled",sourceApprovalSha256:"a".repeat(64),sourceStateSha256:"b".repeat(64),predecessorFrozen:true,...overrides};
-  return{...settings,FIREBASE_PROJECT_ID:grant.projectId,PROFILE_CHAT_PUBLIC_RELEASE:"disabled",PROFILE_CHAT_OWNER_ACCEPTANCE:"enabled",PROFILE_CHAT_OWNER_ACCEPTANCE_MANIFEST:JSON.stringify(grant),PROFILE_CHAT_OWNER_ACCEPTANCE_SHA256:acceptanceHash(grant),PROFILE_CHAT_TURN_RESERVATION_MICROUSD:"",PROFILE_CHAT_USER_DAILY_MICROUSD:"",PROFILE_CHAT_GLOBAL_DAILY_MICROUSD:"",PROFILE_CHAT_USER_DAILY_ATTEMPTS:""};
-}
-it("uses the final production service for only the sealed owner, with public release off and no new public spending policy",async()=>{
-  const s=await setup({config:profileChatProductionConfig(acceptanceSettings())});
-  expect((await s.request(undefined,{uid:"premium"})).body).toMatchObject({available:true,publicRelease:false,ownerAcceptance:true,sharedCredits:{limit:10}});
-  expect((await s.request()).body).toMatchObject({available:false,reason:"release-disabled",ownerAcceptance:false});expect((await s.ask()).status).toBe(503);
-  expect((await s.request("/api/profile-chat/context",{uid:"premium"})).status).toBe(200);expect((await s.ask({uid:"premium",consent:false})).status).toBe(403);expect(s.create).not.toHaveBeenCalled();
-  expect((await s.ask({uid:"premium"})).body).toMatchObject({sharedCredits:{used:1,remaining:9},publicRelease:false,ownerAcceptance:true});expect(s.create).toHaveBeenCalledOnce();
+// Historical state is preserved, not imported as ordinary user authorization.
+it("ignores stale release, owner, bridge and pricing-expiry variables for every registered account",async()=>{
+ const config=profileChatProductionConfig({...settings,PROFILE_CHAT_PUBLIC_RELEASE:"disabled",PROFILE_CHAT_PROVIDER_MODE:"disabled",PROFILE_CHAT_OWNER_ACCEPTANCE:"enabled",PROFILE_CHAT_OWNER_ACCEPTANCE_MANIFEST:"not JSON",PROFILE_CHAT_OWNER_ACCEPTANCE_SHA256:"bad",PROFILE_CHAT_PRICING_VERIFIED_UNTIL:"2000-01-01",PROFILE_CHAT_QUOTA_BRIDGE_MODE:"invalid"});
+ const s=await setup({config});expect(config).not.toHaveProperty("acceptance");expect(config).not.toHaveProperty("released");
+ for(const uid of ["free","premium","second-free"]){expect((await s.request(undefined,{uid})).body.available).toBe(true);expect((await s.ask({uid})).status).toBe(200);}
+ expect(s.create).toHaveBeenCalledTimes(3);
 });
-it("preserves consumed lifetime attempts and reservations across restart and UTC reset, including failed replies",async()=>{
-  const config=profileChatProductionConfig(acceptanceSettings()),s=await setup({config,bad:true});await s.ask({uid:"premium"});expect((await s.q.getAccess({uid:"premium"})).used).toBe(0);
-  const id=`chat-2026-12-05-${randomUUID()}`,restarted=await setup({db:s.db,config});expect((await restarted.ask({uid:"premium",id})).status).toBe(200);
-  const lifetime=s.db.documents.get(`${AI_DAILY_USAGE_COLLECTION}/${ownerAcceptanceDocument(config.acceptance)}`);expect(lifetime).toMatchObject({attempts:10,reservedMicrousd:50000,inflight:null});
-  expect((await restarted.ask({uid:"premium",id})).body.replayed).toBe(true);expect(restarted.create).toHaveBeenCalledOnce();restarted.clock.value+=86400000;
-  const next=await setup({db:s.db,clock:restarted.clock,config:profileChatProductionConfig({...acceptanceSettings(),PROFILE_CHAT_PRICING_VERIFIED_UNTIL:new Date(restarted.clock.value+86400000).toISOString()})});
-  expect((await next.request(undefined,{uid:"premium"})).body.reason).toBe("provider-limit");expect((await next.ask({uid:"premium"})).status).toBe(503);expect((await next.q.getAccess({uid:"premium"})).used).toBe(0);expect(next.create).not.toHaveBeenCalled();
+it("never rewrites historical lifetime counters, unresolved reservations or original attempts",async()=>{
+ const s=await setup(),grant={grantId:"historic"},key=`${AI_DAILY_USAGE_COLLECTION}/${ownerAcceptanceDocument(grant)}`;
+ const prior={grantHash:acceptanceHash(grant),attempts:4,reservedMicrousd:20000,inflight:"unresolved-historical-request"};s.db.documents.set(key,prior);
+ expect((await s.ask()).status).toBe(200);expect(s.db.documents.get(key)).toEqual(prior);
+ await expect(s.q.reserveProfileChatOwnerAcceptance({uid:"free"},grant)).rejects.toThrow("retired");expect(s.db.documents.get(key)).toEqual(prior);
 });
-it("rejects an unfrozen predecessor, checksum mismatch, higher allowance, another project or reset snapshot",async()=>{
-  for(const change of [{predecessorFrozen:false},{maxAttempts:11},{totalReservationMicrousd:60000},{projectId:"other-project"}])expect(()=>profileChatProductionConfig(acceptanceSettings(change))).toThrow();
-  expect(()=>profileChatProductionConfig({...acceptanceSettings(),PROFILE_CHAT_OWNER_ACCEPTANCE_SHA256:"f".repeat(64)})).toThrow();
-  const s=await setup({config:profileChatProductionConfig(acceptanceSettings())});await s.ask({uid:"premium"});
-  const reset=await setup({db:s.db,config:profileChatProductionConfig(acceptanceSettings({consumedAttempts:0,consumedReservationMicrousd:0}))});expect((await reset.ask({uid:"premium"})).status).toBe(503);expect(reset.create).not.toHaveBeenCalled();
-});
-it("serializes owner dispatch and keeps uncertain outcomes locked, without blocking public-off guest restrictions",async()=>{
-  const s=await setup({config:profileChatProductionConfig(acceptanceSettings())});let release;const started=new Promise(resolve=>{release=resolve;});
-  let enter;s.count.mockImplementation(()=>{enter?.();return started.then(()=>({object:"response.input_tokens",input_tokens:700}));});
-  const entered=new Promise(resolve=>{enter=resolve;}),first=s.ask({uid:"premium"});await entered;expect((await s.ask({uid:"premium"})).status).toBe(503);release();expect((await first).status).toBe(200);expect(s.create).toHaveBeenCalledOnce();
-  s.create.mockImplementation(()=>({withResponse:async()=>{throw Error("Unknown transport outcome");}}));expect((await s.ask({uid:"premium"})).status).toBe(503);expect((await s.ask({uid:"premium"})).status).toBe(503);expect(s.create).toHaveBeenCalledTimes(2);
-  expect(s.db.documents.get(`${AI_DAILY_USAGE_COLLECTION}/${ownerAcceptanceDocument(s.config.acceptance)}`).inflight).toMatch(/^chat-[a-f0-9]{64}$/);
+it("has no mounted bridge even when obsolete server environment remains configured",async()=>{
+ vi.stubEnv("PROFILE_CHAT_QUOTA_BRIDGE_MODE","owner-only");vi.stubEnv("PROFILE_CHAT_QUOTA_BRIDGE_SECRET","not-used");const s=await setup();
+ expect((await s.request("/api/internal/profile-chat/credits/capabilities")).status).toBe(404);
+ expect((await s.request()).body.available).toBe(true);
 });

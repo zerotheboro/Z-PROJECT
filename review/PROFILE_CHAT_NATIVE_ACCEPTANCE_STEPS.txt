@@ -1,4 +1,6 @@
 EDULIENCE: FINAL SERVER-NATIVE OWNER ACCEPTANCE
+SUPERSEDED: See PROFILE_CHAT_NATIVE_OPERATION.txt. Retained below as historical
+handoff documentation only; do not reactivate this trial or bridge.
 Prepared only. Public release OFF. No paid request or grant transfer executed.
 
 This supersedes the temporary quota-bridge activation steps.
