@@ -79,11 +79,8 @@ function TwoXVideoSpeedMatch({
         <div>
           <h2>{data.topic}</h2>
 
-          {economics ? <StudyPanel><div className="two-x-economics-study">
-            <div>{video?.status === "ready" ? <EconomicsYouTubePlayer video={video.video} progressController={videoProgress} onPlaybackConfirmed={confirmPlayback} />
-              : <p role="alert">{video?.reason ?? "The video is unavailable. Please retry."}</p>}</div>
-            <div className="two-x-economics-passage"><h3>Topic notes</h3>{data.reading?.map((note, i) => <p key={i}>{note}</p>)}</div>
-          </div></StudyPanel> : <YouTubeTrainingPlayer
+          {economics ? <StudyPanel>{video?.status === "ready" ? <EconomicsYouTubePlayer video={video.video} progressController={videoProgress} onPlaybackConfirmed={confirmPlayback} />
+              : <p role="alert">{video?.reason ?? "The video is unavailable. Please retry."}</p>}</StudyPanel> : <YouTubeTrainingPlayer
             youtubeId={data.youtubeId}
             title={data.videoTitle}
             channel={data.channel}

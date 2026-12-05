@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import { useTrainingState as useState } from "../trainingProgressState";
 import type { MatchEngineProps, StoryTellingEngineData } from "../methodEngineTypes";
 import { MultipleChoiceRunner, scoreMultipleChoice, TextResponse, useExperimentTimer, VerificationConfidence } from "../engines/shared";
@@ -23,7 +24,7 @@ function StoryTellingMatch({ method, data, originalScore, onComplete }: Props) {
   }
 
   return <section className="method-match-experiment">
-    {stage === "study" && <div><p>{data.title.toUpperCase()}</p><h2>{data.topic}</h2><ol>{data.orderedItems.map((item) => <li key={item}>{item}</li>)}</ol><button type="button" onClick={() => setStage("story")}>Create a story</button></div>}
+    {stage === "study" && <div><p>{data.title.toUpperCase()}</p><h2>{data.topic}</h2><EconomicsInlineStudy><ol>{data.orderedItems.map((item) => <li key={item}>{item}</li>)}</ol></EconomicsInlineStudy><button type="button" onClick={() => setStage("story")}>Create a story</button></div>}
     {stage === "story" && <div><h2>Connect the new information in one story.</h2><TextResponse value={story} onChange={setStory} placeholder="Write a connected story..."/><button type="button" disabled={story.trim().length < 30} onClick={() => setStage("reconstruct")}>Use my story</button></div>}
     {stage === "reconstruct" && <div><h2>Reconstruct the original information in order.</h2><TextResponse value={reconstruction} onChange={setReconstruction} placeholder="Reconstruct the original sequence..."/><button type="button" disabled={reconstruction.trim().length < 20} onClick={() => setStage("test")}>Continue to test</button></div>}
     {stage === "test" && <div><p>VERIFICATION TEST</p><p>Question {questionIndex + 1}{" / "}{data.questions.length}</p><MultipleChoiceRunner question={currentQuestion}

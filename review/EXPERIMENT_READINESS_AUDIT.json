@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-04",
+  "taskStatus": "COMPLETE — READ-ONLY AUDIT; REAL-STUDENT READINESS BLOCKED",
+  "browser": "NOT VERIFIED",
+  "experimentalInterpretation": "Feasibility comparison of combined adaptive guidance, method activities and spacing versus independent textbook learning; not isolated method causality.",
+  "comparability": [
+    {
+      "aspect": "Objectives",
+      "A": "Same 2.1, 2.4 and PED subset; method priority varies",
+      "B": "Same predetermined topics and objective material",
+      "status": "PASS",
+      "assessment": "Content scope matches; composite PED/YED/XED objectives establish PED coverage only. catalog.ts:71; server.mjs:111"
+    },
+    {
+      "aspect": "Passages and diagrams",
+      "A": "Common source passages/diagrams, followed by method-specific revisiting",
+      "B": "Identical common source DTOs; free rereading/notes",
+      "status": "PASS",
+      "assessment": "server.mjs:111; App.tsx:37; ResearchLab.tsx. Method stage additional reading is an intervention difference."
+    },
+    {
+      "aspect": "Duration",
+      "A": "~30-minute guidance, Lab tasks/ratings plus mini check",
+      "B": "~30-minute guidance, independent study plus mini check",
+      "status": "FAIL",
+      "assessment": "Equivalent guidance, not verified/equal exposure or time-on-task. Duration includes idle time. server.mjs:211"
+    },
+    {
+      "aspect": "Baseline",
+      "A": "7 demand/supply + 7 equilibrium + 6 PED items, before allocation",
+      "B": "Identical baseline",
+      "status": "PASS",
+      "assessment": "catalog.ts:35; server.mjs:172. No form-equivalence/reliability certification."
+    },
+    {
+      "aspect": "Common mini checks",
+      "A": "Two items after each of two encounters",
+      "B": "Same item IDs/keys at corresponding encounters",
+      "status": "PASS",
+      "assessment": "catalog.ts:47; server.mjs:208. Practice before the mini differs."
+    },
+    {
+      "aspect": "Lab practice",
+      "A": "Four extra existing items, repeated on revisit; written tasks and ratings",
+      "B": "No guided Lab; naturally occurring strategies allowed",
+      "status": "FAIL",
+      "assessment": "Different retrieval/feedback/workload exposures confound isolated-method attribution. Combined-intervention comparison only. ResearchLab.tsx"
+    },
+    {
+      "aspect": "Immediate outcomes",
+      "A": "Four held-out-ID items after actual second encounter",
+      "B": "Same four-item form, but different calendar day",
+      "status": "PASS",
+      "assessment": "server.mjs:214. Same items across arms, not necessarily equivalent to baseline/delayed forms."
+    },
+    {
+      "aspect": "Delayed outcomes",
+      "A": "Actual immediate timestamp + seven full days, preferred by eight days",
+      "B": "Same rule; first retention can overlap later study",
+      "status": "PASS",
+      "assessment": "server.mjs:130,217. Different prior topic sequence/spacing is part of intervention."
+    },
+    {
+      "aspect": "Assessment comparability",
+      "A": "MCQ recognition, calculation, interpretation samples",
+      "B": "Same outcome tasks",
+      "status": "BLOCKED",
+      "assessment": "Baseline and outcome forms differ in demands and coverage. No reviewed equivalence, reliability, constructed reasoning or validated gains."
+    },
+    {
+      "aspect": "Order/spacing",
+      "A": "2.1,2.4,PED,2.1,2.4,PED",
+      "B": "2.1,2.1,2.4,2.4,PED,PED",
+      "status": "PASS",
+      "assessment": "Exact predetermined two-day windows. catalog.ts:30. Calendar, interference, novelty and spacing cannot be separated from guidance."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A01",
+      "status": "BLOCKED",
+      "severity": "High",
+      "area": "Academic readiness",
+      "finding": "All research forms remain candidates; 4-item outcomes and uneven baseline/task sampling do not establish reliable gains or equivalent forms.",
+      "evidence": "catalog.ts:35; review/PRIVATE_EXPERIMENT_FINAL_ACADEMIC_AUDIT.json",
+      "action": "Independent academic review, workload rehearsal, form blueprint/equivalence evidence and preregistered exploratory analysis."
+    },
+    {
+      "id": "A02",
+      "status": "FAIL",
+      "severity": "High",
+      "area": "Exposure independence",
+      "finding": "IDs are disjoint but semantic/answer overlaps remain: PED −1.5 baseline/immediate, −3 mini/delayed, and 600→720 expenditure answers in both post forms. Existing normal Training may already expose items.",
+      "evidence": "catalog.ts:35,61; prior academic audit concerns",
+      "action": "Review parallel forms/answer shortcuts and prior-exposure history; do not infer independence from IDs. No new questions activated."
+    },
+    {
+      "id": "S01",
+      "status": "FAIL",
+      "severity": "Critical",
+      "area": "Assessment keys",
+      "finding": "Authorized assessment responses include correct answers for the existing renderer. The Vite source graph also exposes the catalog and question bank without participant authentication.",
+      "evidence": "server.mjs:133; App.tsx:27; scripts/run-local-experiment.mjs",
+      "action": "Before real research: approved key-free delivery, server-only marking and sealed outcome bank/build."
+    },
+    {
+      "id": "S02",
+      "status": "BLOCKED",
+      "severity": "Critical",
+      "area": "Participant/researcher identity",
+      "finding": "Shared documented fixture password permits any local user to select researcher or another fixture. This is intentional synthetic authentication, not real participant identity assurance.",
+      "evidence": "server.mjs:88-95",
+      "action": "Reviewed individual authentication and researcher roles before any real enrollment."
+    },
+    {
+      "id": "S03",
+      "status": "PASS",
+      "severity": "Medium",
+      "area": "Cookie isolation",
+      "finding": "UID is selected by verified private cookie; client owner IDs are rejected; expiry uses real time, not accelerated test clock.",
+      "evidence": "server.mjs:50-60,160; privateResearch.test.js",
+      "action": "Preserve these gates; do not equate fixture login with Firebase identity."
+    },
+    {
+      "id": "S04",
+      "status": "FAIL",
+      "severity": "High",
+      "area": "Ordinary application restriction",
+      "finding": "Restrictions apply to private-origin routes only. Separate normal localhost/public website access is unchanged and not account-linked.",
+      "evidence": "server.mjs:64,105; App.tsx:72",
+      "action": "Separately approved account-linked participation authorization, or explicitly controlled study conditions; no bypass or production changes in this audit."
+    },
+    {
+      "id": "S05",
+      "status": "BLOCKED",
+      "severity": "High",
+      "area": "Consent/minor privacy",
+      "finding": "Eligibility, guardian permission and assent are boolean fixtures. No real verified consent, guardian identity, age process, retention/deletion policy or researcher data-access audit.",
+      "evidence": "server.mjs:168; App.tsx:109; local JSON store",
+      "action": "School/ethics review, guardian/assent process, privacy notice, retention/withdrawal and compensation decisions. No real records collected."
+    },
+    {
+      "id": "S06",
+      "status": "FAIL",
+      "severity": "High",
+      "area": "Durability/concurrency",
+      "finding": "Writes are atomic and serialized within one process, but local JSON has no cross-process locking, encrypted research export or tamper-evident audit.",
+      "evidence": "server.mjs:12-35",
+      "action": "Reviewed datastore, backups, least-privilege researcher identity and integrity/export policy before real study."
+    },
+    {
+      "id": "T01",
+      "status": "PASS",
+      "severity": "High",
+      "area": "Seven-full-day retention",
+      "finding": "Server computes immediate.at+7 days and permits delayed collection beyond Day 21. Test exercises Day-21 immediate → blocked Day 27 23:59 → eligible Day 28 after restart.",
+      "evidence": "server.mjs:85,130,214; backend/privateResearchReadiness.test.js",
+      "action": "Retain actual timestamps; never compress retention to meet Day 21."
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "severity": "Medium",
+      "area": "Schedules, overlap, absence",
+      "finding": "A/B windows differ as specified; retention can be submitted during another active topic; missed windows are recorded; one documented Day-14 extension is permitted.",
+      "evidence": "catalog.ts:30; server.mjs:67,142,153; privateResearch.test.js",
+      "action": "Define treatment of late/missing outcomes in the analysis; actual session delivery differs from attendance proof."
+    },
+    {
+      "id": "T03",
+      "status": "FAIL",
+      "severity": "Medium",
+      "area": "Reload/resume",
+      "finding": "Server retains encounter ID/start time, completed Lab, receipts and submissions. Local in-Lab stage, written notes and unfinished question answers are React state and restart on reload. Declining/reopening can repeat exposure.",
+      "evidence": "App.tsx:28,38-40,65; server.mjs:111,221",
+      "action": "Decide acceptable interruption handling; resumable per-stage drafts or explicitly log restart/exposure deviations before real use."
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "severity": "Medium",
+      "area": "Withdrawal/reward simulation",
+      "finding": "Withdrawal blocks new study, restores private ordinary-access flag. Unique random full-completion claim requires baseline, six encounters and all outcomes, independent of scores/group; no cash/Premium calls.",
+      "evidence": "server.mjs:63,182-185,228",
+      "action": "Partial compensation, fulfillment and coercion safeguards still need owner/ethics approval."
+    },
+    {
+      "id": "I01",
+      "status": "PASS",
+      "severity": "High",
+      "area": "Isolation and evidence",
+      "finding": "Loopback/Host/Origin, no-store, CSP and private Firebase-disabled import boundary. No accepted evidence publication or normal Profile writes; normal build excludes private entry/marker.",
+      "evidence": "server.mjs:40-47; scripts/run-local-experiment.mjs; noExternalServices.ts",
+      "action": "Preserve build/source hashes and separate research records. Local isolation is not public-release authorization."
+    },
+    {
+      "id": "B01",
+      "status": "NOT VERIFIED",
+      "severity": "High",
+      "area": "Browser acceptance",
+      "finding": "Supported browser access host unavailable; no screenshots or real browser journeys observed. HTTP/jsdom results are not visual acceptance.",
+      "evidence": "Computer Use result in this task",
+      "action": "Manual desktop/mobile, keyboard, focus, diagrams, reload, overlapping checks and error acceptance before approval."
+    }
+  ],
+  "verification": "Current synthetic HTTP/component tests executed separately; see final three-task report for exact counts.",
+  "ownerDecisions": [
+    "Approve academic forms and PED scope only after review",
+    "Approve independent assessment security and real account-linked controls",
+    "Approve recruitment/consent/privacy/withdrawal/partial compensation",
+    "Approve exploratory analysis and missing/late-data policy",
+    "Complete actual browser acceptance"
+  ],
+  "sourceHashes": "review/EXPERIMENT_READINESS_SOURCE_HASHES.json",
+  "experimentBehaviorChanged": false
+}

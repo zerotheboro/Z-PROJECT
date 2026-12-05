@@ -726,7 +726,7 @@ export const methodLabContentVariants = {
     {
       method: "ten-minute-wall-stare" as const,
       category: "focus" as const,
-      title: "10 min wall stare",
+      title: "5 MIN WALL STARE",
       topic: "How plants move water upward",
       material: "Water enters roots and moves into xylem. Evaporation from leaf surfaces creates tension that pulls a continuous column of water upward. Cohesion between water molecules helps keep that column connected, while stomata regulate water vapor leaving the leaf.",
       questions: [
@@ -738,7 +738,7 @@ export const methodLabContentVariants = {
     {
       method: "ten-minute-wall-stare" as const,
       category: "focus" as const,
-      title: "10 min wall stare",
+      title: "5 MIN WALL STARE",
       topic: "How surface currents move in the ocean",
       material: "Winds transfer energy to the ocean surface and help drive surface currents. Earth's rotation deflects large-scale motion, while continents redirect flow. Together these factors form broad circulation patterns that move heat around the planet.",
       questions: [

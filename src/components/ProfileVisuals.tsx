@@ -1,8 +1,9 @@
-import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
-export type ProfileIconName = "overview" | "methods" | "history" | "progress" | "arrow" | "book";
+export type ProfileIconName = "overview" | "methods" | "history" | "progress" | "arrow" | "book" | "chat" | "check";
 const paths: Record<ProfileIconName, ReactNode> = {
+  chat: <><path d="M4 4h16v12H9l-5 4V4Z" /><path d="M8 8h8M8 12h5" /></>,
+  check: <path d="m5 12 4 4L19 6" />,
   overview: <><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></>,
   methods: <><path d="m12 3 10 5-10 5L2 8Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
   history: <><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7" /><path d="M12 7v5l3 2" /></>,
@@ -20,10 +21,8 @@ export const profileSections = [
   { id: "learning-progress", label: "Progress", icon: "progress" }
 ] as const;
 
-export function ProfileRail({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
-  return <aside className="profile-rail">
-    <div className="profile-rail-title"><span className="profile-brand-mark"><ProfileIcon name="book" /></span><div><strong>Your learning space</strong><span>Curiosity looks good on you.</span></div></div>
-    <nav aria-label="Learning profile sections">{profileSections.map(section => <a key={section.id} href={`#${section.id}`}
+export function ProfileSectionSelector({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
+  return <nav className="profile-section-selector" aria-label="Learning profile sections">{profileSections.map(section => <a key={section.id} href={`#${section.id}`}
       aria-current={active === section.id ? "location" : undefined} onClick={event => {
         // A fragment navigation would replace the application's HashRouter route.
         event.preventDefault();
@@ -34,10 +33,7 @@ export function ProfileRail({ active, onSelect }: { active: string; onSelect: (i
         target?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
       }}>
       <ProfileIcon name={section.icon} /><span>{section.label}</span><span className="profile-nav-arrow" aria-hidden="true">↗</span>
-    </a>)}</nav>
-    <div className="profile-rail-note"><ProfileIcon name="book" /><p className="profile-rail-message">Small experiments.<br />Useful discoveries.</p><p>Try a method on different material. See what you notice.</p>
-      <Link to="/training">Explore Training <ProfileIcon name="arrow" /></Link></div>
-  </aside>;
+    </a>)}</nav>;
 }
 
 export function ProfileSectionTitle({ number, title, description, id }: { number: string; title: string; description: string; id: string }) {

@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { activityKey, advanceCommitment, readLocalActivity, startCommitment, validCommitment, writeLocalActivity } from "./commitment";
 import { useCommitment } from "./useCommitment";
+import { CommitmentWarning, InterruptionIndicator } from "./CommitmentNotice";
 import { TimedActivityIdentity } from "./TimedActivityIdentity";
 import TenMinuteWallStareExperiment from "../experiments/TenMinuteWallStareExperiment";
 import TenMinuteWallStareMatch from "../matches/TenMinuteWallStareMatch";
@@ -11,9 +12,11 @@ import { wallStareExperiment } from "../methodLabData";
 import { wallStareMatchData } from "../methodMatchData";
 
 const identity = { owner: "demo-a", project: "demo-test", sessionId: "reset-session" };
-let visibility = "visible";
+let visibility = "visible", focused = true;
 function visible(value: string) { visibility = value; act(() => document.dispatchEvent(new Event("visibilitychange"))); }
-beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); vi.setSystemTime(10_000); visibility = "visible";
+function focus(value: boolean) { focused = value; act(() => window.dispatchEvent(new Event(value ? "focus" : "blur"))); }
+beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); vi.setSystemTime(10_000); visibility = "visible"; focused = true;
+  vi.spyOn(document, "hasFocus").mockImplementation(() => focused);
   vi.spyOn(document, "visibilityState", "get").mockImplementation(() => visibility as DocumentVisibilityState); });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -61,6 +64,58 @@ function Timer({ enabled = true, owner = "a" }: { enabled?: boolean; owner?: str
   return <><p>{monitor.timer?.status ?? "not started"} / {monitor.timer?.exits ?? 0} / {monitor.remaining}</p>
     {monitor.error && <p role="alert">{monitor.error}</p>}<button onClick={monitor.begin}>Begin</button><button onClick={monitor.confirmFinished}>Confirm</button></>;
 }
+const focusOptions = { monitorFocus: true, legacyDurationsMs: [100_000] } as const;
+function FocusTimer({ enabled = true }: { enabled?: boolean }) {
+  const monitor = useCommitment("focus-timer", 300_000, enabled, 1500, focusOptions);
+  return <><p>{monitor.timer?.status ?? "not started"} / {monitor.remaining}</p>
+    <InterruptionIndicator exits={monitor.timer?.exits ?? 0} /><CommitmentWarning monitor={monitor} />
+    <button onClick={monitor.begin}>Begin</button></>;
+}
+it.each(["blur-first", "visibility-first"])("deduplicates %s departures and shows return-only modals while the five-minute clock continues", order => {
+  render(<FocusTimer />); fireEvent.click(screen.getByText("Begin"));
+  const deadline = JSON.parse(localStorage.getItem("focus-timer")!).timer.deadline;
+  if (order === "blur-first") { focus(false); visible("hidden"); } else { visible("hidden"); focus(false); }
+  act(() => vi.advanceTimersByTime(1600)); focus(false); visible("hidden");
+  expect(JSON.parse(localStorage.getItem("focus-timer")!).timer.exits).toBe(1);
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+  visible("visible"); expect(screen.queryByRole("alertdialog")).toBeNull(); focus(true);
+  expect(screen.getByRole("alertdialog", { name: "Warning 1/2 — Keep this tab open." })).toBeTruthy();
+  expect(screen.getByText("Interruptions: 1/2")).toBeTruthy();
+  act(() => vi.advanceTimersByTime(4000));
+  expect(screen.getByText("running / 295")).toBeTruthy();
+  fireEvent.click(screen.getByText("I understand"));
+  expect(JSON.parse(localStorage.getItem("focus-timer")!).acknowledgedExits).toBe(1);
+  expect(JSON.parse(localStorage.getItem("focus-timer")!).timer.deadline).toBe(deadline);
+  // Switching to another window can leave document.visibilityState visible.
+  focus(false); act(() => vi.advanceTimersByTime(1600)); focus(true);
+  expect(screen.getByRole("alertdialog", { name: "Final warning 2/2 — One more exit will invalidate this attempt." })).toBeTruthy();
+  expect(screen.getByText("Interruptions: 2/2")).toBeTruthy(); fireEvent.click(screen.getByText("I understand"));
+  focus(false); visible("hidden"); act(() => vi.advanceTimersByTime(1600)); focus(true); visible("visible");
+  expect(screen.getByRole("alertdialog", { name: "Attempt invalidated" })).toBeTruthy();
+  expect(JSON.parse(localStorage.getItem("focus-timer")!).timer).toMatchObject({ exits: 3, status: "invalid", deadline });
+});
+it("ignores short focus departures and leaves before/after the monitored activity", () => {
+  const page = render(<FocusTimer enabled={false} />);
+  focus(false); visible("hidden"); act(() => vi.advanceTimersByTime(2000)); focus(true); visible("visible");
+  expect(localStorage.getItem("focus-timer")).toBeNull();
+  page.rerender(<FocusTimer />); fireEvent.click(screen.getByText("Begin"));
+  focus(false); act(() => vi.advanceTimersByTime(1499)); focus(true);
+  expect(JSON.parse(localStorage.getItem("focus-timer")!).timer.exits).toBe(0);
+  act(() => vi.advanceTimersByTime(300_000)); page.rerender(<FocusTimer enabled={false} />);
+  focus(false); visible("hidden"); act(() => vi.advanceTimersByTime(3000)); focus(true); visible("visible");
+  expect(JSON.parse(localStorage.getItem("focus-timer")!).timer).toMatchObject({ status: "finished", exits: 0 });
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+});
+it("preserves warning acknowledgment and the exact deadline across refresh", () => {
+  const page = render(<FocusTimer />); fireEvent.click(screen.getByText("Begin"));
+  focus(false); act(() => vi.advanceTimersByTime(2000)); focus(true); fireEvent.click(screen.getByText("I understand"));
+  const saved = JSON.parse(localStorage.getItem("focus-timer")!);
+  page.unmount(); act(() => vi.advanceTimersByTime(6000)); render(<FocusTimer />);
+  const resumed = JSON.parse(localStorage.getItem("focus-timer")!);
+  expect(resumed.timer.deadline).toBe(saved.timer.deadline); expect(resumed.acknowledgedExits).toBe(1);
+  expect(screen.getByText("running / 292")).toBeTruthy();
+  expect(screen.getByRole("alertdialog", { name: "Final warning 2/2 — One more exit will invalidate this attempt." })).toBeTruthy();
+});
 it("installs monitoring only while enabled; one/two/three exits persist across refresh without extending time", () => {
   const first = render(<Timer />);
   visible("hidden"); act(() => vi.advanceTimersByTime(2000)); visible("visible");
@@ -111,19 +166,20 @@ it("clears timer state when the owner/session key changes without reusing anothe
   fireEvent.click(screen.getByText("Begin"));
   expect(JSON.parse(localStorage.getItem("timer:a")!).timer.deadline).not.toBe(JSON.parse(localStorage.getItem("timer:b")!).timer.deadline);
 });
-it.each(["lab", "match"])("keeps the real Reset %s blocked after invalidation and restarts at 600 seconds", stage => {
+it.each(["lab", "match"])("keeps the real Reset %s blocked after invalidation and restarts at 300 seconds", stage => {
   const onComplete = vi.fn();
   render(<TimedActivityIdentity value={identity}>{stage === "lab"
-    ? <TenMinuteWallStareExperiment method="ten-minute-wall-stare" category="focus" name="10-Minute Reset" data={wallStareExperiment} onComplete={onComplete} />
-    : <TenMinuteWallStareMatch method="ten-minute-wall-stare" name="10-Minute Reset" data={wallStareMatchData} originalScore={1} onComplete={onComplete} />}</TimedActivityIdentity>);
-  fireEvent.click(screen.getByRole("button", { name: "Begin 10-minute reset" }));
+    ? <TenMinuteWallStareExperiment method="ten-minute-wall-stare" category="focus" name="5 MIN WALL STARE" data={wallStareExperiment} onComplete={onComplete} />
+    : <TenMinuteWallStareMatch method="ten-minute-wall-stare" name="5 MIN WALL STARE" data={wallStareMatchData} originalScore={1} onComplete={onComplete} />}</TimedActivityIdentity>);
+  fireEvent.click(screen.getByRole("button", { name: "Begin 5-minute reset" }));
   for (let i = 0; i < 3; i++) { visible("hidden"); act(() => vi.advanceTimersByTime(2000)); visible("visible"); }
+  expect(screen.getByRole("alertdialog", { name: "Attempt invalidated" })).toBeTruthy(); fireEvent.click(screen.getByText("I understand"));
   expect(screen.queryByRole("button", { name: "Start studying" })).toBeNull(); expect(onComplete).not.toHaveBeenCalled();
   fireEvent.click(screen.getByText("Review material before restarting"));
   expect(screen.getByText(stage === "lab" ? wallStareExperiment.material : wallStareMatchData.material)).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Restart 10-minute reset" }));
-  expect(screen.getByLabelText("wall stare time remaining").textContent).toBe("10:00");
-  act(() => vi.advanceTimersByTime(600_000)); fireEvent.click(screen.getByText("Start studying"));
+  fireEvent.click(screen.getByRole("button", { name: "Restart 5-minute reset" }));
+  expect(screen.getByLabelText("wall stare time remaining").textContent).toBe("5:00");
+  act(() => vi.advanceTimersByTime(300_000)); fireEvent.click(screen.getByText("Start studying"));
   expect(screen.getByText("Continue to test")).toBeTruthy(); expect(onComplete).not.toHaveBeenCalled();
   const data = stage === "lab" ? wallStareExperiment : wallStareMatchData;
   fireEvent.click(screen.getByText("Continue to test"));
@@ -138,4 +194,18 @@ it.each(["lab", "match"])("keeps the real Reset %s blocked after invalidation an
     expect(onComplete.mock.calls[0][0]).toMatchObject({ method: "ten-minute-wall-stare", firstScore: 1, verificationScore: 1 });
   }
   expect(onComplete).toHaveBeenCalledOnce();
+});
+it("preserves an existing ten-minute Reset deadline rather than shortening it to five minutes", () => {
+  const key = activityKey(identity, "reset:standalone"), saved = startCommitment(600_000, Date.now());
+  writeLocalActivity(key, { version: 1, timer: saved, writer: "old-page", leaseUntil: 0 });
+  render(<TimedActivityIdentity value={identity}><TenMinuteWallStareExperiment method="ten-minute-wall-stare" category="focus"
+    name="5 MIN WALL STARE" data={wallStareExperiment} onComplete={vi.fn()} /></TimedActivityIdentity>);
+  fireEvent.click(screen.getByRole("button", { name: "Begin 5-minute reset" }));
+  expect(screen.getByRole("timer").textContent).toBe("10:00");
+  expect(screen.getByText(/saved reset keeps its original 10-minute deadline/)).toBeTruthy();
+  act(() => vi.advanceTimersByTime(300_000));
+  expect(screen.getByRole("button", { name: "Start studying" })).toHaveProperty("disabled", true);
+  expect(JSON.parse(localStorage.getItem(key)!).timer.deadline).toBe(saved.deadline);
+  act(() => vi.advanceTimersByTime(300_000));
+  expect(screen.getByRole("button", { name: "Start studying" })).toHaveProperty("disabled", false);
 });

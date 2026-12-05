@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import { useTrainingState as useState } from "../trainingProgressState";
 import type { LabEngineProps, StoryTellingEngineData } from "../methodEngineTypes";
 import { LabRatings, MultipleChoiceRunner, scoreMultipleChoice, TextResponse, useExperimentTimer } from "../engines/shared";
@@ -26,7 +27,7 @@ function StoryTellingExperiment({ method, category, name, data, onComplete }: Pr
 
   return <section className="method-experiment">
     {stage === "intro" && <div><p>METHOD LAB · MEMORY</p><h2>{name}</h2><p>You'll connect ordered information into a story and use it to reconstruct the original sequence.</p><button type="button" onClick={() => { startTimer(); setStage("study"); }}>Start experiment</button></div>}
-    {stage === "study" && <div><p>STEP 1 · STUDY THE ORDER</p><h2>{data.topic}</h2><ol>{data.orderedItems.map((item) => <li key={item}>{item}</li>)}</ol><button type="button" onClick={() => setStage("story")}>Create a story</button></div>}
+    {stage === "study" && <div><p>STEP 1 · STUDY THE ORDER</p><h2>{data.topic}</h2><EconomicsInlineStudy><ol>{data.orderedItems.map((item) => <li key={item}>{item}</li>)}</ol></EconomicsInlineStudy><button type="button" onClick={() => setStage("story")}>Create a story</button></div>}
     {stage === "story" && <div><p>STEP 2 · CONNECT THE STORY</p><h2>Turn the information into one connected story.</h2><TextResponse value={story} onChange={setStory} placeholder="Write a connected story..."/><button type="button" disabled={story.trim().length < 30} onClick={() => setStage("reconstruct")}>Use my story</button></div>}
     {stage === "reconstruct" && <div><p>STEP 3 · RECONSTRUCT</p><h2>Without looking back, reconstruct the original information in order.</h2><TextResponse value={reconstruction} onChange={setReconstruction} placeholder="Reconstruct the original sequence..."/><button type="button" disabled={reconstruction.trim().length < 20} onClick={() => setStage("test")}>Continue to test</button></div>}
     {stage === "test" && <div><p>STEP 4 · FINAL TEST</p><p>Question {questionIndex + 1}{" / "}{data.questions.length}</p><MultipleChoiceRunner question={currentQuestion}

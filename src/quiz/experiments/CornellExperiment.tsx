@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import {
   useTrainingState as useState
 } from "../trainingProgressState";
@@ -232,7 +233,7 @@ function CornellExperiment({
 
           <div className="cornell-workspace">
 
-            <div className="cornell-source">
+            <div className="cornell-source"><EconomicsInlineStudy>
 
               <h3>
                 Learning material
@@ -245,7 +246,7 @@ function CornellExperiment({
                 }
               </p>
 
-            </div>
+            </EconomicsInlineStudy></div>
 
             <div className="cornell-sheet">
 

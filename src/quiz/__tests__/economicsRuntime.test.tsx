@@ -29,6 +29,7 @@ import { recordedEconomicsMetadata } from "../economics9708/recordedContext";
 import { collectEconomicsResponses } from "../economics9708/collectAssessmentResponses";
 import { trainingAnswerBindings } from "../trainingDraftValidation";
 import { resolveEconomicsAssessment } from "../economics9708/assessmentEvidence";
+import { palaceForRuntime } from "../economics9708/memoryPalaceContent";
 
 afterEach(cleanup);
 const situation = { goal:"remember-longer", difficulties:["forgetting"], contentTypes:["facts"], currentApproach:"rereading", sessionLength:"20-45", learningContext:"school" };
@@ -200,13 +201,16 @@ describe.each(["1.5","2.2"])("actual %s activities and presentation capture", to
     click("Start experiment");
     await waitFor(()=>expect(collectMaterialPresentations(current)?.records.length).toBeGreaterThan(0));
     click("Continue");
-    const pairs=[...document.querySelectorAll(".memory-pair")];
-    expect(pairs.length).toBeGreaterThan(0); expect(pairs.length).toBeLessThanOrEqual(8);
+    click("Use this example");
+    const pairs=[...document.querySelectorAll(".palace-station")];
+    const runtime=getTrainingContentSet<EconomicsTemplate>(trainingLabContentSets["memory-palace"],current.labContentSetIds[0]).data.runtime;
+    expect(pairs.length).toBe(palaceForRuntime(runtime).flatMap(o=>o.concepts).length);
+    expect(pairs.length).toBeGreaterThan(0);
     expect(pairs.map(p=>p.textContent).join(" ")).toMatch(topic==="1.5" ? /PPC|opportunity cost/i : /elasticity|responsiveness/i);
-    expect(pairs[0].querySelector(":scope > div > strong")?.textContent).toBe(topic==="1.5" ? "Feasible-output boundary" : "PED, YED, XED");
+    expect(document.querySelector(".palace-objective > h3")?.textContent).toBe(topic==="1.5" ? "Feasible-output boundary" : "PED, YED, XED");
     await waitFor(()=>expect(collectMaterialPresentations(current)?.records.some(r=>r.materialId.endsWith(":cue")&&r.materialVersion==="mapped-1")).toBe(true));
     click("I've pictured them");
-    expect(document.querySelector(".memory-pair")).toBeNull();
+    expect(document.querySelector(".palace-station, .economics-study-layout")).toBeNull();
     fireEvent.change(screen.getByRole("textbox"),{target:{value:"Recall the economic ideas using my route."}});
     click("Continue to test");
     expect(document.querySelectorAll(".option-grid button")).toHaveLength(4);

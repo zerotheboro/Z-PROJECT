@@ -72,6 +72,14 @@ function Training() {
 
   const navigate =
     useNavigate();
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && (window.matchMedia?.("(max-width: 720px)").matches ?? false));
+  useEffect(() => {
+    const query = window.matchMedia?.("(max-width: 720px)");
+    if (!query) return;
+    const change = () => setMobile(query.matches);
+    query.addEventListener?.("change", change);
+    return () => query.removeEventListener?.("change", change);
+  }, []);
 
   const {
     loading,
@@ -338,33 +346,7 @@ function Training() {
     }
   }
 
-  return (
-    <>
-    <NAV/>
-    <main className="training-page">
-      {!loading && owner?.kind === "user" && localCompletionConfig() && (
-        <TrainingCompletionRecovery key={owner.uid} uid={owner.uid} onRecovered={reload} />
-      )}
-
-      <section className="training-hero">
-
-        <p>
-          EDULIENCE TRAINING
-        </p>
-
-        <h1>
-          Train how you learn.
-        </h1>
-
-        <p>
-          Test learning strategies,
-          discover which approaches work
-          for you, and build a learning
-          profile that improves over time.
-        </p>
-
-      </section>
-
+  const trainingStatus = <>
       <TrainingStreakCard {...trainingStreak} />
 
       <TrainingAccessCard
@@ -412,6 +394,36 @@ function Training() {
         onUpgrade={() => void openUpgrade()}
         onManageSubscription={() => void openPortal()}
       />
+  </>;
+  const contentPicker = <EconomicsTopicPicker value={economicsTopicId} onChange={setEconomicsTopicId} disabled={starting || discarding} />;
+
+  return (
+    <>
+    <NAV/>
+    <main className="training-page" id="training-hub">
+      {!loading && owner?.kind === "user" && localCompletionConfig() && (
+        <TrainingCompletionRecovery key={owner.uid} uid={owner.uid} onRecovered={reload} />
+      )}
+
+      <section className="training-hero">
+
+        <p>
+          EDULIENCE TRAINING
+        </p>
+
+        <h1>
+          Train how you learn.
+        </h1>
+
+        <p>
+          {mobile ? "Explore study methods and build your Learning Profile." : <>Test learning strategies, discover which approaches work for you, and build a learning profile that improves over time.</>}
+        </p>
+
+        {mobile && contentPicker}
+      </section>
+
+      {!mobile && trainingStatus}
+
 
       {!loading && draft && progress && (
         <section className="training-resume-card">
@@ -487,7 +499,7 @@ function Training() {
           <DevelopmentStudyGuidance key={owner.uid} uid={owner.uid} hasDraft={Boolean(validation)} disabled={starting || discarding} selectedTopic={economicsTopicId}
             onUse={setEconomicsTopicId} />
         </Suspense>}
-      <EconomicsTopicPicker value={economicsTopicId} onChange={setEconomicsTopicId} disabled={starting || discarding} />
+      {!mobile && contentPicker}
       <section
         className="training-entry-options"
         aria-label="Choose how to start training"
@@ -553,6 +565,8 @@ function Training() {
           </button>
         </article>
       </section>
+
+      {mobile && trainingStatus}
 
       <LearningProfileStatus
 

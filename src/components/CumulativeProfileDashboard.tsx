@@ -6,7 +6,10 @@ import { observationConditions } from "../quiz/cumulativeProfileView";
 import type { HistoryEntry, ProgressSeries } from "../quiz/cumulativeProfileView";
 import type { LearningObservation } from "../quiz/learningEvidence";
 import type { CumulativeProfileSnapshot } from "../services/cumulativeProfileReader";
-import { ProfileIcon, ProfileRail, ProfileSectionTitle, TaskScoreBar } from "./ProfileVisuals";
+import { ProfileIcon, ProfileSectionSelector, ProfileSectionTitle, TaskScoreBar } from "./ProfileVisuals";
+import ProfileAssistantLayout from "./ProfileAssistantLayout";
+import HistoryCheckpoint from "./HistoryCheckpoint";
+import { cumulativeProfileAssistantContext } from "../services/profileAssistantContext";
 import "./CumulativeProfile.scss";
 
 const dateLabel = (value: string | null) => value === null ? "Completion date unknown" :
@@ -38,13 +41,14 @@ function Observation({ observation: o, exposure }: { observation: LearningObserv
 }
 
 function PrivateSessionDetails({ entry }: { entry: HistoryEntry }) {
-  const [revealed, setRevealed] = useState(false);
   const details = entry.details;
+  const [revealedDetails, setRevealedDetails] = useState<HistoryEntry["details"]>(null);
+  const revealed = details !== null && revealedDetails === details;
   if (!details) return <p>Additional completion details are not available in this readable record. Older records are not assumed to have been backfilled.</p>;
   return <div className="cumulative-private">
     {entry.evidence.mode === "auto" && <p>These additional details come from your saved assessment snapshot, which can be updated separately. They are not part of the immutable performance evidence.</p>}
     <p>Introduction check: {details.methodIntroduction.correct} / {details.methodIntroduction.total} correct. This check is separate from method performance.</p>
-    <button type="button" aria-expanded={revealed} onClick={() => setRevealed(value => !value)}>{revealed ? "Hide private reflection" : "Show private reflection"}</button>
+    <button type="button" aria-expanded={revealed} onClick={() => setRevealedDetails(revealed ? null : details)}>{revealed ? "Hide private reflection" : "Show private reflection"}</button>
     {revealed && <div><p className="cumulative-writing">{details.reflection.reflectionText || "No reflection text recorded."}</p>
       <p>Surprised by the results: {details.reflection.surprisedByResults === null ? "not recorded" : details.reflection.surprisedByResults ? "Yes" : "No"}.</p></div>}
   </div>;
@@ -116,7 +120,8 @@ function MethodComparison({ progress }: { progress: ProgressSeries[] }) {
   </article>;
 }
 
-export default function CumulativeProfileDashboard({ data, refresh, strategy }: { data: CumulativeProfileSnapshot; refresh: () => void; strategy?: ReactNode }) {
+export default function CumulativeProfileDashboard({ data, refresh, strategy, ownerUid = null }: { data: CumulativeProfileSnapshot; refresh: () => void; strategy?: ReactNode; ownerUid?: string | null }) {
+  const chat = useMemo(() => cumulativeProfileAssistantContext(ownerUid, data), [ownerUid, data]);
   const [historyLimit, setHistoryLimit] = useState(10);
   const [methodOpen, setMethodOpen] = useState<string | null>(null);
   const [subject, setSubject] = useState("");
@@ -150,7 +155,7 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy }: 
     : data.history.some(item => item.serverRecorded) ? "Completion date unknown"
       : summary && summary.sessionCount > 0 ? "Completion dates unavailable in readable evidence" : "No server-recorded sessions";
   return <main className="cumulative-profile" id="cumulative-profile-main" tabIndex={-1}>
-    <div className="profile-layout"><ProfileRail active={activeSection} onSelect={setActiveSection} /><div className="profile-content">
+    <ProfileAssistantLayout context={chat}><ProfileSectionSelector active={activeSection} onSelect={setActiveSection} />
     <header className="cumulative-hero">
       <div><p className="cumulative-eyebrow">YOUR LEARNING PROFILE <span className="profile-status-pill">{fixture ? "SYNTHETIC DEMO" : "LOCAL DEMO"}</span></p>
       <h1>Your learning, over time</h1>
@@ -251,8 +256,10 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy }: 
       {data.history.length === 0 && <p>No readable completed history yet.</p>}
       {data.history.length > 0 && history.length === 0 && <p>No recorded sessions match these filters.</p>}
       <p role="status">Showing {Math.min(historyLimit, history.length)} of {history.length} readable history records{filtered ? " matching these filters" : ""}.</p>
-      <ol className="cumulative-history">{history.slice(0, historyLimit).map(entry => <li className="cumulative-card" key={entry.evidence.sessionId}>
-        <div className="profile-history-heading"><span className={`profile-history-marker ${entry.evidence.mode}`}><ProfileIcon name={entry.evidence.mode === "auto" ? "book" : "methods"} /></span><div><p className="profile-section-kicker">{entry.evidence.mode === "auto" ? "GUIDED EXPLORATION" : "YOUR METHOD CHOICE"}</p><h3>{modeLabel(entry.evidence.mode)} · {dateLabel(entry.evidence.completedAt)}</h3></div></div>
+      <ol className="cumulative-history profile-journey" aria-label="Recorded learning journey">{history.slice(0, historyLimit).map(entry => <HistoryCheckpoint key={entry.evidence.sessionId} historyKey={entry.evidence.sessionId}
+        title={`${modeLabel(entry.evidence.mode)} · ${dateLabel(entry.evidence.completedAt)}`} source={fixture ? "SYNTHETIC DEMO" : entry.serverRecorded ? entry.evidence.provenance.kind === "native" ? "RECORDED NATIVE EVIDENCE" : "HISTORICAL EVIDENCE" : "EARLIER SNAPSHOT"}
+        context={[...new Set(entry.evidence.observations.map(o => [o.context.subject, o.context.topic].filter(Boolean).join(" / ")).filter(Boolean))].join(" · ") || "Subject and topic not recorded"}
+        methods={[...new Set(entry.evidence.observations.map(o => getMethodName(o.methodId)))].join(", ")} detailLabel="View session observations and details" verification={entry.evidence.observations.some(o => o.phase === "match")}>
         <p>{fixture ? "Synthetic session fixture — not an actual backend acceptance or publication" : entry.serverRecorded ? entry.evidence.provenance.kind === "native" ? data.publication ? "V2 accepted session included in this synthetic published generation" : data.preview ? "V2 accepted session — aggregation pending; no published generation" : "Server-acknowledged session" : "Historical assessment retained in server evidence" : "Earlier assessment snapshot — not included in cumulative recorded totals"}.</p>
         {entry.evidence.originalSessionId === null && <p>The original Training session link is unknown. This record may overlap other historical work; independent-session coverage is uncertain.</p>}
         <p>Recorded/saved date: {entry.evidence.recordedAt ? dateLabel(entry.evidence.recordedAt) : "unknown"}.</p>
@@ -261,11 +268,9 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy }: 
         <ul aria-label="Session method results">{entry.evidence.observations.filter(o => o.phase === "lab" && matches(o)).map(o => <li key={o.observationId}>
           <strong>{getMethodName(o.methodId)}</strong>: {performanceLabel(o)}. {[o.context.subject, o.context.topic].filter(Boolean).join(" / ") || "Subject and topic not recorded"}.
         </li>)}</ul>
-        <details><summary>View session observations and details</summary>
           <ul className="cumulative-observations">{entry.evidence.observations.filter(matches).map(o => <Observation key={o.observationId} observation={o} exposure={data.exposure.get(o.observationId)?.content} />)}</ul>
           <PrivateSessionDetails entry={entry} />
-        </details>
-      </li>)}</ol>
+      </HistoryCheckpoint>)}</ol>
       {historyLimit < history.length && <button type="button" onClick={() => setHistoryLimit(value => value + 10)}>Show 10 more history records</button>}
     </section>
 
@@ -276,6 +281,6 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy }: 
       {summary && data.coverageComplete && <p>{summary.observationCount} observations recorded</p>}
       <p>A change in task accuracy does not by itself prove a learning gain or that a particular method caused it.</p>
     </section>
-    </div></div>
+    </ProfileAssistantLayout>
   </main>;
 }

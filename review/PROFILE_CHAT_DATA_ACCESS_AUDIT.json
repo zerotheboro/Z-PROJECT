@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-03",
+  "scope": "Existing Edulience Profile Assistant only; no INSPIRE, private experiment, Training mechanics or production changes",
+  "url": "http://localhost:5173/#/training/profile",
+  "rootCauses": [
+    "prepareLocalRecordContext matched generic source words such as latest, then took the first 12 facts; Test Me snapshot facts preceded Individual Training.",
+    "createProfileChatService filtered that already-truncated projection again by label words, further favoring Latest Baseline labels over individual sessions.",
+    "The loaded-history ID scope, intended to define an exact historical observation count, also discarded separately authenticated owner records outside that UI scope.",
+    "Test Me history was ordered by document name, lost recorded completion dates, and did not project saved historical Baselines.",
+    "The immutable original owner trial expired after one hour; the frontend required a finite expiry to accept its live transport."
+  ],
+  "fixes": [
+    "Shared source-aware question selection; newest known completion date within the requested source, preserving all phases of that session.",
+    "One final server-prepared projection; no second generic keyword filter. Named methods are filtered before selecting a latest attempt.",
+    "Explicit retrieval metadata distinguishes source, bounded coverage, known dates and truncation. A source-specific read does not establish an empty account.",
+    "Read the requested collection on demand; latest requests use completedAt descending. Read at most eleven records per requested source, project at most twelve relevant facts to the model. The context inspector still projects at most five records per source.",
+    "Re-read and validate loaded-history IDs only for the exact historical count or context inspection, independently of score/history retrieval. Counts remain unknown on failure, never inferred as zero.",
+    "Preserve recorded historical Baselines, completion dates and validated Economics subject/topic metadata. Never infer completion from createdAt or document IDs.",
+    "Natural human-readable cited dates are accepted without allowing their unpadded day/month digits to authorize invented scores.",
+    "Existing educational prompt now requests direct concise answers and relevant limitations only; no routine trial, quota, budget or evidence boilerplate.",
+    "An immutable expiry-only amendment references the same original owner grant. Original authorization, attempts, receipts, quota files and spending ceiling are unchanged.",
+    "Frontend accepts null expiry only with the explicit owner-removed policy marker; removes the obsolete 60-minute wording while retaining consent and remaining-message display."
+  ],
+  "accountPresenceVerification": "The owner reported the Abbreviation record in the context inspector. This task reproduced that example using an offline fixture and traced the actual reader/selector/provider-input/citation code. No browser credentials were extracted and the normal owner's private records were not independently re-fetched outside the signed-in interface. Per-category existence below refers to implemented saved formats, not a claim every category contains records in this account.",
+  "dataAccessAudit": [
+    {
+      "category": "Individual Training history",
+      "exists": "users/{uid}/manualTrainingSessions; owner-confirmed Abbreviation record",
+      "accessible": "Yes, with verified owner token and explicit sharing consent",
+      "modelWhenRelevant": "Yes; source-specific latest selection retains Lab and Verification from the newest known dated session",
+      "restrictions": "Legacy schema/identity validation, fixed owner paths, existing Firestore permissions, bounded eleven-record query; missing dates do not establish chronology",
+      "code": ["scripts/profile-chat-records.mjs:createOwnProfileRecordReader", "profileChat.js:createFirebaseProfileChatReader", "scripts/profile-chat-selection.mjs:selectProfileChatFacts"]
+    },
+    {
+      "category": "Test Me history",
+      "exists": "users/{uid}/assessments plus users/{uid}.learningProfile latest snapshot",
+      "accessible": "Yes, through the same verified owner reader",
+      "modelWhenRelevant": "Yes; latest dated saved assessment is selected separately from individual practice; snapshots retain separate source labels",
+      "restrictions": "Completed records only; latest requests order by completedAt; missing-date older records and records beyond the query window remain unknown, not absent",
+      "code": ["scripts/profile-chat-records.mjs:collection", "profileChat.js:createFirebaseProfileChatReader"]
+    },
+    {
+      "category": "Baselines",
+      "exists": "Latest learningProfile.baseline and saved assessments.baseline where present",
+      "accessible": "Yes",
+      "modelWhenRelevant": "Yes, original ratios and source labels; historical Baselines now included",
+      "restrictions": "After-study Baseline is not pre-study knowledge; missing saved values stay absent/null",
+      "code": ["profileChat.js:createFirebaseProfileChatReader"]
+    },
+    {
+      "category": "Labs and Verifications",
+      "exists": "methodLab.experiments and methodMatch.methods",
+      "accessible": "Yes, for owner legacy records and latest snapshot",
+      "modelWhenRelevant": "Yes, separately cited phases with original score/date and counts only where recorded",
+      "restrictions": "Match.firstScore is not another observation; verification counts are not reconstructed; no causal comparison or mastery inference",
+      "code": ["profileChat.js:tasks", "src/services/profileChatHistory.ts:countProfileChatHistory"]
+    },
+    {
+      "category": "Historical Task observations",
+      "exists": "Derived from saved Lab and distinct follow-up records in the currently loaded Profile history",
+      "accessible": "Yes; browser supplies IDs, server re-reads and validates owner records",
+      "modelWhenRelevant": "Yes; one count fact, not a percentage or session total",
+      "restrictions": "Maximum 100 loaded record IDs; unavailable/malformed/deleted records yield unknown; empty validated scope yields zero; not a lifetime count",
+      "code": ["scripts/local-profile-chat.mjs:loaded-history scope", "src/services/profileChatHistory.ts:countProfileChatHistory"]
+    },
+    {
+      "category": "Six-pillar classifications",
+      "exists": "Canonical Economics question/task classifications and versioned recommendation policies",
+      "accessible": "Static curriculum classification is usable by the existing deterministic engine",
+      "modelWhenRelevant": "Curriculum-guidance primary/secondary pillars and limitations for an explicit supported whole topic",
+      "restrictions": "No retrospective reinterpretation of old answers; classifications alone are not achieved skills or independent marks",
+      "code": ["src/services/profileChatGuidance.ts:profileChatCurriculumGuidance", "src/quiz/economics9708/learningPillars.ts"]
+    },
+    {
+      "category": "Qualified personal six-pillar evidence",
+      "exists": "Protected accepted/objective evidence mechanisms exist in the isolated evidence architecture",
+      "accessible": "Not authorized by the normal-account chat reader",
+      "modelWhenRelevant": "No; qualifiedPillars remains not-authorized and acceptedEvidence remains not-enabled",
+      "restrictions": "No established authorized genuine-account accepted reader; legacy ratios are not promoted to accepted evidence",
+      "code": ["scripts/profile-chat-records.mjs:createOwnProfileRecordReader", "src/services/acceptedProfilePreview.ts"]
+    },
+    {
+      "category": "Cumulative Learning Profile",
+      "exists": "Existing cumulative readers, generation-pinned history and publication contracts",
+      "accessible": "Normal historical sources are accessible above; protected accepted/published cumulative sources are not enabled for this chat",
+      "modelWhenRelevant": "No fabricated cumulative totals or browser-supplied cumulative metrics",
+      "restrictions": "Existing emulator/synthetic publication and integrity gates remain unchanged; genuine admission/publication not activated",
+      "code": ["src/services/localCumulativeProfileConfig.ts", "src/services/syntheticPublishedProfile.ts", "src/services/profileAssistantContext.ts:cumulativeProfileAssistantContext"]
+    },
+    {
+      "category": "Previous Edulience Suggestions",
+      "exists": "users/{uid}/aiRecommendations/latest",
+      "accessible": "Latest saved recommendation document only",
+      "modelWhenRelevant": "Up to three canonical names and bounded sanitized rationales when recommendation/why questions request them",
+      "restrictions": "Owner-editable saved advice, not assessment evidence or demonstrated effectiveness; older suggestion history is not queried",
+      "code": ["scripts/profile-chat-records.mjs:createOwnProfileRecordReader"]
+    },
+    {
+      "category": "Subject, topic and learning objectives",
+      "exists": "Recorded Economics metadata where supplied, plus canonical curriculum objective mappings",
+      "accessible": "Validated recorded subject/topic context; deterministic curriculum objective label",
+      "modelWhenRelevant": "Subject/topic attached to matching score labels; curriculum objective label/action in guidance",
+      "restrictions": "No objective-level success inferred from a session ratio or planned material; absent historical assessed-objective provenance stays unavailable",
+      "code": ["src/services/profileChatHistory.ts:profileChatRecordLabels", "src/quiz/economics9708/recordedContext.ts", "src/services/profileChatGuidance.ts"]
+    },
+    {
+      "category": "Study methods and eligibility",
+      "exists": "Canonical method pool, Training registry and Economics compatibility mappings",
+      "accessible": "Existing deterministic engine selects a supported curriculum method; saved suggestion names are canonical-checked",
+      "modelWhenRelevant": "Engine method ID, focus, action, rationale, limitations and existing Training link",
+      "restrictions": "The entire HOW library and a live session's frozen allocation are not sent. Chat cannot override eligibility, allocations, quotas or selections and cannot establish a personally best method",
+      "code": ["methodPool.js", "src/services/profileChatGuidance.ts", "src/quiz/economics9708/studyRecommendations.ts"]
+    },
+    {
+      "category": "Conversation history",
+      "exists": "Existing current-account UI conversation in memory",
+      "accessible": "Recent user and assistant messages with existing account/consent isolation",
+      "modelWhenRelevant": "Up to eighteen recent messages within existing byte/token limits; prior user search context can guide a short follow-up",
+      "restrictions": "Conversation is explicitly unverified, not saved learning evidence; earlier omitted messages are not retrieved; account switch/logout/consent withdrawal clear private context",
+      "code": ["src/components/ProfileAssistantLayout.tsx", "src/services/profileChat.ts:localProfileChatConnector", "scripts/profile-chat-selection.mjs:profileChatQuery"]
+    }
+  ],
+  "trial": {
+    "id": "owner-record-chat-2026-12-02-01",
+    "ownerUnchanged": true,
+    "expiresAt": null,
+    "wallClockExpiration": "owner-removed",
+    "maximumPaidAttempts": 10,
+    "consumedPaidAttempts": 3,
+    "remainingAttemptCapacity": 7,
+    "reservedUSD": 0.015,
+    "maximumTotalReservationUSD": 0.05,
+    "unreservedUSD": 0.035,
+    "messageAllowance": { "limit": 10, "used": 7, "remaining": 3, "reset": "none" },
+    "existingFilesVerifiedByteUnchanged": 40,
+    "amendment": ".local-profile-chat-state/owner-trials/owner-record-chat-2026-12-02-01.no-wall-clock.json",
+    "newTrialOrBalanceReset": false,
+    "paidTestCallsThisTask": 0,
+    "safeguards": "Original Firebase UID/project and token signature/expiry/revocation validation, explicit provider consent, fixed model/request/token limits, conservative cost preflight, durable reservations, exclusive in-flight guard, duplicate receipts, no retries/fallbacks. Revoked or inconsistent grants fail closed.",
+    "pricingRecheckedOn": "2026-12-03",
+    "pricingSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "pricingCheck": "Published Standard rates remain within existing conservative input/output cost bound; token and reservation arithmetic unchanged. No inference or provider token-count call was made."
+  },
+  "verification": {
+    "focusedTests": { "uniquePassed": 171, "files": 15, "providers": "mocked/offline" },
+    "timeout": "An existing empty-session disk-ledger test exceeded five seconds under parallel load; passed unchanged on isolated rerun. No test was disabled or weakened.",
+    "frontendTypecheck": "PASS",
+    "backendTypecheck": "PASS",
+    "readOnlyAdapterBuild": "PASS",
+    "frontendBuild": "PASS; existing chunk-size warning",
+    "syntaxAndWhitespace": "PASS",
+    "liveFrontendHTTP": 200,
+    "liveChatHealthHTTP": 200,
+    "unauthenticatedChatAccessHTTP": 401,
+    "localhostCORS": { "http": 204, "allowedOrigin": "http://localhost:5173" },
+    "realPaidAnswerAfterFix": "NOT RETESTED by instruction",
+    "actualBrowserVisualQA": "NOT VERIFIED; mocked rendered UI tests are not real-browser QA",
+    "normalStartup": "Existing scripts/dev.mjs left running with final backend; no new trial or provider dispatch at startup"
+  },
+  "filesChanged": [
+    "profileChat.js",
+    "scripts/profile-chat-selection.mjs",
+    "scripts/profile-chat-records.mjs",
+    "scripts/profile-chat-owner-trial.mjs",
+    "scripts/run-owner-profile-chat.mjs",
+    "scripts/local-profile-chat.mjs",
+    "scripts/dev.mjs",
+    "src/services/profileChat.ts",
+    "src/services/profileChatHistory.ts",
+    "src/components/ProfileAssistantLayout.tsx",
+    "backend/profileChatRetrieval.test.js",
+    "backend/profileChatOwnerTrial.test.js",
+    "backend/profileChatRealPreparation.test.js",
+    "src/components/ProfileChatDevelopment.test.tsx",
+    "src/services/profileChat.test.ts",
+    "review/PROFILE_CHAT_DATA_ACCESS_AUDIT.json"
+  ],
+  "privateLocalArtifacts": [
+    ".local-profile-chat-state/verify-expiry-amendment.mjs",
+    ".local-profile-chat-state/before-owner-expiry-amendment.json",
+    ".local-profile-chat-state/owner-trials/owner-record-chat-2026-12-02-01.no-wall-clock.json"
+  ],
+  "remainingLimitations": [
+    "Bounded retrieval is not lifetime coverage or unrestricted history pagination. Records outside the eleven-record source window may be unretrieved, never presumed nonexistent.",
+    "Qualified accepted/cumulative evidence and personal six-pillar achievement remain gated; curriculum recommendations are not personal causal effectiveness claims.",
+    "This task did not consume a paid turn to inspect the model's post-fix wording on the owner's actual private records.",
+    "Only three existing successful-message slots remain; removing expiry does not increase that balance."
+  ]
+}

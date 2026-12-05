@@ -36,8 +36,9 @@ import type {
 import type {
   TrainingMethodId
 } from "./type";
-import { getStudyMethodSuggestion } from "../services/studyFollowThroughSession";
+import { getStudyMethodSuggestion, noteStudyTrainingVisit } from "../services/studyFollowThroughSession";
 import { auth } from "../firebase";
+import IndividualStudyGuidance from "../components/IndividualStudyGuidance";
 
 const MAX_SELECTED_METHODS = 3;
 
@@ -72,6 +73,10 @@ function ChooseMethods() {
   const location = useLocation();
   const [economicsTopicId, setEconomicsTopicId] = useState(() => new URLSearchParams(location.search).get("economics") ?? "");
   const trainingAccess = useTrainingAccess();
+  useEffect(() => {
+    if (import.meta.env.DEV && trainingAccess.user && trainingAccess.user === auth.currentUser)
+      noteStudyTrainingVisit(trainingAccess.user, new Date().toISOString());
+  }, [trainingAccess.user]);
 
   const [selectedMethods, setSelectedMethods] =
     useState<TrainingMethodId[]>([]);
@@ -190,6 +195,8 @@ function ChooseMethods() {
       <NAV />
 
       <main className="training-page method-picker-page">
+        <IndividualStudyGuidance user={trainingAccess.user} disabled={trainingAccess.loading || Boolean(trainingAccess.error) || starting} limit={selectionLimit}
+          onUse={(topic, method) => { setEconomicsTopicId(topic); setSelectedMethods([method]); setSelectionMessage(""); }} />
         <EconomicsTopicPicker value={economicsTopicId} onChange={topic => {
           setEconomicsTopicId(topic);
           if (topic) setSelectedMethods(methods => methods.filter(method => !economicsMethodGap(method, topic)));
@@ -233,7 +240,7 @@ function ChooseMethods() {
 
           {import.meta.env.DEV && suggestedMethod && <p>Profile suggestions are optional. Choose any available methods; none are selected for you.</p>}
 
-          <div className="method-picker-groups">
+          <div className="method-picker-groups" role="region" aria-label="Available training methods" tabIndex={0}>
             {Array.from(
               methodGroups.entries()
             ).map(([

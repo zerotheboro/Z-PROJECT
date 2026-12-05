@@ -133,6 +133,7 @@ function limitForPlan(plan) {
     : FREE_AI_DAILY_LIMIT;
 }
 
+const durableReceipt = r => ["profile-chat", "recommendation"].includes(r?.feature);
 function normalizeReservations(value, nowValue) {
   if (
     !value
@@ -141,6 +142,10 @@ function normalizeReservations(value, nowValue) {
   ) {
     return {};
   }
+  for (const r of Object.values(value)) if (durableReceipt(r) &&
+    (!AI_RECOMMENDATION_MODES.has(r.mode) || r.feature === "profile-chat" && r.mode !== "standard" || !["pending", "ready", "completed", "failed"].includes(r.state) || !/^[a-f0-9]{64}$/.test(r.requestHash ?? "") ||
+      !Number.isFinite(r.expiresAtMillis) || (r.responseReady || ["ready", "completed", "failed"].includes(r.state)) && (!r.response || !Number.isInteger(r.response.status) || !r.response.body)))
+    throw new AIRecommendationReservationError("Corrupted shared chat receipt; access blocked");
 
   return Object.fromEntries(
     Object.entries(value).filter(([, reservation]) =>
@@ -150,14 +155,17 @@ function normalizeReservations(value, nowValue) {
       && AI_RECOMMENDATION_MODES.has(
         reservation.mode
       )
-      && (
+      && (durableReceipt(reservation) ? (
+        ["pending", "ready", "completed", "failed"].includes(reservation.state)
+        && typeof reservation.requestHash === "string"
+      ) : (
         reservation.state === "pending"
         || reservation.state === "completed"
-      )
+      ))
       && Number.isFinite(
         reservation.expiresAtMillis
       )
-      && reservation.expiresAtMillis > nowValue
+      && (durableReceipt(reservation) || reservation.expiresAtMillis > nowValue)
     )
   );
 }
@@ -181,7 +189,7 @@ function safeAccess(
     nowValue
   );
   const pending = Object.values(reservations).filter(
-    reservation => reservation.state === "pending"
+    reservation => reservation.state === "pending" || reservation.state === "ready"
   );
   const reserved = pending.length;
   const deepReserved = pending.filter(
@@ -306,6 +314,38 @@ export function createFirebaseAIRecommendationQuotaManager({
 
   if (typeof createReservationId !== "function") {
     throw new TypeError("createReservationId must be a function");
+  }
+
+  const receiptError = (status,code,message) => Object.assign(new Error(message),{receiptStatus:status,code});
+  function receiptFailure(error,recommendation=false) {
+    if (error.receiptStatus) return {status:error.receiptStatus,body:{code:error.code,error:error.message}};
+    if (recommendation && [AIRecommendationQuotaExceededError,AIRecommendationDeepAccessError,AIRecommendationDeepQuotaExceededError].some(Type=>error instanceof Type)) return {status:error.status,body:{code:error.code,error:error instanceof AIRecommendationQuotaExceededError?"Daily recommendation limit reached":error.message,...error.access}};
+    if (error instanceof AIRecommendationQuotaExceededError) return {status:429,body:{code:error.code,error:"No AI credits remain today.",sharedCredits:error.access}};
+    return {status:503,body:{code:"shared_ai_credits_unavailable",error:"AI credits could not be confirmed. Retry the same message; no saved reply will be generated again."}};
+  }
+  function receipt({uid,ip,requestId,request,requestHash: suppliedHash,feature="profile-chat",mode="standard"}) {
+    const recommendation=feature==="recommendation",identity={uid,ip};
+    if (!recommendation && (typeof uid!=="string" || !uid)) throw receiptError(401,"chat_auth_required","Sign in to use chat.");
+    validateMode(mode);
+    if (!recommendation && (feature!=="profile-chat" || mode!=="standard")) throw receiptError(400,"chat_request_invalid","Invalid receipt mode.");
+    const match=typeof requestId==="string" && new RegExp(`^${recommendation?"recommend":"chat"}-(\\d{4}-\\d{2}-\\d{2})-([a-zA-Z0-9_-]{16,80})$`).exec(requestId);
+    if (!match) throw receiptError(400,"chat_request_id_required","Refresh your credits before sending this message.");
+    const dayKey=match[1];
+    if (!Number.isFinite(Date.parse(dayKey)) || new Date(dayKey).toISOString().slice(0,10)!==dayKey) throw receiptError(400,"chat_request_invalid","Invalid request day.");
+    const requestHash=suppliedHash ?? createHash("sha256").update(JSON.stringify(request)).digest("hex");
+    if (!/^[a-f0-9]{64}$/.test(requestHash)) throw receiptError(400,"chat_request_invalid","Invalid request digest.");
+    const id=`${recommendation?"recommend":"chat"}-${createHash("sha256").update(requestId).digest("hex")}`,token=randomUUID();
+    const refs=references(getFirestore(),quotaIdentity(identity),dayKey);
+    const c={id,dayKey,token,requestHash,identity,recommendation,feature,mode,
+      assertStored(stored) { if (!stored || stored.requestHash!==requestHash || stored.feature!==feature || stored.mode!==mode) throw receiptError(409,"chat_request_conflict","This message identity was already used or is unavailable."); },
+      async transaction(fn) { return getFirestore().runTransaction(async tx=>{
+        const entitlement=refs.entitlement?await tx.get(refs.entitlement):null,usage=await tx.get(refs.usage);
+        const value=usage.exists?usage.data():{},plan=planFromEntitlement(quotaIdentity(identity),entitlement,now());
+        const reservations=normalizeReservations(value.reservations,now());return fn({tx,value,plan,reservations,stored:reservations[id]});
+      }); },
+      save(tx,value,plan,reservations) { tx.set(refs.usage,usageData(quotaIdentity(identity),dayKey,safeAccess(plan,value,dayKey,now()),reservations),{merge:true}); },
+      async wrap(result,replayed=false) { return {...result,body:{...result.body,sharedCredits:await manager.getAccess(identity),...(replayed?{replayed:true}:{})}}; }
+    };return c;
   }
 
   const manager = {
@@ -488,6 +528,7 @@ export function createFirebaseAIRecommendationQuotaManager({
               nowValue
             );
           }
+          if (durableReceipt(stored) && stored.state !== "ready" && !stored.responseReady) throw new AIRecommendationReservationError("No durable AI reply is ready to finalize");
 
           const nextUsage = {
             ...usageValue,
@@ -502,9 +543,7 @@ export function createFirebaseAIRecommendationQuotaManager({
               [reservation.id]: {
                 ...stored,
                 state: "completed",
-                expiresAtMillis:
-                  nowValue
-                  + AI_RECOMMENDATION_RESERVATION_TTL_MS
+                expiresAtMillis: durableReceipt(stored) ? Number.MAX_SAFE_INTEGER : nowValue + AI_RECOMMENDATION_RESERVATION_TTL_MS
               }
             }
           };
@@ -559,7 +598,7 @@ export function createFirebaseAIRecommendationQuotaManager({
           );
           const stored = reservations[reservation.id];
 
-          if (!stored || stored.state === "completed") {
+          if (!stored || stored.state === "completed" || stored.state === "ready" || stored.responseReady) {
             return;
           }
 
@@ -567,13 +606,70 @@ export function createFirebaseAIRecommendationQuotaManager({
           transaction.set(
             refs.usage,
             {
+              ...usageValue,
               reservations,
               updatedAt: FieldValue.serverTimestamp()
-            },
-            { merge: true }
+            }
           );
         }
       );
+    },
+
+    // Same durable reservation lifecycle for in-process and trusted remote work.
+    // The bridge receives only a request digest until a validated reply exists.
+    async startResponse(entry) {
+      let c;
+      try {
+        c = receipt(entry);
+        const prior = await c.transaction(({ tx, value, plan, reservations, stored }) => {
+          if (stored) { c.assertStored(stored); return stored; }
+          if (c.dayKey !== utcDayKey(now())) throw receiptError(409, "chat_day_changed", "Credits have reset. Refresh before sending a new question.");
+          const access = safeAccess(plan, value, c.dayKey, now());
+          if (c.mode === "deep" && plan !== "premium") throw new AIRecommendationDeepAccessError(access);
+          if (!access.remaining) throw new AIRecommendationQuotaExceededError(access);
+          if (c.mode === "deep" && !access.deep.remaining) throw new AIRecommendationDeepQuotaExceededError(access);
+          reservations[c.id] = { feature:c.feature,mode:c.mode,state:"pending",requestHash:c.requestHash,token:c.token,expiresAtMillis:Number.MAX_SAFE_INTEGER };
+          c.save(tx,value,plan,reservations); return null;
+        });
+        if (!prior) return {status:200,body:{phase:"execute",lease:{id:c.id,dayKey:c.dayKey,token:c.token},sharedCredits:await manager.getAccess(c.identity)}};
+        if (prior.state === "pending" && !prior.responseReady) return {status:409,body:{code:"chat_outcome_pending",error:"This message is processing or awaiting recovery. It will not be generated again."}};
+        if (["completed","failed"].includes(prior.state)) return c.wrap(prior.response,true);
+        return manager.finishResponse(entry,{id:c.id,dayKey:c.dayKey,token:prior.token},prior.response,true);
+      } catch(error) { return receiptFailure(error,c?.recommendation); }
+    },
+
+    async finishResponse(entry, lease, result, replayed = false) {
+      let c;
+      try {
+        c = receipt(entry);
+        if (!lease || lease.id !== c.id || lease.dayKey !== c.dayKey || typeof lease.token !== "string") throw receiptError(409,"chat_request_conflict","This message lease does not match.");
+        const stored = await c.transaction(({tx,value,plan,reservations,stored}) => {
+          c.assertStored(stored);
+          if (stored.token !== lease.token) throw receiptError(409,"chat_request_conflict","This message lease does not match.");
+          if (stored.responseReady || ["completed","failed"].includes(stored.state)) return stored;
+          const usable = result?.status === 200 && (c.recommendation ? Array.isArray(result.body?.recommended_methods) && result.body.recommended_methods.length > 0 : typeof result.body?.text === "string" && result.body.text.trim() && result.body.text.length <= 5000) && Buffer.byteLength(JSON.stringify(result.body)) <= 32000;
+          const response = usable ? JSON.parse(JSON.stringify(result)) : {status:Number.isInteger(result?.status) && result.status >= 400 && result.status < 600 ? result.status : 503,
+            body:{code:typeof result?.body?.code === "string" ? result.body.code : "chat_unavailable",error:"No usable reply was confirmed. No AI credit was used."}};
+          // Save the response before charging. Failed results release the held
+          // credit by retaining a terminal failure receipt, never by inference.
+          const saved = {...stored,state:usable?"pending":"failed",...(usable?{responseReady:true}:{}),response};
+          reservations[c.id]=saved;c.save(tx,value,plan,reservations);return saved;
+        });
+        if (!["failed","completed"].includes(stored.state)) await manager.finalize(c.identity,{id:c.id,dayKey:c.dayKey});
+        return c.wrap(stored.response,replayed || stored.state === "completed");
+      } catch(error) { return receiptFailure(error,c?.recommendation); }
+    },
+
+    async runChat(entry, operation) {
+      const started=await manager.startResponse(entry);
+      if (started.status !== 200 || started.body.phase !== "execute" || !started.body.lease) return started;
+      let result;
+      try { result=await operation(); } catch { result={status:503,body:{code:"chat_unavailable"}}; }
+      return manager.finishResponse(entry,started.body.lease,result);
+    },
+
+    async runRecommendation(entry, operation) {
+      return manager.runChat({ ...entry, feature: "recommendation", request: { body: entry.request, mode: entry.mode ?? "standard" } }, operation);
     },
 
     async consume(rawIdentity, mode = "standard") {
@@ -598,4 +694,22 @@ export function createFirebaseAIRecommendationQuotaManager({
   };
 
   return manager;
+}
+
+export function createSharedProfileChatQuota({ manager, namespace, preview = false }) {
+  const assertIdentity = identity => {
+    if (!identity?.uid || namespace && identity.namespace !== namespace) throw new AIRecommendationReservationError("The shared AI credit authority does not match this authentication environment");
+  };
+  return {
+    accounting: "shared-ai-credit",
+    async status(identity) { try { assertIdentity(identity); return await manager.getAccess({ uid: identity.uid }); } catch (error) { if (preview) return null; throw error; } },
+    async run(entry, operation) {
+      if (preview) {
+        const result = await operation();
+        return { ...result, body: { ...result.body, previewCreditCost: 0, sharedCredits: await this.status(entry) } };
+      }
+      try { assertIdentity(entry); } catch { return { status: 503, body: { code: "shared_ai_credits_unavailable", error: "Shared AI credits are unavailable in this authentication environment." } }; }
+      return manager.runChat({ ...entry, request: { body: entry.request, loadedHistory: entry.loadedHistory ?? null } }, operation);
+    }
+  };
 }

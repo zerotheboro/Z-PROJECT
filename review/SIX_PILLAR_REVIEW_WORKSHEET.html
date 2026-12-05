@@ -1,0 +1,467 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edulience six pillar academic review worksheet</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f3;color:#17212b;font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#000;line-height:1.2}h1{font-size:2.05rem}h2{font-size:1.5rem;margin-top:2rem}h3{font-size:1.2rem}.muted{color:#465362}a{color:#203e5f}code{overflow-wrap:anywhere;font-size:.9em}article{padding:18px 0 28px;border-bottom:1px solid #c8d0d6;break-inside:avoid}article p{margin:.65rem 0}ol.options{padding-left:1.8rem;list-style-type:upper-alpha}.options li{padding:.2rem 0}dl{display:grid;grid-template-columns:150px 1fr;gap:.35rem 1rem}dt{font-weight:650}dd{margin:0}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{padding:10px;border:1px solid #d9d9d9;text-align:left;vertical-align:top}th{background:#203e5f;color:white}tbody tr:nth-child(even){background:#f3f6f8}.review-lines{color:#465362;font-size:.95em}.gap{break-inside:avoid}.toplink{font-size:.85em}footer{margin-top:2rem;color:#465362;font-size:.9em}@media(max-width:650px){main{margin:0;padding:20px}dl{grid-template-columns:1fr}table{font-size:.9em}th,td{padding:6px}}@media print{@page{size:A4;margin:17mm}body{background:white;font:10.5pt/1.35 sans-serif}main{max-width:none;margin:0;padding:0}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}.toplink{display:none}a{color:inherit;text-decoration:none}article{padding:10px 0 16px}th{background:#e7edf2;color:black}header,.gap{break-inside:avoid}}
+</style></head><body><main id="top"><header><h1>Edulience six pillar academic review worksheet</h1><p>Review the 35 unresolved questions and approve a response to the 15 objective coverage gaps. High priority items appear first. The question text, options, keys and current metadata below are copied from the existing QA report; proposals and priorities are editorial recommendations awaiting human academic review.</p>
+<p><strong>Review scope</strong> 35 flagged questions only: 10 High, 20 Medium and 5 Low. This document does not repeat or approve the full 432-question audit.</p>
+<p><strong>Classification snapshot</strong> ec9708-task-classification-2; question IDs ending in v1 identify the question version, not its pillar classification version.</p>
+<p><a href="#questions">Question review worksheets</a> · <a href="#gaps">Coverage gap action plan</a></p></header>
+<h2>How to record a decision</h2><p>For each item choose approve proposal, retain current interpretation, request revision, or defer. Enter the reviewer, date, rationale and any approved metadata in the companion JSON. All decision fields initially remain null and every item is marked PENDING HUMAN REVIEW. The JSON is a decision record, not an import script.</p><p>Before an approved semantic change is implemented, assign an explicit version and test historical replay. Do not rewrite accepted evidence or infer separate marks from secondary pillars. The Learning Profile and all authorization gates remain outside this worksheet’s scope.</p>
+<h2>Review index</h2><table><thead><tr><th>Order</th><th>Priority</th><th>Question</th><th>Concern type</th></tr></thead><tbody>
+<tr><td>1</td><td>High</td><td><a href="#ec9708-1.3-lab-23-v1"><code>ec9708-1.3-lab-23-v1</code></a></td><td>classification, objective association</td></tr>
+<tr><td>2</td><td>High</td><td><a href="#ec9708-1.3-lab-9-v1"><code>ec9708-1.3-lab-9-v1</code></a></td><td>classification, objective association</td></tr>
+<tr><td>3</td><td>High</td><td><a href="#ec9708-1.3-verification-13-v1"><code>ec9708-1.3-verification-13-v1</code></a></td><td>classification, objective association</td></tr>
+<tr><td>4</td><td>High</td><td><a href="#ec9708-1.3-verification-6-v1"><code>ec9708-1.3-verification-6-v1</code></a></td><td>classification, objective association</td></tr>
+<tr><td>5</td><td>High</td><td><a href="#ec9708-1.6-verification-2-v1"><code>ec9708-1.6-verification-2-v1</code></a></td><td>objective association, classification</td></tr>
+<tr><td>6</td><td>High</td><td><a href="#ec9708-1.6-verification-5-v1"><code>ec9708-1.6-verification-5-v1</code></a></td><td>objective association, assessment coverage</td></tr>
+<tr><td>7</td><td>High</td><td><a href="#ec9708-2.2-lab-2-v1"><code>ec9708-2.2-lab-2-v1</code></a></td><td>distractor quality, assessment coverage</td></tr>
+<tr><td>8</td><td>High</td><td><a href="#ec9708-2.2-lab-8-v1"><code>ec9708-2.2-lab-8-v1</code></a></td><td>objective association, assessment coverage</td></tr>
+<tr><td>9</td><td>High</td><td><a href="#ec9708-2.2-verification-10-v1"><code>ec9708-2.2-verification-10-v1</code></a></td><td>distractor quality, assessment coverage</td></tr>
+<tr><td>10</td><td>High</td><td><a href="#ec9708-2.3-lab-12-v1"><code>ec9708-2.3-lab-12-v1</code></a></td><td>distractor quality, assessment coverage</td></tr>
+<tr><td>11</td><td>Medium</td><td><a href="#ec9708-1.3-verification-9-v1"><code>ec9708-1.3-verification-9-v1</code></a></td><td>classification</td></tr>
+<tr><td>12</td><td>Medium</td><td><a href="#ec9708-1.5-lab-11-v1"><code>ec9708-1.5-lab-11-v1</code></a></td><td>classification</td></tr>
+<tr><td>13</td><td>Medium</td><td><a href="#ec9708-1.5-understanding-1-v1"><code>ec9708-1.5-understanding-1-v1</code></a></td><td>classification</td></tr>
+<tr><td>14</td><td>Medium</td><td><a href="#ec9708-1.6-lab-13-v1"><code>ec9708-1.6-lab-13-v1</code></a></td><td>classification</td></tr>
+<tr><td>15</td><td>Medium</td><td><a href="#ec9708-1.6-verification-1-v1"><code>ec9708-1.6-verification-1-v1</code></a></td><td>distractor quality, assessment coverage</td></tr>
+<tr><td>16</td><td>Medium</td><td><a href="#ec9708-1.6-verification-14-v1"><code>ec9708-1.6-verification-14-v1</code></a></td><td>classification</td></tr>
+<tr><td>17</td><td>Medium</td><td><a href="#ec9708-2.2-verification-2-v1"><code>ec9708-2.2-verification-2-v1</code></a></td><td>distractor quality, assessment coverage</td></tr>
+<tr><td>18</td><td>Medium</td><td><a href="#ec9708-2.3-lab-15-v1"><code>ec9708-2.3-lab-15-v1</code></a></td><td>classification, objective association</td></tr>
+<tr><td>19</td><td>Medium</td><td><a href="#ec9708-2.3-lab-3-v1"><code>ec9708-2.3-lab-3-v1</code></a></td><td>classification</td></tr>
+<tr><td>20</td><td>Medium</td><td><a href="#ec9708-2.5-lab-13-v1"><code>ec9708-2.5-lab-13-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>21</td><td>Medium</td><td><a href="#ec9708-2.5-lab-14-v1"><code>ec9708-2.5-lab-14-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>22</td><td>Medium</td><td><a href="#ec9708-2.5-lab-2-v1"><code>ec9708-2.5-lab-2-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>23</td><td>Medium</td><td><a href="#ec9708-2.5-lab-25-v1"><code>ec9708-2.5-lab-25-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>24</td><td>Medium</td><td><a href="#ec9708-2.5-lab-26-v1"><code>ec9708-2.5-lab-26-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>25</td><td>Medium</td><td><a href="#ec9708-2.5-lab-3-v1"><code>ec9708-2.5-lab-3-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>26</td><td>Medium</td><td><a href="#ec9708-2.5-verification-11-v1"><code>ec9708-2.5-verification-11-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>27</td><td>Medium</td><td><a href="#ec9708-2.5-verification-12-v1"><code>ec9708-2.5-verification-12-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>28</td><td>Medium</td><td><a href="#ec9708-2.5-verification-15-v1"><code>ec9708-2.5-verification-15-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>29</td><td>Medium</td><td><a href="#ec9708-2.5-verification-2-v1"><code>ec9708-2.5-verification-2-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>30</td><td>Medium</td><td><a href="#ec9708-2.5-verification-3-v1"><code>ec9708-2.5-verification-3-v1</code></a></td><td>classification, assessment coverage</td></tr>
+<tr><td>31</td><td>Low</td><td><a href="#ec9708-1.3-lab-19-v1"><code>ec9708-1.3-lab-19-v1</code></a></td><td>classification</td></tr>
+<tr><td>32</td><td>Low</td><td><a href="#ec9708-1.5-lab-20-v1"><code>ec9708-1.5-lab-20-v1</code></a></td><td>classification</td></tr>
+<tr><td>33</td><td>Low</td><td><a href="#ec9708-1.5-lab-7-v1"><code>ec9708-1.5-lab-7-v1</code></a></td><td>classification</td></tr>
+<tr><td>34</td><td>Low</td><td><a href="#ec9708-2.5-lab-20-v1"><code>ec9708-2.5-lab-20-v1</code></a></td><td>classification</td></tr>
+<tr><td>35</td><td>Low</td><td><a href="#ec9708-2.5-lab-8-v1"><code>ec9708-2.5-lab-8-v1</code></a></td><td>classification</td></tr>
+</tbody></table><h2 id="questions">Question review worksheets</h2>
+<article id="ec9708-1.3-lab-23-v1"><h3>Review 1 High priority</h3><p><code>ec9708-1.3-lab-23-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.3.1 — Identify the factors of production<br>ec9708-objective-1.3.2 — Distinguish human and physical capital</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>compare</dd><dt>Affects</dt><dd>classification, objective association</dd></dl>
+<p><strong>Existing question</strong> An architect uses a design tablet. Which pairing is correct?</p>
+<ol class="options"><li>The architect supplies labour; the tablet is capital</li><li>The architect supplies land; the tablet is labour</li><li>Both inputs are natural resources</li><li>Both inputs are human capital</li></ol>
+<p><strong>Correct answer</strong> The architect supplies labour; the tablet is capital</p>
+<p><strong>Concern</strong> The architect is labour and the tablet is capital; acquired expertise is not part of the keyed pairing. Selecting category labels is also weaker than an explicit comparison of characteristics.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.</p>
+<p><strong>Educational justification</strong> The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.3-lab-9-v1"><h3>Review 2 High priority</h3><p><code>ec9708-1.3-lab-9-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.3.1 — Identify the factors of production<br>ec9708-objective-1.3.2 — Distinguish human and physical capital</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>compare</dd><dt>Affects</dt><dd>classification, objective association</dd></dl>
+<p><strong>Existing question</strong> A nurse buys a laptop for hospital record-keeping. Which pairing is correct?</p>
+<ol class="options"><li>The nurse supplies labour; the laptop is physical capital</li><li>The nurse is physical capital; the laptop supplies labour</li><li>The nurse supplies land; the laptop is enterprise</li><li>The nurse is enterprise; the laptop is human capital</li></ol>
+<p><strong>Correct answer</strong> The nurse supplies labour; the laptop is physical capital</p>
+<p><strong>Concern</strong> The nurse is labour and the laptop is capital; the key does not identify the nurse&#x27;s acquired skills or human capital. Selecting category labels is also weaker than an explicit comparison of characteristics.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.</p>
+<p><strong>Educational justification</strong> The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.3-verification-13-v1"><h3>Review 3 High priority</h3><p><code>ec9708-1.3-verification-13-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.3.1 — Identify the factors of production<br>ec9708-objective-1.3.2 — Distinguish human and physical capital</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>compare</dd><dt>Affects</dt><dd>classification, objective association</dd></dl>
+<p><strong>Existing question</strong> A vineyard uses a natural hillside and a purchased pressing machine. Which classification fits?</p>
+<ol class="options"><li>The hillside is land; the machine is capital</li><li>Both resources are produced capital</li><li>Both resources are human capital</li><li>The hillside is labour; the machine is enterprise</li></ol>
+<p><strong>Correct answer</strong> The hillside is land; the machine is capital</p>
+<p><strong>Concern</strong> The hillside is land and the pressing machine is capital. No human-capital element appears in the stem or key. Selecting category labels is also weaker than an explicit comparison of characteristics.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.</p>
+<p><strong>Educational justification</strong> The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.3-verification-6-v1"><h3>Review 4 High priority</h3><p><code>ec9708-1.3-verification-6-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.3.1 — Identify the factors of production<br>ec9708-objective-1.3.2 — Distinguish human and physical capital</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>compare</dd><dt>Affects</dt><dd>classification, objective association</dd></dl>
+<p><strong>Existing question</strong> Which resource is labour rather than physical capital?</p>
+<ol class="options"><li>Hours worked by a technician</li><li>A diagnostic computer</li><li>A factory conveyor belt</li><li>A machine used by a technician</li></ol>
+<p><strong>Correct answer</strong> Hours worked by a technician</p>
+<p><strong>Concern</strong> Hours of work are labour. Human capital is acquired capability, which this stem does not ask students to identify. Selecting category labels is also weaker than an explicit comparison of characteristics.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.</p>
+<p><strong>Educational justification</strong> The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.6-verification-2-v1"><h3>Review 5 High priority</h3><p><code>ec9708-1.6-verification-2-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.6.1 — Distinguish free and private goods<br>ec9708-objective-1.6.2 — Explain public-good characteristics</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>evaluate</dd><dt>Affects</dt><dd>objective association, classification</dd></dl>
+<p><strong>Existing question</strong> A free museum ticket uses a scarce limited place. What can be inferred?</p>
+<ol class="options"><li>A zero price does not by itself make it a free good</li><li>A zero price proves there is no opportunity cost</li><li>Public ownership proves non-rival consumption</li><li>Limited capacity proves non-excludability</li></ol>
+<p><strong>Correct answer</strong> A zero price does not by itself make it a free good</p>
+<p><strong>Concern</strong> The correct answer concerns scarcity and zero price under objective 1.6.1. Public-good claims occur only in distractors, so a correct choice need not establish objective 1.6.2.</p>
+<p><strong>Proposed resolution</strong> Prefer retaining only objective 1.6.1 for assessed evidence. Keep Evaluate provisionally for rejecting the zero-price inference, subject to the reviewer&#x27;s classification rubric.</p>
+<p><strong>Educational justification</strong> Merely including a concept in a rejected alternative does not demonstrate that the student assessed that concept.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.6-verification-5-v1"><h3>Review 6 High priority</h3><p><code>ec9708-1.6-verification-5-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.6.1 — Distinguish free and private goods<br>ec9708-objective-1.6.2 — Explain public-good characteristics</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>Remember</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>objective association, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A password restricts access to a paid online service. Which feature does the password create?</p>
+<ol class="options"><li>Excludability</li><li>Rivalry in every use</li><li>Non-excludability</li><li>A lack of opportunity cost</li></ol>
+<p><strong>Correct answer</strong> Excludability</p>
+<p><strong>Concern</strong> The password directly demonstrates excludability. It establishes neither rivalry nor the full two-property definition of a public good.</p>
+<p><strong>Proposed resolution</strong> Prefer objective 1.6.1 only for this item; retain Understand with Remember secondary. Retain 1.6.2 only if the reviewer documents a deliberately narrow excludability subclaim rather than complete public-good understanding.</p>
+<p><strong>Educational justification</strong> An association with the whole public-good objective would be broader than the keyed evidence.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.2-lab-2-v1"><h3>Review 7 High priority</h3><p><code>ec9708-2.2-lab-2-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.2.2 — Calculate elasticity with consistent percentage bases<br>ec9708-objective-2.2.3 — Interpret elasticity signs and magnitudes</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>distractor quality, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Income rises 10% and demand for a product falls 4%. What does YED indicate?</p>
+<ol class="options"><li>An inferior good with YED −0.4</li><li>A normal good with YED +0.4</li><li>A substitute with XED +2.5</li><li>A complement with XED −2.5</li></ol>
+<p><strong>Correct answer</strong> An inferior good with YED −0.4</p>
+<p><strong>Concern</strong> A fall in demand after an income rise identifies an inferior good, and only the keyed option names an inferior good.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and the current secondary tags as the intended composite task. Have an academic reviewer revise distractors so classification alone cannot select the answer, or propose separately scored calculation and interpretation in a future reviewed assessment. Do not split current marks.</p>
+<p><strong>Educational justification</strong> YED = -4 / 10 = -0.4. The current selected response cannot independently verify each intended operation.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.2-lab-8-v1"><h3>Review 8 High priority</h3><p><code>ec9708-2.2-lab-8-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.2.3 — Interpret elasticity signs and magnitudes<br>ec9708-objective-2.2.6 — Explain determinants of elasticity<br>ec9708-objective-2.2.8 — Apply elasticity estimates with limitations</dd><dt>Primary pillar</dt><dd>Interpret</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>objective association, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A large negative XED is most consistent with what?</p>
+<ol class="options"><li>Strong complementarity between the products</li><li>Close substitutability between the products</li><li>An inferior classification for both products</li><li>No demand relationship between the products</li></ol>
+<p><strong>Correct answer</strong> Strong complementarity between the products</p>
+<p><strong>Concern</strong> A large negative XED is interpreted as strong complementarity. The item asks neither what determines XED nor how an estimate should guide a decision, despite links to 2.2.6 and 2.2.8.</p>
+<p><strong>Proposed resolution</strong> Prefer retaining only objective 2.2.3 as directly assessed. Keep Interpret with Understand secondary. Record determinants and decision-making as contextual links unless separately elicited.</p>
+<p><strong>Educational justification</strong> Interpreting a coefficient must not become evidence of explaining its determinants or evaluating a business decision.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.2-verification-10-v1"><h3>Review 9 High priority</h3><p><code>ec9708-2.2-verification-10-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.2.2 — Calculate elasticity with consistent percentage bases<br>ec9708-objective-2.2.3 — Interpret elasticity signs and magnitudes</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>distractor quality, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Income increases 6% and demand falls 3%. Which classification follows?</p>
+<ol class="options"><li>Inferior good; YED −0.5</li><li>Normal good; YED +0.5</li><li>Luxury good; YED +2</li><li>Substitute good; XED +2</li></ol>
+<p><strong>Correct answer</strong> Inferior good; YED −0.5</p>
+<p><strong>Concern</strong> Only the keyed option names an inferior good. The negative quantity response to a positive income change permits selection without calculating -0.5.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and the current secondary tags as the intended composite task. Have an academic reviewer revise distractors so classification alone cannot select the answer, or propose separately scored calculation and interpretation in a future reviewed assessment. Do not split current marks.</p>
+<p><strong>Educational justification</strong> YED = -3 / 6 = -0.5; the negative value indicates an inferior good. The current selected response cannot independently verify each intended operation.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.3-lab-12-v1"><h3>Review 10 High priority</h3><p><code>ec9708-2.3-lab-12-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.3.2 — Calculate PES<br>ec9708-objective-2.3.3 — Interpret PES coefficients</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>distractor quality, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Quantity supplied rises 3% following a 12% price rise. Which statement fits?</p>
+<ol class="options"><li>PES is 0.25 and supply is inelastic</li><li>PES is 4 and supply is elastic</li><li>PES is −0.25 and supply is inelastic</li><li>PES is 1 and supply is unit elastic</li></ol>
+<p><strong>Correct answer</strong> PES is 0.25 and supply is inelastic</p>
+<p><strong>Concern</strong> Inelasticity narrows the alternatives to magnitudes 0.25; the ordinary positive-supply response can eliminate the negative option without explicitly dividing 3 by 12.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and the current secondary tags as the intended composite task. Have an academic reviewer revise distractors so classification alone cannot select the answer, or propose separately scored calculation and interpretation in a future reviewed assessment. Do not split current marks.</p>
+<p><strong>Educational justification</strong> PES = 3 / 12 = 0.25; its magnitude below one indicates inelastic supply. The current selected response cannot independently verify each intended operation.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.3-verification-9-v1"><h3>Review 11 Medium priority</h3><p><code>ec9708-1.3-verification-9-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.3.2 — Distinguish human and physical capital</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>compare</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> Which is human rather than physical capital at an airline?</p>
+<ol class="options"><li>A pilot&#x27;s acquired navigation skills</li><li>An aircraft engine</li><li>An airport&#x27;s runway equipment</li><li>A baggage conveyor</li></ol>
+<p><strong>Correct answer</strong> A pilot&#x27;s acquired navigation skills</p>
+<p><strong>Concern</strong> Only one example of human capital must be selected; the words “rather than” do not require a developed comparison.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary; retain objective 1.3.2. Reserve stronger Compare evidence for an explicit contrast task.</p>
+<p><strong>Educational justification</strong> Recognising acquired navigation skills is concept classification and does not by itself demonstrate a reasoned comparison.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.5-lab-11-v1"><h3>Review 12 Medium priority</h3><p><code>ec9708-1.5-lab-11-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.5.1 — Define and interpret the PPC boundary<br>ec9708-objective-1.5.2 — Explain opportunity cost and PPC shape</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>Remember</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> An efficient economy makes more medical equipment by sacrificing clothing. What describes the change?</p>
+<ol class="options"><li>Movement along its PPC</li><li>An outward shift necessarily</li><li>An inward shift necessarily</li><li>A move beyond current possibilities</li></ol>
+<p><strong>Correct answer</strong> Movement along its PPC</p>
+<p><strong>Concern</strong> The efficient-output trade-off is supplied and the key selects a movement label; the presence of medical equipment and clothing does not alone make this Apply.</p>
+<p><strong>Proposed resolution</strong> Retain Understand with Remember secondary. Use a separately reviewed outcome/decision task if independent Apply coverage is needed.</p>
+<p><strong>Educational justification</strong> Classifying a supplied movement distinguishes it from a frontier shift without requiring a new production decision.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.5-understanding-1-v1"><h3>Review 13 Medium priority</h3><p><code>ec9708-1.5-understanding-1-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.5.1 — Define and interpret the PPC boundary<br>ec9708-objective-1.5.4 — Distinguish utilisation from capacity</dd><dt>Primary pillar</dt><dd>Apply</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> Output moves from an interior point to the same PPC. What has changed?</p>
+<ol class="options"><li>Resource utilisation has improved</li><li>Productive capacity must have increased</li><li>Technology must have deteriorated</li><li>All opportunity costs have disappeared</li></ol>
+<p><strong>Correct answer</strong> Resource utilisation has improved</p>
+<p><strong>Concern</strong> The stem already gives the movement from inside to the same PPC; the answer names its meaning rather than forecasting an unprovided outcome.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand for recognition of utilisation versus capacity. Retain Apply only if a reviewed rubric explicitly treats translation of this model situation as application. Do not add diagram-reading evidence without a displayed figure.</p>
+<p><strong>Educational justification</strong> A short contextual statement can test conceptual meaning without demonstrating transfer to a new decision.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.6-lab-13-v1"><h3>Review 14 Medium priority</h3><p><code>ec9708-1.6-lab-13-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.6.2 — Explain public-good characteristics</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>Remember</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> A pure public good serves another user without reducing others&#x27; use. Which property is this?</p>
+<ol class="options"><li>Non-rivalry</li><li>Excludability</li><li>Rivalry</li><li>Private ownership</li></ol>
+<p><strong>Correct answer</strong> Non-rivalry</p>
+<p><strong>Concern</strong> The stem gives the definition of non-rivalry and asks for its name, even though the current primary pillar is Understand.</p>
+<p><strong>Proposed resolution</strong> Prefer Remember with no separate secondary pillar; keep the public-good objective. Use explanation evidence only when the student must explain the consequence of non-rivalry.</p>
+<p><strong>Educational justification</strong> Matching a stated definition to a term is retrieval, not proof of causal understanding.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.6-verification-1-v1"><h3>Review 15 Medium priority</h3><p><code>ec9708-1.6-verification-1-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.6.2 — Explain public-good characteristics</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>Remember</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>distractor quality, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A national defence system protects an extra resident without reducing others&#x27; protection. Which classification fits the simplified model?</p>
+<ol class="options"><li>Pure public good</li><li>Private good</li><li>Free good</li><li>Demerit good by definition</li></ol>
+<p><strong>Correct answer</strong> Pure public good</p>
+<p><strong>Concern</strong> The stem explicitly establishes non-rivalry, but does not explicitly establish non-excludability. The key relies on the conventional simplified national-defence model.</p>
+<p><strong>Proposed resolution</strong> Retain the key conditionally on that stated model; ask a reviewer whether to make non-excludability explicit in a future item revision. Do not accept non-rivalry alone as a complete public-good criterion.</p>
+<p><strong>Educational justification</strong> A pure public good requires both properties. Familiarity with the example cannot isolate knowledge of each property.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.6-verification-14-v1"><h3>Review 16 Medium priority</h3><p><code>ec9708-1.6-verification-14-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.6.2 — Explain public-good characteristics</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>None recorded</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> Why does non-rival consumption matter for a pure public good?</p>
+<ol class="options"><li>An extra user does not reduce the amount available to others</li><li>It guarantees that no producer uses resources</li><li>It means non-payers can always be excluded</li><li>It means every user receives a private appointment</li></ol>
+<p><strong>Correct answer</strong> An extra user does not reduce the amount available to others</p>
+<p><strong>Concern</strong> Although the question begins with “Why”, its key restates the definition of non-rival consumption rather than explaining an economic consequence.</p>
+<p><strong>Proposed resolution</strong> Prefer Remember for the present item. If causal understanding is intended, commission a separately reviewed item; do not infer it from the command word.</p>
+<p><strong>Educational justification</strong> The required answer operation takes precedence over a surface command word.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.2-verification-2-v1"><h3>Review 17 Medium priority</h3><p><code>ec9708-2.2-verification-2-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.2.1 — Define PED, YED and XED<br>ec9708-objective-2.2.2 — Calculate elasticity with consistent percentage bases<br>ec9708-objective-2.2.3 — Interpret elasticity signs and magnitudes</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>distractor quality, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Income rises 12% and demand rises 6%. What is the coefficient and classification?</p>
+<ol class="options"><li>YED +0.5; normal good</li><li>YED −0.5; inferior good</li><li>YED +2; luxury good</li><li>XED +0.5; substitute good</li></ol>
+<p><strong>Correct answer</strong> YED +0.5; normal good</p>
+<p><strong>Concern</strong> The original report flags shortcut cueing. Sign and measure can eliminate two alternatives, but both YED +0.5 (normal) and YED +2 (luxury, also normal) remain plausible until the supplied ratio is considered. This item does not share the obvious category-only shortcut of the other flagged YED items.</p>
+<p><strong>Proposed resolution</strong> Prefer retaining the current key, options and Calculate primary with its secondary tags. Ask the reviewer to close the shortcut flag if the reciprocal-ratio distractor is judged adequate. Continue treating this as one composite response, not two independently scored operations.</p>
+<p><strong>Educational justification</strong> YED = 6 / 12 = +0.5. Choosing between +0.5 and +2 tests the orientation of the ratio; sign recognition alone does not select the key.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.3-lab-15-v1"><h3>Review 18 Medium priority</h3><p><code>ec9708-2.3-lab-15-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.3.2 — Calculate PES<br>ec9708-objective-2.3.3 — Interpret PES coefficients</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>None recorded</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, objective association</dd></dl>
+<p><strong>Existing question</strong> Which statement about unit-elastic supply is correct?</p>
+<ol class="options"><li>Percentage quantity change equals percentage price change</li><li>Unit quantity change always equals unit price change</li><li>Quantity supplied never changes</li><li>Price can never change</li></ol>
+<p><strong>Correct answer</strong> Percentage quantity change equals percentage price change</p>
+<p><strong>Concern</strong> The key states the unit-elastic definition and no ratio is executed. Objective 2.3.2 may be broader than the operation required.</p>
+<p><strong>Proposed resolution</strong> Prefer Remember and objective 2.3.3. Retain 2.3.2 only as an explicitly limited formula-concept link if the reviewer confirms it; do not treat the answer as a completed PES calculation.</p>
+<p><strong>Educational justification</strong> Stating equality of percentage changes differs from calculating a coefficient from data.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.3-lab-3-v1"><h3>Review 19 Medium priority</h3><p><code>ec9708-2.3-lab-3-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.3.3 — Interpret PES coefficients</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>None recorded</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> What does a vertical supply curve mean?</p>
+<ol class="options"><li>Quantity supplied does not change with price</li><li>Price is fixed for every quantity</li><li>Quantity changes by the same percentage as price</li><li>Quantity changes more proportionately than price</li></ol>
+<p><strong>Correct answer</strong> Quantity supplied does not change with price</p>
+<p><strong>Concern</strong> No curve is drawn; the student recognises the conventional meaning of a vertical supply curve. This may be retrieval of a definition rather than explanation.</p>
+<p><strong>Proposed resolution</strong> Prefer Remember for the present wording; alternatively retain Understand if the rubric explicitly treats translating the geometric description as conceptual understanding. Do not label it direct visual interpretation.</p>
+<p><strong>Educational justification</strong> A textual curve description and a displayed diagram do not provide the same observable assessment demand.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-13-v1"><h3>Review 20 Medium priority</h3><p><code>ec9708-2.5-lab-13-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A straight demand curve intercepts price at $16; price is $10 and quantity is 60. What is consumer surplus?</p>
+<ol class="options"><li>$180</li><li>$360</li><li>$600</li><li>$960</li></ol>
+<p><strong>Correct answer</strong> $180</p>
+<p><strong>Concern</strong> The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (16 - 10) × 60 = $180; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 6 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-14-v1"><h3>Review 21 Medium priority</h3><p><code>ec9708-2.5-lab-14-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.2 — Define and interpret producer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A straight supply curve intercepts price at $2; price is $8 and quantity is 50. What is producer surplus?</p>
+<ol class="options"><li>$150</li><li>$300</li><li>$400</li><li>$100</li></ol>
+<p><strong>Correct answer</strong> $150</p>
+<p><strong>Concern</strong> The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (8 - 2) × 50 = $150; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 6 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-2-v1"><h3>Review 22 Medium priority</h3><p><code>ec9708-2.5-lab-2-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A linear demand curve has price intercept $20; market price is $12 and quantity is 40. What is consumer surplus?</p>
+<ol class="options"><li>$160</li><li>$320</li><li>$480</li><li>$800</li></ol>
+<p><strong>Correct answer</strong> $160</p>
+<p><strong>Concern</strong> The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (20 - 12) × 40 = $160; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-25-v1"><h3>Review 23 Medium priority</h3><p><code>ec9708-2.5-lab-25-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Linear demand has price intercept $18; price is $10 and quantity is 25. What is consumer surplus?</p>
+<ol class="options"><li>$100</li><li>$200</li><li>$250</li><li>$450</li></ol>
+<p><strong>Correct answer</strong> $100</p>
+<p><strong>Concern</strong> The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (18 - 10) × 25 = $100; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-26-v1"><h3>Review 24 Medium priority</h3><p><code>ec9708-2.5-lab-26-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.2 — Define and interpret producer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Linear supply has price intercept $5; price is $13 and quantity is 30. What is producer surplus?</p>
+<ol class="options"><li>$120</li><li>$240</li><li>$390</li><li>$150</li></ol>
+<p><strong>Correct answer</strong> $120</p>
+<p><strong>Concern</strong> The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (13 - 5) × 30 = $120; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-3-v1"><h3>Review 25 Medium priority</h3><p><code>ec9708-2.5-lab-3-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.2 — Define and interpret producer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A linear supply curve starts at $4; price is $10 and quantity is 30. What is producer surplus?</p>
+<ol class="options"><li>$90</li><li>$180</li><li>$300</li><li>$120</li></ol>
+<p><strong>Correct answer</strong> $90</p>
+<p><strong>Concern</strong> The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (10 - 4) × 30 = $90; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 6 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-verification-11-v1"><h3>Review 26 Medium priority</h3><p><code>ec9708-2.5-verification-11-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Linear demand has price intercept $24; the market price is $14 and quantity is 18. What is consumer surplus?</p>
+<ol class="options"><li>$90</li><li>$180</li><li>$252</li><li>$432</li></ol>
+<p><strong>Correct answer</strong> $90</p>
+<p><strong>Concern</strong> The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (24 - 14) × 18 = $90; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 10 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-verification-12-v1"><h3>Review 27 Medium priority</h3><p><code>ec9708-2.5-verification-12-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.2 — Define and interpret producer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Linear supply starts at $3; the market price is $11 and quantity is 24. What is producer surplus?</p>
+<ol class="options"><li>$96</li><li>$192</li><li>$264</li><li>$72</li></ol>
+<p><strong>Correct answer</strong> $96</p>
+<p><strong>Concern</strong> The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (11 - 3) × 24 = $96; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-verification-15-v1"><h3>Review 28 Medium priority</h3><p><code>ec9708-2.5-verification-15-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> A linear demand intercept is $26; transaction price is $16 and quantity is 22. What is consumer surplus?</p>
+<ol class="options"><li>$110</li><li>$220</li><li>$352</li><li>$572</li></ol>
+<p><strong>Correct answer</strong> $110</p>
+<p><strong>Concern</strong> The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (26 - 16) × 22 = $110; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 10 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-verification-2-v1"><h3>Review 29 Medium priority</h3><p><code>ec9708-2.5-verification-2-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Linear demand intercepts price at $30; price is $18 and quantity is 50. What is consumer surplus?</p>
+<ol class="options"><li>$300</li><li>$600</li><li>$900</li><li>$1500</li></ol>
+<p><strong>Correct answer</strong> $300</p>
+<p><strong>Concern</strong> The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (30 - 18) × 50 = $300; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 12 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-verification-3-v1"><h3>Review 30 Medium priority</h3><p><code>ec9708-2.5-verification-3-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.2 — Define and interpret producer surplus<br>ec9708-objective-2.5.3 — Calculate and explain changes in surplus</dd><dt>Primary pillar</dt><dd>Calculate</dd><dt>Secondary pillars</dt><dd>Remember, Interpret</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification, assessment coverage</dd></dl>
+<p><strong>Existing question</strong> Linear supply intercepts price at $6; price is $14 and quantity is 20. What is producer surplus?</p>
+<ol class="options"><li>$80</li><li>$160</li><li>$280</li><li>$120</li></ol>
+<p><strong>Correct answer</strong> $80</p>
+<p><strong>Concern</strong> The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (14 - 6) × 20 = $80; it does not separately demonstrate reading a diagram.</p>
+<p><strong>Proposed resolution</strong> Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.</p>
+<p><strong>Educational justification</strong> Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.3-lab-19-v1"><h3>Review 31 Low priority</h3><p><code>ec9708-1.3-lab-19-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.3.2 — Distinguish human and physical capital</dd><dt>Primary pillar</dt><dd>Compare and Evaluate</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>compare</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> A company buys a training course rather than a new drill. Which comparison fits?</p>
+<ol class="options"><li>The course builds human capital; the drill adds physical capital</li><li>Both purchases directly add natural resources</li><li>The drill builds human capital; the course adds physical capital</li><li>Neither purchase can support productive capacity</li></ol>
+<p><strong>Correct answer</strong> The course builds human capital; the drill adds physical capital</p>
+<p><strong>Concern</strong> The key contrasts training and a drill, but both can be identified by category recognition without articulating a difference.</p>
+<p><strong>Proposed resolution</strong> Retain Compare with Understand secondary provisionally if the rubric defines comparison as selecting an explicit contrast; otherwise use Understand. Record that no written comparison was elicited.</p>
+<p><strong>Educational justification</strong> Unlike a single-category prompt, the keyed answer states both sides of the human versus physical capital distinction.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.5-lab-20-v1"><h3>Review 32 Low priority</h3><p><code>ec9708-1.5-lab-20-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.5.2 — Explain opportunity cost and PPC shape</dd><dt>Primary pillar</dt><dd>Understand</dd><dt>Secondary pillars</dt><dd>Remember</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> Which choice illustrates opportunity cost on a frontier?</p>
+<ol class="options"><li>Foregoing one output to expand another</li><li>Receiving extra resources without a trade-off</li><li>Producing outside the feasible set with unchanged inputs</li><li>Leaving every input idle</li></ol>
+<p><strong>Correct answer</strong> Foregoing one output to expand another</p>
+<p><strong>Concern</strong> The correct option closely paraphrases the opportunity-cost definition, so a student may retrieve the definition rather than classify a substantive example.</p>
+<p><strong>Proposed resolution</strong> Retain Understand provisionally as example recognition, with Remember secondary. Ask the reviewer whether the wording is so definitional that Remember should instead be primary.</p>
+<p><strong>Educational justification</strong> There is no numerical or novel decision demand; the rubric must specify the boundary between recall and conceptual recognition.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-1.5-lab-7-v1"><h3>Review 33 Low priority</h3><p><code>ec9708-1.5-lab-7-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-1.5.2 — Explain opportunity cost and PPC shape</dd><dt>Primary pillar</dt><dd>Remember</dd><dt>Secondary pillars</dt><dd>None recorded</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> What is the opportunity cost of moving along a PPC toward more food?</p>
+<ol class="options"><li>Equipment production forgone</li><li>Food production gained</li><li>Total output already produced</li><li>Only the money spent on food</li></ol>
+<p><strong>Correct answer</strong> Equipment production forgone</p>
+<p><strong>Concern</strong> Naming the output forgone can be recall of the definition or use of that definition in the stated direction of movement; no quantities are supplied.</p>
+<p><strong>Proposed resolution</strong> Retain Remember provisionally. Do not label this Calculate or use it to close the Apply gap. A reviewer may select Understand if the intended operation is recognising the specific trade-off.</p>
+<p><strong>Educational justification</strong> The answer identifies the sacrificed good; it neither calculates an opportunity-cost ratio nor predicts a policy consequence.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-20-v1"><h3>Review 34 Low priority</h3><p><code>ec9708-2.5-lab-20-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus</dd><dt>Primary pillar</dt><dd>Interpret</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> Which result follows when a buyer pays exactly their maximum willingness for a unit?</p>
+<ol class="options"><li>Consumer surplus on that unit is zero</li><li>Consumer surplus equals all expenditure</li><li>Producer surplus must equal zero as well</li><li>The unit has no resource cost</li></ol>
+<p><strong>Correct answer</strong> Consumer surplus on that unit is zero</p>
+<p><strong>Concern</strong> Willingness to pay is stated to equal payment. The answer zero follows from the definition; no numerical observations or displayed diagram must be read.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary for recognising why equal values imply zero surplus. Retain Interpret only if its rubric explicitly includes reasoning from an equality relationship; do not claim observed calculation proficiency.</p>
+<p><strong>Educational justification</strong> The same correct choice can follow from recalling the surplus definition and recognising equality, so it does not isolate a distinct quantitative skill.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<article id="ec9708-2.5-lab-8-v1"><h3>Review 35 Low priority</h3><p><code>ec9708-2.5-lab-8-v1</code></p>
+<dl><dt>Objectives</dt><dd>ec9708-objective-2.5.1 — Define and interpret consumer surplus</dd><dt>Primary pillar</dt><dd>Interpret</dd><dt>Secondary pillars</dt><dd>Understand</dd><dt>Compare or Evaluate</dt><dd>Not applicable</dd><dt>Affects</dt><dd>classification</dd></dl>
+<p><strong>Existing question</strong> What does a buyer with willingness to pay exactly equal to price receive on that unit?</p>
+<ol class="options"><li>Zero consumer surplus</li><li>Consumer surplus equal to the whole price</li><li>Negative surplus equal to the price</li><li>Producer surplus equal to willingness to pay</li></ol>
+<p><strong>Correct answer</strong> Zero consumer surplus</p>
+<p><strong>Concern</strong> Willingness to pay is stated to equal payment. The answer zero follows from the definition; no numerical observations or displayed diagram must be read.</p>
+<p><strong>Proposed resolution</strong> Prefer Understand with Remember secondary for recognising why equal values imply zero surplus. Retain Interpret only if its rubric explicitly includes reasoning from an equality relationship; do not claim observed calculation proficiency.</p>
+<p><strong>Educational justification</strong> The same correct choice can follow from recalling the surplus definition and recognising equality, so it does not isolate a distinct quantitative skill.</p>
+<p class="review-lines">Decision ____________________ Reviewer ____________________ Date ____________<br>Rationale or approved changes __________________________________________________</p><a class="toplink" href="#top">Return to index</a></article>
+<h2 id="gaps">Coverage gap action plan</h2><p>Prioritize the PED–expenditure relationship and interpretation-to-application tasks. Ten objectives need new material for a missing primary demand, three already offer partial integrated evidence, and two combine partial evidence with genuinely missing tasks. These are objective groups, not a proposed number of new questions.</p><p>Existing references below show current evidence and its limits. They do not close a gap merely by mentioning an objective or adding a secondary tag. Drafting and approving new questions is a later action.</p>
+<section class="gap"><h3>ec9708-objective-2.2.3 High priority</h3>
+<p><strong>Objective</strong> Interpret elasticity signs and magnitudes</p>
+<p><strong>Missing primary tasks</strong> Understand and Apply</p>
+<p><strong>Action class</strong> mixed partial and new</p>
+<p><strong>Existing evidence</strong> ec9708-2.2-lab-8-v1, ec9708-2.2-lab-18-v1</p>
+<p><strong>Next action</strong> Interpret questions embed Understand; corrected composite keys also retain Interpret secondary. Application to a new market outcome still needs material. Separate conceptual explanation is needed only for isolated Understand evidence.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.2.7 High priority</h3>
+<p><strong>Objective</strong> Relate PED to expenditure</p>
+<p><strong>Missing primary tasks</strong> Remember Understand and Apply</p>
+<p><strong>Action class</strong> mixed partial and new</p>
+<p><strong>Existing evidence</strong> ec9708-2.2-lab-4-v1, ec9708-2.2-lab-19-v1</p>
+<p><strong>Next action</strong> Existing questions compute price times quantity; they do not directly connect a PED coefficient to expenditure direction. Recall is embedded in calculation, but conceptual and applied PED-revenue questions are genuinely missing.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-1.3.1 Medium priority</h3>
+<p><strong>Objective</strong> Identify the factors of production</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-1.3-lab-1-v1</p>
+<p><strong>Next action</strong> Existing examples classify resources. Add a reviewed resource-choice/consequence task if standalone Apply evidence is required.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-1.3.2 Medium priority</h3>
+<p><strong>Objective</strong> Distinguish human and physical capital</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-1.3-lab-2-v1</p>
+<p><strong>Next action</strong> Examples distinguish human/physical capital but do not test a resource-investment decision. New applied assessment needed.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-1.4.1 Medium priority</h3>
+<p><strong>Objective</strong> Distinguish allocation decisions in economic systems</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-1.4-lab-3-v1</p>
+<p><strong>Next action</strong> System recognition is not by itself a policy-outcome application. Add a reviewed decision/consequence scenario.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-1.5.2 Medium priority</h3>
+<p><strong>Objective</strong> Explain opportunity cost and PPC shape</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-1.5-lab-2-v1, ec9708-1.5-lab-11-v1</p>
+<p><strong>Next action</strong> Trade-off ratios and shape explanations do not independently assess an applied production decision. New applied material needed.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-1.6.1 Medium priority</h3>
+<p><strong>Objective</strong> Distinguish free and private goods</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-1.6-lab-23-v1</p>
+<p><strong>Next action</strong> Examples classify scarce/private goods or reject invalid claims. Add a decision/consequence task for standalone Apply evidence.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.1.6 Medium priority</h3>
+<p><strong>Objective</strong> Interpret supply shifts</p>
+<p><strong>Missing primary tasks</strong> Interpret</p>
+<p><strong>Action class</strong> partial existing evidence</p>
+<p><strong>Existing evidence</strong> ec9708-2.1-verification-4-v1</p>
+<p><strong>Next action</strong> ec9708-2.1-verification-4-v1 actually shows a supply shift and assesses its cause: Apply primary, Interpret secondary. Integrated interpretation already exists; add a direct diagram-reading item only for a separate primary Interpret observation.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.2.1 Medium priority</h3>
+<p><strong>Objective</strong> Define PED, YED and XED</p>
+<p><strong>Missing primary tasks</strong> Understand</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-2.2-memory-1-v1, ec9708-2.2-lab-7-v1</p>
+<p><strong>Next action</strong> Definitions/formula identification are recalled; no standalone explanation of the measures is assessed. Add a conceptual distinction/explanation item.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.2.2 Medium priority</h3>
+<p><strong>Objective</strong> Calculate elasticity with consistent percentage bases</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-2.2-lab-1-v1</p>
+<p><strong>Next action</strong> Contextual percentage-ratio arithmetic remains Calculate. Add a justified choice of estimate/procedure in a decision context for standalone Apply.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.2.4 Medium priority</h3>
+<p><strong>Objective</strong> Classify responsiveness</p>
+<p><strong>Missing primary tasks</strong> Understand</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-2.2-lab-5-v1</p>
+<p><strong>Next action</strong> Recall/classification of elasticity values does not directly explain responsiveness. Add a conceptual explanation item.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.3.2 Medium priority</h3>
+<p><strong>Objective</strong> Calculate PES</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-2.3-lab-18-v1</p>
+<p><strong>Next action</strong> PES calculations and rearrangements are not automatically Apply. New decision-oriented material needed for isolated Apply.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.4.3 Medium priority</h3>
+<p><strong>Objective</strong> Distinguish linked markets</p>
+<p><strong>Missing primary tasks</strong> Apply</p>
+<p><strong>Action class</strong> new questions</p>
+<p><strong>Existing evidence</strong> ec9708-2.4-lab-4-v1, ec9708-2.4-lab-15-v1</p>
+<p><strong>Next action</strong> Existing linked-market examples ask students to name the relationship after its effect is given. A new task predicting the second-market consequence is needed for standalone Apply.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.1.2 Low priority</h3>
+<p><strong>Objective</strong> Aggregate individual quantities</p>
+<p><strong>Missing primary tasks</strong> Understand</p>
+<p><strong>Action class</strong> partial existing evidence</p>
+<p><strong>Existing evidence</strong> ec9708-2.1-memory-2-v1, ec9708-2.1-lab-13-v1</p>
+<p><strong>Next action</strong> Common-price aggregation is calculated and the rule recalled. Conceptual understanding is embedded in market-entry examples, not separately scored. Add an explanatory item only if isolated Understand evidence is needed.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<section class="gap"><h3>ec9708-objective-2.3.1 Low priority</h3>
+<p><strong>Objective</strong> Define PES</p>
+<p><strong>Missing primary tasks</strong> Understand</p>
+<p><strong>Action class</strong> partial existing evidence</p>
+<p><strong>Existing evidence</strong> ec9708-2.3-lab-8-v1, ec9708-2.3-lab-19-v1</p>
+<p><strong>Next action</strong> PES definition is recalled and coefficient meaning interpreted, with Understand secondary. Add a conceptual explanation/distinction item for standalone Understand evidence.</p>
+<p class="review-lines">Reviewer decision ____________________ Owner ____________________</p></section>
+<h2>Release check after academic review</h2><p>Confirm each approved question elicits the intended operation, the key is correct, distractors are plausible and no single selection is credited as two independent scores. Preserve objective and question identities unless an explicit versioned content change is approved. Re-run classification, completion integrity and Training handoff checks for any approved implementation.</p>
+<footer><p><strong>Source</strong> ECONOMICS_SIX_PILLAR_ACADEMIC_QA.json</p><p><strong>Source SHA256</strong> 728c2d9005e46f5737f1741348f5ad8c22f8c3eee3410dd74e7cd71d47128e49</p><p>The source QA report and application files were not modified. No reviewer approval is implied.</p></footer></main></body></html>

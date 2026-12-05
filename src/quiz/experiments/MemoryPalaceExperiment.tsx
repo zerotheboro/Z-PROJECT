@@ -1,3 +1,7 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
+import EconomicsMemoryPalace from "../economics9708/EconomicsMemoryPalace";
+import { palaceForRuntime } from "../economics9708/memoryPalaceContent";
+import StudyPanel from "../engines/shared/StudyPanel";
 import {
   useTrainingState as useState
 } from "../trainingProgressState";
@@ -31,6 +35,7 @@ function MemoryPalaceExperiment({
   data,
   onComplete
 }: Props) {
+  const palace = palaceForRuntime(data.runtime);
 
   const [stage, setStage] =
     useState<Stage>("intro");
@@ -203,7 +208,12 @@ function MemoryPalaceExperiment({
 
       {/* LEARN */}
 
-      {stage === "learn" && (
+      {stage === "learn" && (palace.length ? <div>
+        <p>STEP 1 · STUDY</p>
+        <h2>Read the economic ideas</h2>
+        <StudyPanel>{palace.map(o => <p key={o.objectiveId}>{o.source}</p>)}</StudyPanel>
+        <button type="button" onClick={() => setStage("encode")}>Continue</button>
+      </div> : (
         <div>
 
           <p>
@@ -218,7 +228,7 @@ function MemoryPalaceExperiment({
             We'll use {data.locations.length === 5 ? "five" : data.locations.length} locations:
           </p>
 
-          <ol>
+          <EconomicsInlineStudy><ol>
             {data
               .locations
               .map(
@@ -228,7 +238,7 @@ function MemoryPalaceExperiment({
                   </li>
                 )
               )}
-          </ol>
+          </ol></EconomicsInlineStudy>
 
           <p>
             Imagine walking through
@@ -246,11 +256,11 @@ function MemoryPalaceExperiment({
           </button>
 
         </div>
-      )}
+      ))}
 
       {/* ENCODE */}
 
-      {stage === "encode" && (
+      {stage === "encode" && (palace.length ? <EconomicsMemoryPalace objectives={palace} onReady={() => setStage("recall")} /> : (
         <div>
 
           <p>
@@ -266,7 +276,7 @@ function MemoryPalaceExperiment({
             at its location.
           </p>
 
-          <div className="memory-palace-pairs">
+          <EconomicsInlineStudy><div className="memory-palace-pairs">
 
             {
               data
@@ -297,7 +307,7 @@ function MemoryPalaceExperiment({
                 )
             }
 
-          </div>
+          </div></EconomicsInlineStudy>
 
           <p>
             Make the image exaggerated
@@ -314,7 +324,7 @@ function MemoryPalaceExperiment({
           </button>
 
         </div>
-      )}
+      ))}
 
       {/* FREE RECALL */}
 

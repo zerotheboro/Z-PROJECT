@@ -13,3 +13,4 @@ const result = await build({ absWorkingDir: root, entryPoints: ["backend/trainin
 mkdirSync(new URL("../dist-backend/", import.meta.url), { recursive: true });
 writeFileSync(new URL("../dist-backend/package.json", import.meta.url), JSON.stringify({ type: "module" }) + "\n");
 writeFileSync(new URL("../dist-backend/metafile.json", import.meta.url), JSON.stringify(result.metafile, null, 2) + "\n");
+await import("./build-profile-chat-history.mjs");

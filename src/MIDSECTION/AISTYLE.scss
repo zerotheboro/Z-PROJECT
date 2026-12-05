@@ -404,7 +404,7 @@
     border-left: 7px solid var(--lightblue);
     border-radius: 0 var(--radius) var(--radius) 0;
 
-    font-size: clamp(1rem, 0.4vw + 0.9rem, 1.2rem);
+    font-size: clamp(0.7rem, 0.4vw + 0.7rem, 1.2rem);
     line-height: 1.7;
   }
 
@@ -495,7 +495,7 @@
 
       color: #3f4750;
 
-      font-size: clamp(0.95rem, 0.3vw + 0.9rem, 1.1rem);
+      font-size: clamp(0.7rem, 0.3vw + 0.8rem, 1.1rem);
       line-height: 1.65;
 
       strong {
@@ -511,7 +511,7 @@
       margin-top: var(--space-1);
       min-width: 0;
       overflow-wrap: anywhere;
-      font-size: clamp(0.95rem, 0.3vw + 0.9rem, 1.1rem);
+      font-size: clamp(0.7rem, 0.3vw + 0.8rem, 1.1rem);
       line-height: 1.65;
 
       > strong { display: block; color: var(--darker-black); }
@@ -561,7 +561,7 @@
 
       color: #fff;
 
-      font-size: clamp(1rem, 0.3vw + 0.9rem, 1.2rem);
+      font-size: clamp(0.7rem, 0.3vw + 0.6rem, 1.2rem);
       line-height: 1.7;
     }
   }
@@ -697,7 +697,7 @@
     }
 
     .ai-card {
-      padding: 1.25rem;
+      padding: 0.7rem 0.5rem;
 
       border-width: 2px;
 

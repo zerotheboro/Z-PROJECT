@@ -1,0 +1,2503 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_IMPLEMENTATION_CANDIDATE_PENDING_HUMAN_REVIEW",
+  "ownerDecision": {
+    "status": "CONDITIONALLY_APPROVED_FOR_LOCAL_TESTING_ONLY",
+    "independentHumanAcademicCertification": false,
+    "classificationApproval": "29 corrections, two restricted retained items, 11 surplus reassociations and the existing coverage prioritization; synthetic local testing only.",
+    "questions": "Inactive drafts only; revised distractors remain pending review and scored activation is not authorized.",
+    "restrictions": [
+      "No production/public activation",
+      "No historical rewriting",
+      "No scoring/quota/architecture changes",
+      "No paid inference or deployment"
+    ]
+  },
+  "classificationVersion": "ec9708-task-classification-3-local-draft",
+  "ownerAcceptanceRevisionFiles": [
+    "scripts/report-academic-candidate.mjs",
+    "review/LOCAL_ACADEMIC_QUESTION_DRAFTS.json",
+    "review/LOCAL_ACADEMIC_QUESTION_DRAFTS.html",
+    "review/LOCAL_ACADEMIC_QUESTION_DRAFTS_REVISION_1.json",
+    "review/LOCAL_ACADEMIC_IMPLEMENTATION_CANDIDATE.json",
+    "src/quiz/__tests__/academicCandidate.test.ts",
+    "src/quiz/__tests__/academicDraftRenderer.test.tsx"
+  ],
+  "implementationFiles": [
+    "src/quiz/economics9708/learningPillars.ts",
+    "src/quiz/economics9708/academicCandidate.ts",
+    "src/quiz/economics9708/questionTasks.ts",
+    "src/quiz/economics9708/pillarProgress.ts",
+    "src/quiz/economics9708/learningIntelligencePolicy.ts",
+    "src/quiz/economics9708/studyRecommendations.ts",
+    "src/quiz/economics9708/taskGuidance.ts",
+    "src/quiz/economics9708/collectAssessmentResponses.ts",
+    "src/services/learningIntelligenceConfig.ts",
+    "src/quiz/__tests__/academicCandidate.test.ts",
+    "src/components/YourStudyStrategy.pillars.test.tsx",
+    "scripts/report-academic-candidate.mjs",
+    "review/LOCAL_ACADEMIC_QUESTION_DRAFTS.json",
+    "review/LOCAL_ACADEMIC_IMPLEMENTATION_CANDIDATE.json"
+  ],
+  "defaultClassificationUnchanged": "ec9708-task-classification-2",
+  "candidateOptIn": "DEV loopback + VITE_LEARNING_INTELLIGENCE=six-pillars-local + VITE_LEARNING_INTELLIGENCE_CLASSIFICATION=academic-candidate-3",
+  "inputHashes": {
+    "decisions": "5832d69b1a01e7c8ccfd2da779817a2172939fbda482f1b1d31370e463c2e9fb",
+    "html": "797d6e4ecd3562fd0631883b19419e43115c6dc4a9a13bd4772d55720216dbf9",
+    "originalQA": "728c2d9005e46f5737f1741348f5ad8c22f8c3eee3410dd74e7cd71d47128e49",
+    "questionBank": "9a51db05abba373ec8482905c9e980d08c2809cc3649ba6d3c5350d1b77db7a2"
+  },
+  "historicalReplay": [
+    {
+      "version": "ec9708-task-classification-1",
+      "sha256": "c55e78a64fd99e0476759944f06418e335708a7721b4cc8a103f28acbc21fd39"
+    },
+    {
+      "version": "ec9708-task-classification-2",
+      "sha256": "c48d8b51cff3142c27e650832e9c7f890a17aef14df93519124a6322b43cf98c"
+    }
+  ],
+  "reviewedRecords": [
+    {
+      "questionId": "ec9708-1.3-lab-23-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "compare",
+          "operation": "distinguish-alternatives",
+          "knowledgeFamily": "1.3:compare",
+          "comparisonSubskill": "compare",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1",
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.3:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Labour recognition alone selects this paired answer; physical capital is not independently isolated and human capital is not assessed."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "An architect uses a design tablet. Which pairing is correct?",
+        "correctAnswer": "The architect supplies labour; the tablet is capital"
+      },
+      "rationale": "The cheapest legitimate route is to recognise the architect's work as labour; only the key assigns that label. The item therefore requires contextual category recognition rather than an explicit comparison of attributes. Neither the stem nor the key identifies acquired expertise as human capital. A professional occupation does not by itself make the item an assessment of the human-versus-physical-capital distinction."
+    },
+    {
+      "questionId": "ec9708-1.3-lab-9-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "compare",
+          "operation": "distinguish-alternatives",
+          "knowledgeFamily": "1.3:compare",
+          "comparisonSubskill": "compare",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1",
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.3:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "The nurse's work is labour, not evidence of acquired human capital. One paired answer supplies one scoring opportunity."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A nurse buys a laptop for hospital record-keeping. Which pairing is correct?",
+        "correctAnswer": "The nurse supplies labour; the laptop is physical capital"
+      },
+      "rationale": "Identifying the nurse as a supplier of labour uniquely selects the answer. The task is routine contextual classification. Nursing knowledge or acquired skill would be human capital, but the question does not elicit that distinction; it names labour in the key."
+    },
+    {
+      "questionId": "ec9708-1.3-verification-13-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "compare",
+          "operation": "distinguish-alternatives",
+          "knowledgeFamily": "1.3:compare",
+          "comparisonSubskill": "compare",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1",
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.3:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Recognising natural land alone selects the paired answer; neither human capital nor all factors are independently assessed."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A vineyard uses a natural hillside and a purchased pressing machine. Which classification fits?",
+        "correctAnswer": "The hillside is land; the machine is capital"
+      },
+      "rationale": "Recognising the natural hillside as land already eliminates every distractor. Pairing two labels does not require a comparison of characteristics. There is no human-capital element in either the stem or the keyed answer."
+    },
+    {
+      "questionId": "ec9708-1.3-verification-6-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "compare",
+          "operation": "distinguish-alternatives",
+          "knowledgeFamily": "1.3:compare",
+          "comparisonSubskill": "compare",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1",
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.3:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Work hours distinguish labour from equipment, not labour from acquired human capital."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Which resource is labour rather than physical capital?",
+        "correctAnswer": "Hours worked by a technician"
+      },
+      "rationale": "The answer follows from classifying work time against equipment. The phrase 'rather than' does not make a comparison pillar necessary. Hours of work describe the labour input, whereas human capital describes productive capabilities such as knowledge and skill; the latter is not elicited."
+    },
+    {
+      "questionId": "ec9708-1.6-verification-2-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "evaluate",
+          "operation": "judge-claim-limits",
+          "knowledgeFamily": "1.6:evaluate",
+          "comparisonSubskill": "evaluate",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.1",
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.6:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Only the zero-price versus scarcity distinction is sampled; no complete private/public-good classification or evaluation."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A free museum ticket uses a scarce limited place. What can be inferred?",
+        "correctAnswer": "A zero price does not by itself make it a free good"
+      },
+      "rationale": "The cheapest legitimate route is the familiar conceptual distinction between zero price and absence of scarcity/opportunity cost. The learner need not weigh competing evidence, apply evaluative criteria, or assess a qualified judgement. 'What can be inferred?' and a cautious wording in the key do not, by themselves, elicit Evaluate."
+    },
+    {
+      "questionId": "ec9708-1.6-verification-5-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.6:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.1",
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.6:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Password access establishes excludability only, not non-rivalry or the complete public/private-good distinction."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A password restricts access to a paid online service. Which feature does the password create?",
+        "correctAnswer": "Excludability"
+      },
+      "rationale": "The student translates restricted access into the name of a characteristic: contextual concept recognition. The most defensible association is the excludability/non-excludability dimension within 1.6.2, expressly as a limited subclaim. Official Cambridge 9708 topic 1.6.1 concerns free and private (economic) goods and 1.6.2 concerns the nature and definition of public goods; the supplied local objective labels are broader than this one response. The item does not ask students to distinguish free from private goods, and unknown rivalry prevents a full private-good classification."
+    },
+    {
+      "questionId": "ec9708-2.2-lab-2-v1",
+      "disposition": "NEEDS_CONTENT_REVISION",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.2",
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceScope": "composite-question-only",
+          "evidenceLimitations": [
+            "Intended calculation/interpretation is not separately identified: the category alone selects the answer. Supplied percentages do not test bases. Content repair pending."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.2",
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Income rises 10% and demand for a product falls 4%. What does YED indicate?",
+        "correctAnswer": "An inferior good with YED −0.4"
+      },
+      "rationale": "The cheapest legitimate route is to recognise that demand falls as income rises and select the sole inferior-good option. Exact division is unnecessary. Conversely, obtaining -0.4 can select the unique numerical answer without independently checking the verbal category. Neither route is separately identified by the single selected response."
+    },
+    {
+      "questionId": "ec9708-2.2-lab-8-v1",
+      "disposition": "RETAIN_WITH_LIMITATION",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "INTERPRET",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "coefficient-or-value-meaning",
+          "operation": "interpret-quantity",
+          "knowledgeFamily": "2.2:coefficient-or-value-meaning",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.3",
+          "ec9708-objective-2.2.6",
+          "ec9708-objective-2.2.8"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "INTERPRET",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "coefficient-or-value-meaning",
+          "operation": "interpret-quantity",
+          "knowledgeFamily": "2.2:coefficient-or-value-meaning",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceScope": "limited-question",
+          "evidenceLimitations": [
+            "The negative sign alone selects complementarity; magnitude is not independently discriminated. No determinants, estimate-use or whole-objective conclusion."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A large negative XED is most consistent with what?",
+        "correctAnswer": "Strong complementarity between the products"
+      },
+      "rationale": "Interpreting a signed coefficient does not require a graph or diagram, so Interpret is appropriate. Neither determinants of the relationship nor application of an estimate to a decision is elicited. There is also an unreported shortcut: negative XED alone identifies the only complementary-products option; the learner need not use 'large' or discriminate a strong from a weak relationship."
+    },
+    {
+      "questionId": "ec9708-2.2-verification-10-v1",
+      "disposition": "NEEDS_CONTENT_REVISION",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.2",
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceScope": "composite-question-only",
+          "evidenceLimitations": [
+            "Category or unique coefficient alone selects the answer; no independently established calculation, interpretation or percentage-base construction. Content repair pending."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.2",
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Income increases 6% and demand falls 3%. Which classification follows?",
+        "correctAnswer": "Inferior good; YED −0.5"
+      },
+      "rationale": "Income up and demand down is enough to select the sole inferior-good answer. Exact magnitude is unnecessary. A learner who instead calculates -0.5 can also select the answer without demonstrating a separate classification step. Calling this the intended calculation task does not resolve that ambiguity."
+    },
+    {
+      "questionId": "ec9708-2.3-lab-12-v1",
+      "disposition": "NEEDS_CONTENT_REVISION",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.3.2",
+          "ec9708-objective-2.3.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceScope": "composite-question-only",
+          "evidenceLimitations": [
+            "Sign and relative percentage size can select the answer without exact division. No isolated calculation or interpretation evidence. Content repair pending."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.3.2",
+          "ec9708-objective-2.3.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Quantity supplied rises 3% following a 12% price rise. Which statement fits?",
+        "correctAnswer": "PES is 0.25 and supply is inelastic"
+      },
+      "rationale": "Knowing that the quantity percentage change is smaller than the price percentage change identifies inelasticity, and knowing that both changes are positive eliminates the negative-coefficient option. These sign and relative-size checks select the key without calculating the exact quotient. Conversely, calculating 0.25 identifies the sole exact numeric option without a separately observed inelasticity interpretation. This is not evidence that the key is wrong; it is a limit on the inference from choosing it."
+    },
+    {
+      "questionId": "ec9708-1.3-verification-9-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "compare",
+          "operation": "distinguish-alternatives",
+          "knowledgeFamily": "1.3:compare",
+          "comparisonSubskill": "compare",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.3:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Acquired skill recognition is narrow distinction evidence, not an independently assessed comparison or explanation."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Which is human rather than physical capital at an airline?",
+        "correctAnswer": "A pilot's acquired navigation skills"
+      },
+      "rationale": "The learner classifies a familiar acquired skill. Selecting a category in contrast with physical examples supports conceptual discrimination, without requiring a comparison along an explicit characteristic or a judgement."
+    },
+    {
+      "questionId": "ec9708-1.5-lab-11-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.5:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.1",
+          "ec9708-objective-1.5.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.5:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Movement along the frontier assumes unchanged resources and technology; no actual diagram or new production decision is assessed."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "An efficient economy makes more medical equipment by sacrificing clothing. What describes the change?",
+        "correctAnswer": "Movement along its PPC"
+      },
+      "rationale": "The item asks for the name of a supplied reallocation. It directly targets the meaning of movement along a PPC. The trade-off is supplied, and neither opportunity-cost measurement nor a reason for PPC shape is requested."
+    },
+    {
+      "questionId": "ec9708-1.5-understanding-1-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "APPLY",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "economic-scenario-prediction",
+          "operation": "predict-specified-outcome",
+          "knowledgeFamily": "1.5:economic-scenario-prediction",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.1",
+          "ec9708-objective-1.5.4"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [],
+          "subskill": "conceptual-relationship",
+          "operation": "explain-relationship",
+          "knowledgeFamily": "1.5:conceptual-relationship",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One joint response recognises improved resource utilisation; no independent forecast, visual reading or separate objective marks."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.1",
+          "ec9708-objective-1.5.4"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Output moves from an interior point to the same PPC. What has changed?",
+        "correctAnswer": "Resource utilisation has improved"
+      },
+      "rationale": "The supplied movement is translated into its conceptual meaning. The learner identifies the distinction between using existing capacity more fully and expanding capacity."
+    },
+    {
+      "questionId": "ec9708-1.6-lab-13-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.6:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "REMEMBER",
+          "secondary": [],
+          "subskill": "concept-retrieval",
+          "operation": "retrieve",
+          "knowledgeFamily": "1.6:concept-retrieval",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Only non-rivalry recognition; non-excludability and the free-rider mechanism are not assessed."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A pure public good serves another user without reducing others' use. Which property is this?",
+        "correctAnswer": "Non-rivalry"
+      },
+      "rationale": "The stem supplies the characteristic and asks for its name. This is definition-to-term recognition rather than explanation of an economic consequence."
+    },
+    {
+      "questionId": "ec9708-1.6-verification-1-v1",
+      "disposition": "RETAIN_WITH_LIMITATION",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.6:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.6:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceScope": "limited-question",
+          "evidenceLimitations": [
+            "The stem supplies non-rivalry alone; non-excludability is unstated. Success does not establish both public-good characteristics."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A national defence system protects an extra resident without reducing others' protection. Which classification fits the simplified model?",
+        "correctAnswer": "Pure public good"
+      },
+      "rationale": "National defence is a conventional example with both public-good properties; the item can be answered from that example or from an unstated non-excludability assumption. Therefore its key can remain usable, but its diagnostic claim about both properties must be restricted."
+    },
+    {
+      "questionId": "ec9708-1.6-verification-14-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [],
+          "subskill": "causal-mechanism",
+          "operation": "explain-cause",
+          "knowledgeFamily": "1.6:causal-mechanism",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "REMEMBER",
+          "secondary": [],
+          "subskill": "concept-retrieval",
+          "operation": "retrieve",
+          "knowledgeFamily": "1.6:concept-retrieval",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Retrieves the meaning of non-rivalry, not a causal account of provision incentives or market failure."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.6.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Why does non-rival consumption matter for a pure public good?",
+        "correctAnswer": "An extra user does not reduce the amount available to others"
+      },
+      "rationale": "Despite the word “Why”, the keyed option repeats the defining property. The actual required operation is recognising that definition, not identifying a causal economic consequence."
+    },
+    {
+      "questionId": "ec9708-2.2-verification-2-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.1",
+          "ec9708-objective-2.2.2",
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "percentage-change-ratio",
+          "operation": "calculate",
+          "knowledgeFamily": "elasticity-percentage-ratios",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Supplied percentages do not assess base construction. The unique coefficient and normal-good category form one composite response, not independent operations."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.2.2",
+          "ec9708-objective-2.2.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Income rises 12% and demand rises 6%. What is the coefficient and classification?",
+        "correctAnswer": "YED +0.5; normal good"
+      },
+      "rationale": "The reciprocal-ratio distractor +2 remains a positive YED and a normal-good subtype, so sign and measure recognition alone do not distinguish it from the correct +0.5 answer. The item therefore retains a meaningful numerical-ratio demand."
+    },
+    {
+      "questionId": "ec9708-2.3-lab-15-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [],
+          "subskill": "conceptual-relationship",
+          "operation": "explain-relationship",
+          "knowledgeFamily": "2.3:conceptual-relationship",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.3.2",
+          "ec9708-objective-2.3.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "REMEMBER",
+          "secondary": [],
+          "subskill": "concept-retrieval",
+          "operation": "retrieve",
+          "knowledgeFamily": "2.3:concept-retrieval",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Definition recognition of unit elasticity, not calculation, novel proportional reasoning or supply change over time."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.3.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Which statement about unit-elastic supply is correct?",
+        "correctAnswer": "Percentage quantity change equals percentage price change"
+      },
+      "rationale": "The learner recognises the defining percentage relationship. No values are supplied and no coefficient is calculated. The distractor equating unit changes appropriately contrasts an absolute change with a percentage change."
+    },
+    {
+      "questionId": "ec9708-2.3-lab-3-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [],
+          "subskill": "conceptual-relationship",
+          "operation": "explain-relationship",
+          "knowledgeFamily": "2.3:conceptual-relationship",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.3.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "conceptual-relationship",
+          "operation": "explain-relationship",
+          "knowledgeFamily": "2.3:conceptual-relationship",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Modest conceptual recognition, possibly recalled; no actual graph reading or independent interpretation mark."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.3.3"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "What does a vertical supply curve mean?",
+        "correctAnswer": "Quantity supplied does not change with price"
+      },
+      "rationale": "Translating the geometrical description “vertical supply” into the economic relationship between quantity and price is a small conceptual-meaning task. A missing picture removes observed visual-reading evidence, but does not automatically reduce this translation to simple definition retrieval."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-13-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A straight demand curve intercepts price at $16; price is $10 and quantity is 60. What is consumer surplus?",
+        "correctAnswer": "$180"
+      },
+      "rationale": "The response calculates a single consumer-surplus level from a linear economic boundary. Interpreting the surplus as the area above price and below the demand curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-14-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A straight supply curve intercepts price at $2; price is $8 and quantity is 50. What is producer surplus?",
+        "correctAnswer": "$150"
+      },
+      "rationale": "The response calculates a single producer-surplus level from a linear economic boundary. Interpreting the surplus as the area below price and above the supply curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-2-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A linear demand curve has price intercept $20; market price is $12 and quantity is 40. What is consumer surplus?",
+        "correctAnswer": "$160"
+      },
+      "rationale": "The response calculates a single consumer-surplus level from a linear economic boundary. Interpreting the surplus as the area above price and below the demand curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-25-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Linear demand has price intercept $18; price is $10 and quantity is 25. What is consumer surplus?",
+        "correctAnswer": "$100"
+      },
+      "rationale": "The response calculates a single consumer-surplus level from a linear economic boundary. Interpreting the surplus as the area above price and below the demand curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-26-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Linear supply has price intercept $5; price is $13 and quantity is 30. What is producer surplus?",
+        "correctAnswer": "$120"
+      },
+      "rationale": "The response calculates a single producer-surplus level from a linear economic boundary. Interpreting the surplus as the area below price and above the supply curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-3-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A linear supply curve starts at $4; price is $10 and quantity is 30. What is producer surplus?",
+        "correctAnswer": "$90"
+      },
+      "rationale": "The response calculates a single producer-surplus level from a linear economic boundary. Interpreting the surplus as the area below price and above the supply curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-verification-11-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Linear demand has price intercept $24; the market price is $14 and quantity is 18. What is consumer surplus?",
+        "correctAnswer": "$90"
+      },
+      "rationale": "The response calculates a single consumer-surplus level from a linear economic boundary. Interpreting the surplus as the area above price and below the demand curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-verification-12-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Linear supply starts at $3; the market price is $11 and quantity is 24. What is producer surplus?",
+        "correctAnswer": "$96"
+      },
+      "rationale": "The response calculates a single producer-surplus level from a linear economic boundary. Interpreting the surplus as the area below price and above the supply curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-verification-15-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A linear demand intercept is $26; transaction price is $16 and quantity is 22. What is consumer surplus?",
+        "correctAnswer": "$110"
+      },
+      "rationale": "The response calculates a single consumer-surplus level from a linear economic boundary. Interpreting the surplus as the area above price and below the demand curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-verification-2-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Linear demand intercepts price at $30; price is $18 and quantity is 50. What is consumer surplus?",
+        "correctAnswer": "$300"
+      },
+      "rationale": "The response calculates a single consumer-surplus level from a linear economic boundary. Interpreting the surplus as the area above price and below the demand curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-2.5-verification-3-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2",
+          "ec9708-objective-2.5.3"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "CALCULATE",
+          "secondary": [
+            "REMEMBER",
+            "INTERPRET"
+          ],
+          "subskill": "triangle-area",
+          "operation": "calculate",
+          "knowledgeFamily": "2.5:triangle-area",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "One numerical response on a single surplus level; no displayed graph, independent secondary-pillar marks or change-in-surplus evidence. Repeated templates do not establish broad independent coverage."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Linear supply intercepts price at $6; price is $14 and quantity is 20. What is producer surplus?",
+        "correctAnswer": "$80"
+      },
+      "rationale": "The response calculates a single producer-surplus level from a linear economic boundary. Interpreting the surplus as the area below price and above the supply curve can be described as embedded textual-to-geometric translation; it is not separately observed visual interpretation. The source label “Calculate and explain changes in surplus” refers to changes, while this item supplies only one state."
+    },
+    {
+      "questionId": "ec9708-1.3-lab-19-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "COMPARE_EVALUATE",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "compare",
+          "operation": "distinguish-alternatives",
+          "knowledgeFamily": "1.3:compare",
+          "comparisonSubskill": "compare",
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.3:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Recognises training as human capital versus equipment as physical capital; not evidence of evaluating an investment or all factor categories."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.3.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "A company buys a training course rather than a new drill. Which comparison fits?",
+        "correctAnswer": "The course builds human capital; the drill adds physical capital"
+      },
+      "rationale": "The key labels two familiar investments by type. It can be selected from either the training–skills or drill–equipment association; the learner is not required to compare the assets along a stated common characteristic or reach a relative judgement."
+    },
+    {
+      "questionId": "ec9708-1.5-lab-20-v1",
+      "disposition": "REVISE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "1.5:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "REMEMBER",
+          "secondary": [],
+          "subskill": "concept-retrieval",
+          "operation": "retrieve",
+          "knowledgeFamily": "1.5:concept-retrieval",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Retrieves the meaning of opportunity cost; no numerical trade-off, unfamiliar decision or resource-suitability explanation."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Which choice illustrates opportunity cost on a frontier?",
+        "correctAnswer": "Foregoing one output to expand another"
+      },
+      "rationale": "“Foregoing one output to expand another” is a generic paraphrase of the frontier opportunity-cost idea. No concrete example with relevant features must be classified, so the present task is closest to definition recognition."
+    },
+    {
+      "questionId": "ec9708-1.5-lab-7-v1",
+      "disposition": "NEEDS_CONTENT_REVISION",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "REMEMBER",
+          "secondary": [],
+          "subskill": "concept-retrieval",
+          "operation": "retrieve",
+          "knowledgeFamily": "1.5:concept-retrieval",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.2"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "REMEMBER",
+          "secondary": [],
+          "subskill": "concept-retrieval",
+          "operation": "retrieve",
+          "knowledgeFamily": "1.5:concept-retrieval",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceScope": "ambiguous-premise",
+          "evidenceLimitations": [
+            "The other PPC output is missing from the stem. Keep the historical classification and key; the proposed Understand label belongs only to the inactive clarified replacement."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-1.5.2"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "What is the opportunity cost of moving along a PPC toward more food?",
+        "correctAnswer": "Equipment production forgone"
+      },
+      "rationale": "After the missing two-good context is supplied, identifying the particular sacrificed output is a small conceptual use of the opportunity-cost definition. As written, elimination of the other options can conceal the omitted economic assumption."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-20-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "INTERPRET",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "coefficient-or-value-meaning",
+          "operation": "interpret-quantity",
+          "knowledgeFamily": "2.5:coefficient-or-value-meaning",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "2.5:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Recognises zero surplus on one marginal unit only; near-duplicate practice does not establish independent coverage or surplus changes."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "Which result follows when a buyer pays exactly their maximum willingness for a unit?",
+        "correctAnswer": "Consumer surplus on that unit is zero"
+      },
+      "rationale": "The learner recognises a conceptual implication of equal willingness to pay and payment. No observed numerical data must be processed and no substantive arithmetic is required, so Understand is a defensible primary classification."
+    },
+    {
+      "questionId": "ec9708-2.5-lab-8-v1",
+      "disposition": "ENDORSE_PROPOSAL",
+      "humanDecision": "PENDING_HUMAN_REVIEW",
+      "before": {
+        "task": {
+          "version": "ec9708-task-classification-2",
+          "primary": "INTERPRET",
+          "secondary": [
+            "UNDERSTAND"
+          ],
+          "subskill": "coefficient-or-value-meaning",
+          "operation": "interpret-quantity",
+          "knowledgeFamily": "2.5:coefficient-or-value-meaning",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "candidate": {
+        "task": {
+          "version": "ec9708-task-classification-3-local-draft",
+          "primary": "UNDERSTAND",
+          "secondary": [
+            "REMEMBER"
+          ],
+          "subskill": "concept-membership",
+          "operation": "classify-concept",
+          "knowledgeFamily": "2.5:concept-membership",
+          "comparisonSubskill": null,
+          "responseFormat": "single-choice-four-options",
+          "prerequisites": "not-documented",
+          "comparabilityReview": "not-reviewed",
+          "comparisonGroup": null,
+          "evidenceLimitations": [
+            "Recognises zero surplus on one marginal unit only; no diagram, comparison or independent corroboration of the near-duplicate item."
+          ]
+        },
+        "objectiveIds": [
+          "ec9708-objective-2.5.1"
+        ]
+      },
+      "checkedAgainst": {
+        "question": "What does a buyer with willingness to pay exactly equal to price receive on that unit?",
+        "correctAnswer": "Zero consumer surplus"
+      },
+      "rationale": "The learner recognises a conceptual implication of equal willingness to pay and payment. No observed numerical data must be processed and no substantive arithmetic is required, so Understand is a defensible primary classification."
+    }
+  ],
+  "coverageGapActions": [
+    {
+      "objectiveId": "ec9708-objective-2.2.3",
+      "aiReviewAction": "PARTIAL_EVIDENCE_ONLY",
+      "aiReviewRecommendation": "Report the observed interpretation accurately and any conceptual understanding as integrated evidence. Remove the claim that an Apply-primary question is inherently required here. If decision use is a desired next outcome, assess it under the relevant explicit decision-use objective, such as the supplied local objective 2.2.8, rather than expanding this objective silently.",
+      "repositoryCheck": "Lab-18 directly interprets YED magnitude; lab-8 identifies complementarity but sign alone selects the key. Composite YED questions cannot isolate category and calculation. No mandatory Apply question follows.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.2-lab-8-v1",
+          "question": "A large negative XED is most consistent with what?",
+          "correctAnswer": "Strong complementarity between the products",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-lab-18-v1",
+          "question": "A good has YED above one and positive. What does this indicate?",
+          "correctAnswer": "Demand rises more proportionately than income",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-lab-2-v1",
+          "question": "Income rises 10% and demand for a product falls 4%. What does YED indicate?",
+          "correctAnswer": "An inferior good with YED −0.4",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-verification-10-v1",
+          "question": "Income increases 6% and demand falls 3%. Which classification follows?",
+          "correctAnswer": "Inferior good; YED −0.5",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-verification-2-v1",
+          "question": "Income rises 12% and demand rises 6%. What is the coefficient and classification?",
+          "correctAnswer": "YED +0.5; normal good",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.7",
+      "aiReviewAction": "NEW_CONTENT",
+      "aiReviewRecommendation": "First check specifically for an existing direct PED-expenditure task. If none exists, add a reviewed question requiring a prediction and a reason. Cover elastic, inelastic and unit-elastic cases across appropriately varied tasks over time rather than creating one item for every nominal pillar. A separate recall question is optional; recalling P times Q is not equivalent to recalling the PED-expenditure relationship.",
+      "repositoryCheck": "All five assigned questions compute price times quantity before/after. A targeted bank check found no direct PED-to-expenditure prediction/reason question. One inactive elastic-case draft is prepared; inelastic/unit-elastic cases remain planned for academic review, not automatically generated.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.2-lab-4-v1",
+          "question": "Price rises from $10 to $12 and sales fall from 100 to 70. What happens to expenditure?",
+          "correctAnswer": "It falls from $1000 to $840",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-lab-19-v1",
+          "question": "Price is $8 with 75 sales, then $10 with 50 sales. What happens to expenditure?",
+          "correctAnswer": "It falls from $600 to $500",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.3.1",
+      "aiReviewAction": "NO_NEW_ITEM_REQUIRED",
+      "aiReviewRecommendation": "Use the existing relevant classification evidence and correct overextended objective or pillar links where separately approved. If checking completeness, check coverage of land, labour, capital and enterprise rather than manufacturing a decision-making task to fill Apply.",
+      "repositoryCheck": "Existing resource recognition is valid; enterprise also appears in memory-2 and business/uncertainty questions. No mandatory Apply addition.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-1.3-lab-1-v1",
+          "question": "A workshop uses water drawn from a river. Which factor supplies this input?",
+          "correctAnswer": "Land",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-lab-23-v1",
+          "question": "An architect uses a design tablet. Which pairing is correct?",
+          "correctAnswer": "The architect supplies labour; the tablet is capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-lab-9-v1",
+          "question": "A nurse buys a laptop for hospital record-keeping. Which pairing is correct?",
+          "correctAnswer": "The nurse supplies labour; the laptop is physical capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-verification-13-v1",
+          "question": "A vineyard uses a natural hillside and a purchased pressing machine. Which classification fits?",
+          "correctAnswer": "The hillside is land; the machine is capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-verification-6-v1",
+          "question": "Which resource is labour rather than physical capital?",
+          "correctAnswer": "Hours worked by a technician",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.3.2",
+      "aiReviewAction": "NO_NEW_ITEM_REQUIRED",
+      "aiReviewRecommendation": "Retain direct human-versus-physical examples and narrow links from items that test labour, land and capital only. Do not require a new investment-decision item or inflate a category-selection task into Compare/Evaluate to populate a pillar.",
+      "repositoryCheck": "Lab-2 and verification-9 concern acquired skills; lab-19 contrasts training and a drill. Narrow the four labour/land links, not the objective's scope.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-1.3-lab-2-v1",
+          "question": "A firm pays for staff to learn a new technique. What increases directly?",
+          "correctAnswer": "Human capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-verification-9-v1",
+          "question": "Which is human rather than physical capital at an airline?",
+          "correctAnswer": "A pilot's acquired navigation skills",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-lab-19-v1",
+          "question": "A company buys a training course rather than a new drill. Which comparison fits?",
+          "correctAnswer": "The course builds human capital; the drill adds physical capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-lab-23-v1",
+          "question": "An architect uses a design tablet. Which pairing is correct?",
+          "correctAnswer": "The architect supplies labour; the tablet is capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-lab-9-v1",
+          "question": "A nurse buys a laptop for hospital record-keeping. Which pairing is correct?",
+          "correctAnswer": "The nurse supplies labour; the laptop is physical capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-verification-13-v1",
+          "question": "A vineyard uses a natural hillside and a purchased pressing machine. Which classification fits?",
+          "correctAnswer": "The hillside is land; the machine is capital",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.3-verification-6-v1",
+          "question": "Which resource is labour rather than physical capital?",
+          "correctAnswer": "Hours worked by a technician",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.4.1",
+      "aiReviewAction": "OPTIONAL_ISOLATION",
+      "aiReviewRecommendation": "Check the cited question against the allocation-decision wording. If it already distinguishes the mechanism, keep that evidence and make an independent prediction task optional. If it tests only a system name without the decision mechanism, improve that content alignment rather than adding an arbitrary policy scenario.",
+      "repositoryCheck": "Lab-3 explicitly identifies administrative allocation of steel through a national plan. It assesses a mechanism, not just a country/system label.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-1.4-lab-3-v1",
+          "question": "A government assigns steel to rail construction through a national plan. Which mechanism is used?",
+          "correctAnswer": "Administrative allocation",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.5.2",
+      "aiReviewAction": "OPTIONAL_ISOLATION",
+      "aiReviewRecommendation": "Do not add a decision task merely to fill Apply. Locate a direct explanation of constant/increasing opportunity cost and resource suitability in the relevant existing material. If none exists, prioritise that conceptual explanation because it addresses the actual objective; otherwise retain it and make production-choice application optional.",
+      "repositoryCheck": "Understanding-2 already explains increasing opportunity cost through less-suitable transferred resources; lab-5 uses a bowed graph. A new production-choice Apply task is optional. Repair lab-7 separately.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-1.5-lab-2-v1",
+          "question": "On a PPC, food falls from 50 to 44 when machines rise from 10 to 12. What is the cost per extra machine?",
+          "correctAnswer": "3 units of food",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.5-lab-11-v1",
+          "question": "An efficient economy makes more medical equipment by sacrificing clothing. What describes the change?",
+          "correctAnswer": "Movement along its PPC",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.5-lab-20-v1",
+          "question": "Which choice illustrates opportunity cost on a frontier?",
+          "correctAnswer": "Foregoing one output to expand another",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.5-lab-7-v1",
+          "question": "What is the opportunity cost of moving along a PPC toward more food?",
+          "correctAnswer": "Equipment production forgone",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.6.1",
+      "aiReviewAction": "OPTIONAL_ISOLATION",
+      "aiReviewRecommendation": "Clarify the intended free/economic and private/public distinctions in the objective documentation. Check direct evidence for each intended component. Add content only for a genuinely absent distinction; a consequence or resource-choice question is an optional extension, not the default remedy for the missing Apply cell.",
+      "repositoryCheck": "Lab-23 explicitly supplies exclusion and rivalry for a private good; memory-1 distinguishes scarcity/free goods. Verification-2 samples zero-price/scarcity; password alone does not assess both distinctions.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-1.6-lab-23-v1",
+          "question": "A limited concert ticket can exclude non-payers and one person's seat cannot be used by another. What is it?",
+          "correctAnswer": "A private good",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.6-verification-2-v1",
+          "question": "A free museum ticket uses a scarce limited place. What can be inferred?",
+          "correctAnswer": "A zero price does not by itself make it a free good",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-1.6-verification-5-v1",
+          "question": "A password restricts access to a paid online service. Which feature does the password create?",
+          "correctAnswer": "Excludability",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.1.6",
+      "aiReviewAction": "PARTIAL_EVIDENCE_ONLY",
+      "aiReviewRecommendation": "Keep the partial/integrated evidence description conditional on inspecting the actual stimulus. Add a separate diagram-reading task only if the assessment plan explicitly needs an independent Interpret observation. Do not relabel the causal task solely to close the coverage cell.",
+      "repositoryCheck": "Verification-4 actually shows S0 to S1 and asks for lower production costs. Diagram recognition is integrated with the causal task, not a second independently scored Interpret response.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.1-verification-4-v1",
+          "question": "The figure shows S0 moving to S1. Which event could explain it?",
+          "correctAnswer": "Lower unit production costs",
+          "diagramPresent": true
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.1",
+      "aiReviewAction": "OPTIONAL_ISOLATION",
+      "aiReviewRecommendation": "Check that the existing definitions distinguish responsiveness to own price, income and the price of another good. If all are present and accurate, no new content is mandated. A conceptual distinction/explanation item may be added deliberately as optional diagnostic enrichment without manufacturing three separate pillar tasks.",
+      "repositoryCheck": "Memory-1/2 and lab-7/11/1 distinguish income, own price and other-product price. Some evidence is formula/procedure-based; a separate explanation is optional, not mandatory pillar completion.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.2-memory-1-v1",
+          "question": "Which denominator is used for YED?",
+          "correctAnswer": "Percentage change in income",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-lab-7-v1",
+          "question": "Which elasticity helps forecast sales after a household-income change?",
+          "correctAnswer": "YED",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-verification-2-v1",
+          "question": "Income rises 12% and demand rises 6%. What is the coefficient and classification?",
+          "correctAnswer": "YED +0.5; normal good",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.2",
+      "aiReviewAction": "NO_NEW_ITEM_REQUIRED",
+      "aiReviewRecommendation": "Retain numerical procedures under Calculate and repair item validity where separately reviewed. Check narrowly for a calculation task using an explicitly stated consistent percentage convention. If that component is absent, add or revise a Calculate task that tests it, rather than converting the objective into policy or investment decision-making.",
+      "repositoryCheck": "Existing demand-elasticity ratios use supplied percentages; none requires constructing both percentages from levels with an explicit common convention. PES lab-18 and verification-9 do test initial bases, under 2.3.2. Demand-specific base construction remains a genuine targeted review/content gap, not a missing Apply task.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.2-lab-1-v1",
+          "question": "A rival's price rises 8% and demand for a product rises 12%. What is XED?",
+          "correctAnswer": "+1.5",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-lab-2-v1",
+          "question": "Income rises 10% and demand for a product falls 4%. What does YED indicate?",
+          "correctAnswer": "An inferior good with YED −0.4",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-verification-10-v1",
+          "question": "Income increases 6% and demand falls 3%. Which classification follows?",
+          "correctAnswer": "Inferior good; YED −0.5",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.2-verification-2-v1",
+          "question": "Income rises 12% and demand rises 6%. What is the coefficient and classification?",
+          "correctAnswer": "YED +0.5; normal good",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.4",
+      "aiReviewAction": "NO_NEW_ITEM_REQUIRED",
+      "aiReviewRecommendation": "Check the actual stem and options, then retain the pillar appropriate to the operation performed. Do not promote an item to Understand merely to fill a count, and do not require a new explanation if the declared outcome remains classification. An explanation task may be chosen for diagnostic depth or a broader learning outcome.",
+      "repositoryCheck": "Lab-5 recognises quantity fixed when price changes, fitting demand responsiveness classification; no primary Understand label is required to create coverage.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.2-lab-5-v1",
+          "question": "Which describes perfectly price-inelastic demand?",
+          "correctAnswer": "Quantity demanded stays fixed when price changes",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.3.2",
+      "aiReviewAction": "NO_NEW_ITEM_REQUIRED",
+      "aiReviewRecommendation": "Keep or strengthen genuine PES arithmetic and rearrangement evidence. Resolve weak distractors or non-calculation objective links through the existing item-review process. Make producer-decision application a deliberate separate learning outcome, not a requirement created by an empty pillar cell.",
+      "repositoryCheck": "Lab-18 uses initial bases: (40/100)/(1/5)=2. Verification-9 similarly gives 0.5. Repair lab-12 distractors separately; no producer-decision question is mandated.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.3-lab-18-v1",
+          "question": "Price rises from $5 to $6 and quantity rises from 100 to 140. Using initial bases, what is PES?",
+          "correctAnswer": "2",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.3-lab-12-v1",
+          "question": "Quantity supplied rises 3% following a 12% price rise. Which statement fits?",
+          "correctAnswer": "PES is 0.25 and supply is inelastic",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.3-lab-15-v1",
+          "question": "Which statement about unit-elastic supply is correct?",
+          "correctAnswer": "Percentage quantity change equals percentage price change",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.4.3",
+      "aiReviewAction": "OPTIONAL_ISOLATION",
+      "aiReviewRecommendation": "Prioritise a linked-market prediction as optional curriculum enrichment after the PED-expenditure relationship, if the learning design intends causal application. Record the prediction/analysis outcome explicitly or map it to a suitably broad existing objective. Do not change the requirement from distinction to prediction silently.",
+      "repositoryCheck": "Lab-4 and lab-15 recognise derived demand; broader linked-market prediction is optional enrichment and must not silently replace the named distinction outcome.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.4-lab-4-v1",
+          "question": "A fall in demand for cars reduces demand for car-assembly labour. What link is illustrated?",
+          "correctAnswer": "Derived demand",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.4-lab-15-v1",
+          "question": "Higher demand for bread increases demand for flour. Which mechanism is involved?",
+          "correctAnswer": "Derived demand",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.1.2",
+      "aiReviewAction": "PARTIAL_EVIDENCE_ONLY",
+      "aiReviewRecommendation": "Keep direct aggregation evidence separate from any inferred/integrated conceptual understanding. Verify common-price alignment in the existing questions. Add a conceptual explanation only if independently diagnosing that idea has a clear purpose.",
+      "repositoryCheck": "Memory-2 states a common price; lab-14 sums two supply quantities at the same $3 price. Aggregation has direct evidence; a separately isolated conceptual explanation is optional.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.1-memory-2-v1",
+          "question": "How is market demand obtained at a common price?",
+          "correctAnswer": "Add individual quantities demanded",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.1-lab-13-v1",
+          "question": "More consumers enter a market. What is likely at each given price?",
+          "correctAnswer": "A higher market quantity demanded",
+          "diagramPresent": false
+        }
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.3.1",
+      "aiReviewAction": "PARTIAL_EVIDENCE_ONLY",
+      "aiReviewRecommendation": "Report direct definition evidence and integrated understanding with their appropriate limits. Check that the core definition is about the responsiveness of quantity supplied to a change in the good's own price. Add an explanatory item only for an explicit diagnostic or broader learning purpose.",
+      "repositoryCheck": "Lab-19 directly defines own-price supply responsiveness; lab-8 interprets PES 2. Direct definition and integrated understanding exist, not independently isolated explanations.",
+      "supportingQuestions": [
+        {
+          "questionId": "ec9708-2.3-lab-8-v1",
+          "question": "Which interpretation of PES 2 is correct?",
+          "correctAnswer": "A 1% price rise is associated with a 2% quantity-supply rise",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.3-lab-19-v1",
+          "question": "Which statement avoids confusing PES with demand elasticity?",
+          "correctAnswer": "PES relates quantity supplied to the good's own price",
+          "diagramPresent": false
+        },
+        {
+          "questionId": "ec9708-2.3-lab-15-v1",
+          "question": "Which statement about unit-elastic supply is correct?",
+          "correctAnswer": "Percentage quantity change equals percentage price change",
+          "diagramPresent": false
+        }
+      ]
+    }
+  ],
+  "expenditureEvidenceRestriction": {
+    "questionIds": [
+      "ec9708-2.2-lab-4-v1",
+      "ec9708-2.2-lab-19-v1",
+      "ec9708-2.2-lab-26-v1",
+      "ec9708-2.2-verification-7-v1",
+      "ec9708-2.2-verification-12-v1"
+    ],
+    "scope": "limited-question",
+    "interpretation": "Keep all original arithmetic scores and objective context. In v3, these five responses cannot establish the PED-expenditure relationship, independently qualify a pillar or drive task-transfer advice. No replacement is activated."
+  },
+  "surplusChangeCoverage": {
+    "objectiveId": "ec9708-objective-2.5.3",
+    "questionIds": [
+      "ec9708-2.5-memory-3-v1",
+      "ec9708-2.5-lab-4-v1",
+      "ec9708-2.5-lab-5-v1",
+      "ec9708-2.5-lab-10-v1",
+      "ec9708-2.5-lab-15-v1",
+      "ec9708-2.5-lab-17-v1",
+      "ec9708-2.5-lab-18-v1",
+      "ec9708-2.5-lab-19-v1",
+      "ec9708-2.5-lab-21-v1",
+      "ec9708-2.5-lab-22-v1",
+      "ec9708-2.5-verification-5-v1",
+      "ec9708-2.5-verification-6-v1",
+      "ec9708-2.5-verification-8-v1"
+    ],
+    "assessedPrimaryPillars": [
+      "REMEMBER",
+      "APPLY",
+      "UNDERSTAND",
+      "COMPARE_EVALUATE"
+    ],
+    "numericBeforeAfterChangeQuestionIds": [],
+    "limitation": "The 11 single-surplus arithmetic responses no longer assess 2.5.3 in this candidate. Qualitative change questions remain, but no numerical before/after surplus-change calculation was found. Static area/height wording is not proof of an actual change. Wider reassessment is not silently applied."
+  },
+  "nominalCoverageCells": [
+    {
+      "objectiveId": "ec9708-objective-1.3.1",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.3.2",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.4.1",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.5.2",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-1.6.1",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.1.2",
+      "pillars": [
+        "UNDERSTAND"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.1.6",
+      "pillars": [
+        "INTERPRET"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.1",
+      "pillars": [
+        "UNDERSTAND"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.2",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.3",
+      "pillars": [
+        "UNDERSTAND",
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.4",
+      "pillars": [
+        "UNDERSTAND"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.7",
+      "pillars": [
+        "REMEMBER",
+        "UNDERSTAND",
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.3.1",
+      "pillars": [
+        "UNDERSTAND"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.3.2",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.4.3",
+      "pillars": [
+        "APPLY"
+      ]
+    },
+    {
+      "objectiveId": "ec9708-objective-2.5.3",
+      "pillars": [
+        "CALCULATE"
+      ]
+    }
+  ],
+  "coverageInterpretation": "Generic missing pillar cells are not mandatory academic gaps. Keep reviewed task scope; no artificial marks, objectives, mastery or independent secondary operations.",
+  "activation": "No draft questions imported into runtime. Default taxonomy, existing policy pins, accepted records, scoring, quotas, UI and production gates unchanged."
+}

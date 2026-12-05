@@ -1,0 +1,10 @@
+{
+  "sourceRunId": "edulience-profile-chat-live-2026-11-17-02",
+  "sourceResponseId": "resp_033f50479d98f81b016afb95e9847c87d2878cf6571e6a9524",
+  "sourceRequestId": "req_3f0d2dd4c073416a95a6f226881ca15b",
+  "sourceProviderHttpStatus": 200,
+  "sourceBackendHttpStatus": 503,
+  "model": "gpt-6-luna",
+  "outputTextSha256": "bc0511246b472862f3f6c5e436d2b4738eef9e0a74e3420775c0b951aea0a288",
+  "outputText": "{\"answer\":\"The 65% is the recorded score for the Active Recall Lab practice task: 13 correct out of 20 questions. It comes from a saved individual practice record marked legacy and not verified V2 evidence. No date is recorded. This is a task score, not proof of mastery, and it does not show that Active Recall is your best method. The profile reader does not provide accepted objective evidence, and a task score cannot establish personal effectiveness or compare methods reliably.\",\"factIds\":[\"manual:synthetic-chat-one-shot-v1:active-recall:Lab\"],\"supported\":true}"
+}

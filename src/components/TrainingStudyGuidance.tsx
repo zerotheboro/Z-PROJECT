@@ -9,6 +9,7 @@ import { getMethodName } from "../quiz/methodRegistry";
 import { studyTrainingGuidanceEnabled, studyTrainingTopic } from "../services/studyTrainingGuidance";
 import { clearStudyMethodSuggestion, rememberStudyMethodSuggestion } from "../services/studyFollowThroughSession";
 import "./TrainingStudyGuidance.scss";
+import { localLearningDecisionContext, localLearningIntelligenceEnabled } from "../services/learningIntelligenceConfig";
 
 /** Isolated advisory UI only. A refreshed topic hint has no remembered consent
  * or method. Authentication and the existing verified reader supply the advice. */
@@ -27,7 +28,9 @@ function OwnedGuidance({ uid, topic, hasDraft, disabled, selectedTopic, onUse }:
   const owner = auth.currentUser, id = useId(), location = useLocation(), navigate = useNavigate();
   const state = useStudyStrategyEvidence(uid);
   const source = state.data?.strategyEvidence;
-  const result = useMemo(() => source?.ownerUid === uid ? recommendEconomicsStudy(uid, topic, source.rows) : null, [source, uid, topic]);
+  const intelligence = localLearningIntelligenceEnabled();
+  const decisionContext = useMemo(() => localLearningDecisionContext(source?.scope), [intelligence, source]);
+  const result = useMemo(() => source?.ownerUid === uid ? recommendEconomicsStudy(uid, topic, source.rows, decisionContext) : null, [source, uid, topic, decisionContext]);
   const recommendation = result?.status === "recommended" && supportedEconomicsMethods().includes(result.recommendation.methodId)
     ? result.recommendation : null;
   const [decision, setDecision] = useState<{ owner: typeof owner; source: typeof source } | null>(null);

@@ -1,0 +1,1744 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "name": "no-history",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "2.2",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "2.2",
+        "objectiveId": "ec9708-objective-2.2.2",
+        "objectiveLabel": "Calculate elasticity with consistent percentage bases",
+        "methodId": "divide-steps",
+        "purpose": "cover-unassessed-content",
+        "action": "Focus on “Calculate elasticity with consistent percentage bases”. Use divide steps with the reviewed topic note, following its canonical steps. Then attempt “A rival's price rises 8% and demand for a product rises 12%. What is XED?” and check the reviewed answer.",
+        "explanation": "No scored question response for this objective appears in the available objective-linked history. This is a coverage suggestion, not a claim that you have never studied it. This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+        "evidenceStrength": "task-suitability-only",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 0,
+        "referencesTruncated": false,
+        "evidenceReferences": [],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-2_2-2026-v2-pilot-1-lab-divide-steps-mapped1",
+          "questionId": "ec9708-2.2-lab-1-v1",
+          "materialId": "ec9708-objective-2.2.2:note",
+          "contentType": "calculation",
+          "canonicalHow": [
+            "Read the question and identify what you need to find or explain.",
+            "List the actions in order, using a worked example to identify the information or reasoning each step needs.",
+            "Complete the steps and check that the answer addresses the question.",
+            "Try a similar problem with fewer hints until you can solve it independently."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "related-exploration",
+              "research": "not-participating"
+            },
+            "source": "curriculum-only",
+            "objectiveId": "ec9708-objective-2.2.2"
+          },
+          "objectiveId": "ec9708-objective-2.2.2",
+          "questionId": "ec9708-2.2-lab-1-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "divide-steps",
+          "eligibleAlternatives": [],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "curriculum-only",
+          "learningStage": "INSUFFICIENT_INFORMATION",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-2.2.2",
+            "topicId": "2.2",
+            "label": "Calculate elasticity with consistent percentage bases",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [
+              "APPLY"
+            ],
+            "requirements": [
+              "REMEMBER",
+              "CALCULATE",
+              "APPLY",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "CALCULATE",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "observationReferences": []
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 0,
+            "related": 0,
+            "excluded": 0,
+            "influence": "none",
+            "changedMethod": false,
+            "reasons": [
+              "cross-topic-influence-disabled",
+              "no-cross-topic-observations",
+              "canonical-task-suitability-order",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [],
+          "qualification": "task-suitability",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison",
+            "only-one-reviewed-compatible-method-for-this-task"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    },
+    {
+      "name": "same-topic-performance",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "1.5",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "1.5",
+        "objectiveId": "ec9708-objective-1.5.4",
+        "objectiveLabel": "Distinguish utilisation from capacity",
+        "methodId": "feynman",
+        "purpose": "future-retention-check",
+        "action": "At a later study session, focus on “Distinguish utilisation from capacity”. Use Feynman Technique with the reviewed topic note, following its canonical steps. Then attempt “In the figure, which point shows spare capacity?” and check the reviewed answer.",
+        "explanation": "Recorded correct responses support trying a later retrieval check. They do not establish topic mastery or long-term retention. This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+        "evidenceStrength": "limited-recorded-answers",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 1,
+        "referencesTruncated": false,
+        "evidenceReferences": [
+          {
+            "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+            "sessionId": "pillar-report-good",
+            "contentSetId": "ec9708-1_5-2026-v2-pilot-1-lab-one-sentence-mapped1",
+            "sequence": 0,
+            "stage": "method-lab",
+            "methodId": "one-sentence",
+            "questionId": "ec9708-1.5-lab-1-v1",
+            "objectiveIds": [
+              "ec9708-objective-1.5.4"
+            ],
+            "role": "scored",
+            "correct": true,
+            "completedAt": "2026-11-03T10:00:00.000Z",
+            "sessionStartedAt": "2026-11-03T09:00:00.000Z",
+            "priorMethodsInSession": [],
+            "earlierReportedMethodSessions": 0
+          }
+        ],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-1_5-2026-v2-pilot-1-lab-feynman-mapped1",
+          "questionId": "ec9708-1.5-lab-1-v1",
+          "materialId": "ec9708-objective-1.5.4:note",
+          "contentType": "diagram-interpretation",
+          "canonicalHow": [
+            "Choose one concept you have already studied.",
+            "Explain it aloud or in writing as if teaching someone new to it.",
+            "Notice gaps, unclear terms or steps you cannot justify and check a reliable source.",
+            "Explain it again simply, keeping necessary technical details accurate."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "related-exploration",
+              "research": "not-participating"
+            },
+            "source": "authorized-local-accepted",
+            "objectiveId": "ec9708-objective-1.5.4"
+          },
+          "objectiveId": "ec9708-objective-1.5.4",
+          "questionId": "ec9708-1.5-lab-1-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-point-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "feynman",
+          "eligibleAlternatives": [
+            "one-sentence"
+          ],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "accepted-recorded-task-performance",
+          "learningStage": "ASSESSED_PRACTICE_REVIEW",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-1.5.4",
+            "topicId": "1.5",
+            "label": "Distinguish utilisation from capacity",
+            "state": "DEMONSTRATED_PERFORMANCE",
+            "correct": 1,
+            "total": 1,
+            "distinctScoredQuestions": 1,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [],
+            "requirements": [
+              "UNDERSTAND",
+              "INTERPRET",
+              "APPLY",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]"
+            ],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "INTERPRET",
+            "state": "DEMONSTRATED_PERFORMANCE",
+            "correct": 2,
+            "total": 2,
+            "distinctScoredQuestions": 2,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]",
+              "[\"pillar-report-good\",1,\"ec9708-1.5-verification-1-v1\",\"scored\"]"
+            ]
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 0,
+            "related": 0,
+            "excluded": 0,
+            "influence": "none",
+            "changedMethod": false,
+            "reasons": [
+              "no-cross-topic-observations",
+              "canonical-task-suitability-order",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [],
+          "qualification": "limited-observational-guidance",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    },
+    {
+      "name": "related-eligible-exploration",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "2.5",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "2.5",
+        "objectiveId": "ec9708-objective-2.5.1",
+        "objectiveLabel": "Define and interpret consumer surplus",
+        "methodId": "one-sentence",
+        "purpose": "cover-unassessed-content",
+        "action": "Focus on “Define and interpret consumer surplus”. Use 1 sentence with the reviewed topic note, following its canonical steps. Then attempt “In the figure, which shaded area is consumer surplus?” and check the reviewed answer.",
+        "explanation": "No scored question response for this objective appears in the available objective-linked history. This is a coverage suggestion, not a claim that you have never studied it. A related recorded task suggests this eligible method is worth trying again. The tasks have not been established as equivalent, so this is exploratory advice, not evidence that the method is better for you.",
+        "evidenceStrength": "task-suitability-only",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 0,
+        "referencesTruncated": false,
+        "evidenceReferences": [],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-2_5-2026-v2-pilot-1-lab-one-sentence-mapped1",
+          "questionId": "ec9708-2.5-lab-1-v1",
+          "materialId": "ec9708-objective-2.5.1:note",
+          "contentType": "diagram-interpretation",
+          "canonicalHow": [
+            "Read a small section and identify its main claim.",
+            "Write one sentence capturing that claim and its essential connection or condition.",
+            "Compare it with the source and restore any important meaning you left out.",
+            "Use the sentence as a review cue, keeping extra detail elsewhere when needed."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "related-exploration",
+              "research": "not-participating"
+            },
+            "source": "authorized-local-accepted",
+            "objectiveId": "ec9708-objective-2.5.1"
+          },
+          "objectiveId": "ec9708-objective-2.5.1",
+          "questionId": "ec9708-2.5-lab-1-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-area-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "one-sentence",
+          "eligibleAlternatives": [
+            "feynman"
+          ],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "no-qualified-target-answers",
+          "learningStage": "INSUFFICIENT_INFORMATION",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-2.5.1",
+            "topicId": "2.5",
+            "label": "Define and interpret consumer surplus",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [],
+            "requirements": [
+              "REMEMBER",
+              "UNDERSTAND",
+              "INTERPRET",
+              "CALCULATE",
+              "APPLY",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "INTERPRET",
+            "state": "DEMONSTRATED_PERFORMANCE",
+            "correct": 2,
+            "total": 2,
+            "distinctScoredQuestions": 2,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]",
+              "[\"pillar-report-good\",1,\"ec9708-1.5-verification-1-v1\",\"scored\"]"
+            ]
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 6,
+            "related": 2,
+            "excluded": 4,
+            "influence": "exploratory-familiar-method",
+            "changedMethod": true,
+            "reasons": [
+              "eligible-related-recorded-success-exploratory-tiebreak",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              }
+            ],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [
+            {
+              "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+              "sessionId": "pillar-report-good",
+              "questionId": "ec9708-1.5-lab-1-v1"
+            },
+            {
+              "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+              "sessionId": "pillar-report-good",
+              "questionId": "ec9708-1.5-verification-1-v1"
+            }
+          ],
+          "qualification": "limited-observational-guidance",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "A related recorded task suggests this eligible method is worth trying again. The tasks have not been established as equivalent, so this is exploratory advice, not evidence that the method is better for you.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    },
+    {
+      "name": "related-but-ineligible-method",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "2.1",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "2.1",
+        "objectiveId": "ec9708-objective-2.1.5",
+        "objectiveLabel": "Interpret demand shifts",
+        "methodId": "feynman",
+        "purpose": "cover-unassessed-content",
+        "action": "Focus on “Interpret demand shifts”. Use Feynman Technique with the reviewed topic note, following its canonical steps. Then attempt “In the figure, what does D0 to D1 represent?” and check the reviewed answer.",
+        "explanation": "No scored question response for this objective appears in the available objective-linked history. This is a coverage suggestion, not a claim that you have never studied it. This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+        "evidenceStrength": "task-suitability-only",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 0,
+        "referencesTruncated": false,
+        "evidenceReferences": [],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-2_1-2026-v2-pilot-1-lab-feynman-mapped1-q3",
+          "questionId": "ec9708-2.1-lab-4-v1",
+          "materialId": "ec9708-objective-2.1.5:note",
+          "contentType": "diagram-interpretation",
+          "canonicalHow": [
+            "Choose one concept you have already studied.",
+            "Explain it aloud or in writing as if teaching someone new to it.",
+            "Notice gaps, unclear terms or steps you cannot justify and check a reliable source.",
+            "Explain it again simply, keeping necessary technical details accurate."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "related-exploration",
+              "research": "not-participating"
+            },
+            "source": "authorized-local-accepted",
+            "objectiveId": "ec9708-objective-2.1.5"
+          },
+          "objectiveId": "ec9708-objective-2.1.5",
+          "questionId": "ec9708-2.1-lab-4-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-shift-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "feynman",
+          "eligibleAlternatives": [],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "no-qualified-target-answers",
+          "learningStage": "INSUFFICIENT_INFORMATION",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-2.1.5",
+            "topicId": "2.1",
+            "label": "Interpret demand shifts",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [],
+            "requirements": [
+              "UNDERSTAND",
+              "INTERPRET",
+              "APPLY",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "INTERPRET",
+            "state": "DEMONSTRATED_PERFORMANCE",
+            "correct": 2,
+            "total": 2,
+            "distinctScoredQuestions": 2,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]",
+              "[\"pillar-report-good\",1,\"ec9708-1.5-verification-1-v1\",\"scored\"]"
+            ]
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 6,
+            "related": 2,
+            "excluded": 4,
+            "influence": "none",
+            "changedMethod": false,
+            "reasons": [
+              "related-method-not-eligible-for-target-material",
+              "canonical-task-suitability-order",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              }
+            ],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [],
+          "qualification": "task-suitability",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison",
+            "only-one-reviewed-compatible-method-for-this-task"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    },
+    {
+      "name": "incomparable",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "2.3",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "2.3",
+        "objectiveId": "ec9708-objective-2.3.2",
+        "objectiveLabel": "Calculate PES",
+        "methodId": "divide-steps",
+        "purpose": "cover-unassessed-content",
+        "action": "Focus on “Calculate PES”. Use divide steps with the reviewed topic note, following its canonical steps. Then attempt “Quantity supplied rises 12% after price rises 8%. What is PES?” and check the reviewed answer.",
+        "explanation": "No scored question response for this objective appears in the available objective-linked history. This is a coverage suggestion, not a claim that you have never studied it. This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+        "evidenceStrength": "task-suitability-only",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 0,
+        "referencesTruncated": false,
+        "evidenceReferences": [],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-2_3-2026-v2-pilot-1-lab-divide-steps-mapped1",
+          "questionId": "ec9708-2.3-lab-1-v1",
+          "materialId": "ec9708-objective-2.3.2:note",
+          "contentType": "calculation",
+          "canonicalHow": [
+            "Read the question and identify what you need to find or explain.",
+            "List the actions in order, using a worked example to identify the information or reasoning each step needs.",
+            "Complete the steps and check that the answer addresses the question.",
+            "Try a similar problem with fewer hints until you can solve it independently."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "related-exploration",
+              "research": "not-participating"
+            },
+            "source": "authorized-local-accepted",
+            "objectiveId": "ec9708-objective-2.3.2"
+          },
+          "objectiveId": "ec9708-objective-2.3.2",
+          "questionId": "ec9708-2.3-lab-1-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "divide-steps",
+          "eligibleAlternatives": [],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "no-qualified-target-answers",
+          "learningStage": "INSUFFICIENT_INFORMATION",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-2.3.2",
+            "topicId": "2.3",
+            "label": "Calculate PES",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [
+              "APPLY"
+            ],
+            "requirements": [
+              "REMEMBER",
+              "CALCULATE",
+              "APPLY",
+              "INTERPRET",
+              "UNDERSTAND",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "CALCULATE",
+            "state": "DEMONSTRATED_PERFORMANCE",
+            "correct": 2,
+            "total": 2,
+            "distinctScoredQuestions": 2,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-2-v1\",\"scored\"]",
+              "[\"pillar-report-good\",1,\"ec9708-1.5-verification-2-v1\",\"scored\"]"
+            ]
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 6,
+            "related": 0,
+            "excluded": 6,
+            "influence": "none",
+            "changedMethod": false,
+            "reasons": [
+              "no-compatible-cross-topic-task",
+              "canonical-task-suitability-order",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-1-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-knowledge-family"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-1-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-knowledge-family"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              }
+            ],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [],
+          "qualification": "task-suitability",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison",
+            "only-one-reviewed-compatible-method-for-this-task"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    },
+    {
+      "name": "contradictory",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "2.5",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "2.5",
+        "objectiveId": "ec9708-objective-2.5.1",
+        "objectiveLabel": "Define and interpret consumer surplus",
+        "methodId": "feynman",
+        "purpose": "cover-unassessed-content",
+        "action": "Focus on “Define and interpret consumer surplus”. Use Feynman Technique with the reviewed topic note, following its canonical steps. Then attempt “In the figure, which shaded area is consumer surplus?” and check the reviewed answer.",
+        "explanation": "No scored question response for this objective appears in the available objective-linked history. This is a coverage suggestion, not a claim that you have never studied it. This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+        "evidenceStrength": "task-suitability-only",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 0,
+        "referencesTruncated": false,
+        "evidenceReferences": [],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-2_5-2026-v2-pilot-1-lab-feynman-mapped1",
+          "questionId": "ec9708-2.5-lab-1-v1",
+          "materialId": "ec9708-objective-2.5.1:note",
+          "contentType": "diagram-interpretation",
+          "canonicalHow": [
+            "Choose one concept you have already studied.",
+            "Explain it aloud or in writing as if teaching someone new to it.",
+            "Notice gaps, unclear terms or steps you cannot justify and check a reliable source.",
+            "Explain it again simply, keeping necessary technical details accurate."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "related-exploration",
+              "research": "not-participating"
+            },
+            "source": "authorized-local-accepted",
+            "objectiveId": "ec9708-objective-2.5.1"
+          },
+          "objectiveId": "ec9708-objective-2.5.1",
+          "questionId": "ec9708-2.5-lab-1-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-area-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "feynman",
+          "eligibleAlternatives": [
+            "one-sentence"
+          ],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "no-qualified-target-answers",
+          "learningStage": "INSUFFICIENT_INFORMATION",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-2.5.1",
+            "topicId": "2.5",
+            "label": "Define and interpret consumer surplus",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [],
+            "requirements": [
+              "REMEMBER",
+              "UNDERSTAND",
+              "INTERPRET",
+              "CALCULATE",
+              "APPLY",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "INTERPRET",
+            "state": "FURTHER_EVIDENCE_NEEDED",
+            "correct": 3,
+            "total": 4,
+            "distinctScoredQuestions": 2,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference",
+              "repeated-questions-not-independent-evidence"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-bad\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]",
+              "[\"pillar-report-bad\",1,\"ec9708-1.5-verification-1-v1\",\"scored\"]",
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]",
+              "[\"pillar-report-good\",1,\"ec9708-1.5-verification-1-v1\",\"scored\"]"
+            ]
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 12,
+            "related": 4,
+            "excluded": 8,
+            "influence": "none",
+            "changedMethod": false,
+            "reasons": [
+              "repeated-questions-not-independent-comparative-evidence",
+              "contradictory-related-performance-no-personal-winner",
+              "canonical-task-suitability-order",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [
+              {
+                "evidenceId": "session-bbe4cb23fdef2b841582339322d1bfab5bad8af589141108fcb0e7d40490dd78",
+                "sessionId": "pillar-report-bad",
+                "questionId": "ec9708-1.5-lab-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-bbe4cb23fdef2b841582339322d1bfab5bad8af589141108fcb0e7d40490dd78",
+                "sessionId": "pillar-report-bad",
+                "questionId": "ec9708-1.5-lab-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-bbe4cb23fdef2b841582339322d1bfab5bad8af589141108fcb0e7d40490dd78",
+                "sessionId": "pillar-report-bad",
+                "questionId": "ec9708-1.5-lab-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-bbe4cb23fdef2b841582339322d1bfab5bad8af589141108fcb0e7d40490dd78",
+                "sessionId": "pillar-report-bad",
+                "questionId": "ec9708-1.5-verification-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-bbe4cb23fdef2b841582339322d1bfab5bad8af589141108fcb0e7d40490dd78",
+                "sessionId": "pillar-report-bad",
+                "questionId": "ec9708-1.5-verification-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-bbe4cb23fdef2b841582339322d1bfab5bad8af589141108fcb0e7d40490dd78",
+                "sessionId": "pillar-report-bad",
+                "questionId": "ec9708-1.5-verification-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              }
+            ],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [],
+          "qualification": "task-suitability",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    },
+    {
+      "name": "research-frozen",
+      "schemaVersion": 1,
+      "policyVersion": "ec9708-six-pillars-1",
+      "ownerUid": "synthetic-report-owner",
+      "topicId": "2.5",
+      "status": "recommended",
+      "recommendation": {
+        "topicId": "2.5",
+        "objectiveId": "ec9708-objective-2.5.1",
+        "objectiveLabel": "Define and interpret consumer surplus",
+        "methodId": "feynman",
+        "purpose": "cover-unassessed-content",
+        "action": "Focus on “Define and interpret consumer surplus”. Use Feynman Technique with the reviewed topic note, following its canonical steps. Then attempt “In the figure, which shaded area is consumer surplus?” and check the reviewed answer.",
+        "explanation": "No scored question response for this objective appears in the available objective-linked history. This is a coverage suggestion, not a claim that you have never studied it. This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+        "evidenceStrength": "task-suitability-only",
+        "methodBasis": "reviewed-task-suitability-not-personal-effectiveness",
+        "evidenceReferenceCount": 0,
+        "referencesTruncated": false,
+        "evidenceReferences": [],
+        "contentSuggestion": {
+          "contentVersion": "2026-v2-pilot-1",
+          "mappingVersion": "ec9708-objectives-1",
+          "activityVersion": "mapped-1",
+          "contentSetId": "ec9708-2_5-2026-v2-pilot-1-lab-feynman-mapped1",
+          "questionId": "ec9708-2.5-lab-1-v1",
+          "materialId": "ec9708-objective-2.5.1:note",
+          "contentType": "diagram-interpretation",
+          "canonicalHow": [
+            "Choose one concept you have already studied.",
+            "Explain it aloud or in writing as if teaching someone new to it.",
+            "Notice gaps, unclear terms or steps you cannot justify and check a reliable source.",
+            "Explain it again simply, keeping necessary technical details accurate."
+          ],
+          "status": "planned-suggestion-not-session-allocation-or-observed-evidence"
+        },
+        "limitations": [
+          "client-reported-answers-not-proctored",
+          "client-reported-timing",
+          "available-history-partial-or-unknown",
+          "outside-study-unknown",
+          "no-topic-mastery-claim",
+          "no-pre-study-knowledge-inference",
+          "no-learning-gain-or-causal-method-claim",
+          "personal-method-effectiveness-not-established",
+          "advisory-does-not-change-training-selection"
+        ],
+        "intelligence": {
+          "policyVersion": "ec9708-six-pillars-1",
+          "context": {
+            "policy": {
+              "version": "ec9708-six-pillars-1",
+              "taxonomy": "ec9708-task-classification-2",
+              "similarity": "ec9708-task-transfer-1",
+              "crossTopic": "disabled",
+              "research": "frozen-no-transfer"
+            },
+            "source": "authorized-local-accepted",
+            "objectiveId": "ec9708-objective-2.5.1"
+          },
+          "objectiveId": "ec9708-objective-2.5.1",
+          "questionId": "ec9708-2.5-lab-1-v1",
+          "task": {
+            "version": "ec9708-task-classification-2",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-area-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "methodId": "feynman",
+          "eligibleAlternatives": [
+            "one-sentence"
+          ],
+          "compatibilityReasons": [
+            "canonical-question-primary-operation",
+            "existing-canonical-procedure",
+            "mapped-topic-content-and-form-supported",
+            "training-eligibility-preserved"
+          ],
+          "personalEvidenceStatus": "no-qualified-target-answers",
+          "learningStage": "INSUFFICIENT_INFORMATION",
+          "objectiveProgress": {
+            "objectiveId": "ec9708-objective-2.5.1",
+            "topicId": "2.5",
+            "label": "Define and interpret consumer surplus",
+            "state": "NOT_ASSESSED",
+            "correct": null,
+            "total": null,
+            "distinctScoredQuestions": 0,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "jointResponses": 0,
+            "jointReferences": [],
+            "missingAssessmentPillars": [],
+            "requirements": [
+              "REMEMBER",
+              "UNDERSTAND",
+              "INTERPRET",
+              "CALCULATE",
+              "APPLY",
+              "COMPARE_EVALUATE"
+            ],
+            "observationReferences": [],
+            "exposureOnlyRecords": 0
+          },
+          "pillarProgress": {
+            "pillar": "INTERPRET",
+            "state": "DEMONSTRATED_PERFORMANCE",
+            "correct": 2,
+            "total": 2,
+            "distinctScoredQuestions": 2,
+            "practiceResponses": 0,
+            "scoreUnit": "correct-answers-not-new-exam-marks",
+            "mastery": "not-established",
+            "improvement": "not-established",
+            "retention": "not-established",
+            "limitations": [
+              "reported-answers-not-proctored",
+              "limited-question-coverage",
+              "no-causal-method-inference"
+            ],
+            "observationReferences": [
+              "[\"pillar-report-good\",0,\"ec9708-1.5-lab-1-v1\",\"scored\"]",
+              "[\"pillar-report-good\",1,\"ec9708-1.5-verification-1-v1\",\"scored\"]"
+            ]
+          },
+          "crossTopic": {
+            "policy": "ec9708-task-transfer-1",
+            "checked": 6,
+            "related": 2,
+            "excluded": 4,
+            "influence": "none",
+            "changedMethod": false,
+            "reasons": [
+              "research-policy-frozen-transfer-disabled",
+              "canonical-task-suitability-order",
+              "reviewed-equivalence-and-prestudy-baseline-unavailable",
+              "personal-comparative-selection-remains-gated"
+            ],
+            "observations": [
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-lab-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-1-v1",
+                "methodId": "one-sentence",
+                "classification": "RELATED_TASK",
+                "reasons": [
+                  "related-diagram-subskills-not-equivalent",
+                  "same-primary-operation-format-and-knowledge-family",
+                  "prerequisites-not-documented",
+                  "assessment-equivalence-not-reviewed",
+                  "pre-study-baseline-unavailable",
+                  "independent-assessment-not-established",
+                  "method-association-not-causation",
+                  "client-reported-learning-time",
+                  "no-controlled-comparison"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-2-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              },
+              {
+                "evidenceId": "session-d8e9eb95616e7b731dd5758e4c341a8cdfba46e841e8f87efad8b459d7c0019c",
+                "sessionId": "pillar-report-good",
+                "questionId": "ec9708-1.5-verification-3-v1",
+                "methodId": "one-sentence",
+                "classification": "NOT_COMPARABLE",
+                "reasons": [
+                  "different-primary-operation",
+                  "different-knowledge-family",
+                  "different-assessment-operation"
+                ]
+              }
+            ],
+            "referencesTruncated": false
+          },
+          "usedEvidenceReferences": [],
+          "qualification": "task-suitability",
+          "comparativeSelection": "gated-no-reviewed-cross-topic-comparisons",
+          "explanation": "This method fits the operation required by the topic's question. Comparable personal evidence is unavailable, so curriculum suitability determines the suggestion.",
+          "limitations": [
+            "no-objective-or-pillar-mastery-claim",
+            "no-learning-gain-or-retention-estimate",
+            "reported-method-association-not-causation",
+            "outside-study-unknown",
+            "accepted-contract-not-independent-origin-authority",
+            "no-reviewed-controlled-comparison"
+          ]
+        }
+      },
+      "fixtureAuthority": "synthetic-offline-validator-fixture-not-live-user-records"
+    }
+  ]
+}

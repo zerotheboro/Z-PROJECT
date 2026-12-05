@@ -3,11 +3,12 @@ import type { CompletedSessionEvidence } from "../learningEvidence";
 import { buildEconomicsObjectiveHistory } from "./objectiveHistory";
 import { recommendEconomicsStudy } from "./studyRecommendations";
 import type { AcceptedObjectiveSource, StudyRecommendation, StudyRecommendationResult } from "./studyRecommendations";
+import type { LearningDecisionContext } from "./learningIntelligencePolicy";
 
 export type AcceptanceHead = { readonly revision: number; readonly lifecycleEpoch: number | null;
   readonly basis: "visible-v2-receipts" | "server-journal-head" };
 export type RecommendationObservation = Readonly<{ ownerUid: string; topicId: string; displayedAt: string;
-  recommendation: StudyRecommendation; authority: "browser-session-observation"; persistence: "memory-only" }>;
+  recommendation: StudyRecommendation; decisionContext?: LearningDecisionContext; authority: "browser-session-observation"; persistence: "memory-only" }>;
 type Native = { id: string; signature: string; revision: number | null; epoch: number | null; startedAt: string | null;
   completedAt: string | null; topicId: string | null; contentVersion: string | null; mappingVersion: string | null; activityVersion: string | null };
 type Snapshot = { natives: Map<string, Native>; history: ReturnType<typeof buildEconomicsObjectiveHistory>; questions: Set<string> };
@@ -64,13 +65,14 @@ function frozen<T>(value: T): T {
 
 /** A local render observation, NOT a server receipt, durable intent or proof
  * the student read the suggestion. Cannot be restored from fabricated JSON. */
-export function observeStudyRecommendation(uid: string, topicId: string, rows: readonly AcceptedObjectiveSource[], displayedAt: string, head?: AcceptanceHead): RecommendationObservation | null {
-  const result = recommendEconomicsStudy(uid, topicId, rows);
+export function observeStudyRecommendation(uid: string, topicId: string, rows: readonly AcceptedObjectiveSource[], displayedAt: string, head?: AcceptanceHead, decisionContext?: LearningDecisionContext): RecommendationObservation | null {
+  const result = recommendEconomicsStudy(uid, topicId, rows, decisionContext);
   if (result.status !== "recommended") return null;
   try {
     if (typeof displayedAt !== "string" || normalizeEvidenceTimestamp(displayedAt) !== displayedAt) return null;
     const s = snapshot(uid, rows), cutoff = checkedHead(s, head);
     const observation = frozen({ ownerUid: uid, topicId, displayedAt, recommendation: structuredClone(result.recommendation),
+      ...(decisionContext ? { decisionContext: structuredClone(decisionContext) } : {}),
       authority: "browser-session-observation" as const, persistence: "memory-only" as const });
     baselines.set(observation, { snapshot: { natives: s.natives, questions: s.questions }, head: cutoff }); return observation;
   } catch { return null; }
@@ -80,7 +82,7 @@ export function observeStudyRecommendation(uid: string, topicId: string, rows: r
  * a local suggestion can be associated with a later activity. Never pools task
  * scores or treats acceptance order as session chronology. */
 export function reassessStudyRecommendation(uid: string, observation: RecommendationObservation, rows: readonly AcceptedObjectiveSource[], head?: AcceptanceHead): FollowThroughReport {
-  const updatedRecommendation = recommendEconomicsStudy(uid, observation.topicId, rows);
+  const updatedRecommendation = recommendEconomicsStudy(uid, observation.topicId, rows, observation.decisionContext);
   const result: FollowThroughReport = { status: "unavailable", updatedRecommendation, evidenceChange: "unknown", newlyVisibleRecords: 0,
     acceptedAfterSnapshot: 0, previouslyAcceptedNowVisible: 0, acceptanceOrderUnknown: 0, methodAttempt: "not-observed", targetAssessment: "not-observed",
     newPerformance: "not-observed", matchingActivity: "not-established", otherMethodsObserved: false, otherObjectivesObserved: false, otherTopicsObserved: false,

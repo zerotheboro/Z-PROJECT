@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-29",
+  "scope": "Existing Profile Chat infrastructure only; no reader or chat functionality changes",
+  "java": {
+    "status": "PASS",
+    "version": "Temurin 21.0.13+9",
+    "rootCause": "Incomplete cached JRE: java.exe existed but required runtime DLLs and libraries were missing; exit 0xC0000135",
+    "repair": "Verified official archive SHA-256; preserved matching existing files and restored 314 missing files",
+    "archiveSHA256": "2332c0b4cff6bed722da3567c91d5e47568bcba863fa4945d0a8d6fc76158628"
+  },
+  "firestore": {
+    "status": "LISTENING",
+    "endpoint": "http://127.0.0.1:18787",
+    "project": "demo-edulience-phase2a",
+    "configuration": "firebase.phase2a-emulator.json",
+    "rulesUnchanged": true,
+    "unauthenticatedListHTTPStatus": 403,
+    "localReadOnlyPresenceQueryHTTPStatus": 200,
+    "userDocumentsFoundByPresenceQuery": 0,
+    "priorExport": "No export found in the repository or inspected Edulience temporary directories (search depth 5)",
+    "launch": "Existing cached Firestore emulator JAR 1.22.0, existing port/project/rules; no new Firebase environment or record seeding",
+    "cliLimitation": "Temporary pinned Firebase CLI installation is incomplete; emulator was started directly from the existing cached JAR",
+    "auth9099": "Existing listener belongs to another local project and was left untouched"
+  },
+  "frontend": {
+    "status": "PASS",
+    "url": "http://localhost:5173/#/training/profile",
+    "startupCommand": "npm run dev",
+    "change": "One Vite instance reserves IPv4 and IPv6 loopbacks on 5173; conflicts fail startup without killing other services",
+    "liveChecks": "localhost, 127.0.0.1 and ::1 each returned HTTP 200 with identical HTML SHA-256"
+  },
+  "chat": {
+    "endpoint": "http://127.0.0.1:18086",
+    "healthHTTPStatus": 200,
+    "unauthenticatedAccessHTTPStatus": 401,
+    "transport": "mock",
+    "paidInference": "disabled",
+    "defaultRecordsPolicy": "none",
+    "quotaReset": false
+  },
+  "actualOwnerRecordVerification": {
+    "status": "BLOCKED_AND_PARKED",
+    "taskObservationCount": null,
+    "reason": "No recoverable local owner dataset was found and no authenticated owner browser request was observed. Normal localhost retains its normal Firebase configuration; demo accounts alone use port 18787. No production record query was made to substitute for missing local data.",
+    "requiredToResume": "An existing authorized local Firestore export/account and authenticated loaded-history request, or separately explicit authorization and an authenticated request for the actual configured record source",
+    "warning": "Zero user documents in the restarted local demo database does not establish zero observations for the owner's normal account"
+  },
+  "verification": {
+    "focusedTestsPassed": 21,
+    "testFiles": [
+      "backend/localDevelopmentStartup.test.js",
+      "backend/localFrontendLoopback.test.js",
+      "backend/profileChatRecords.test.js",
+      "backend/profileChatRecordRoutes.test.js",
+      "src/quiz/__tests__/profileChatHistoryCount.test.ts"
+    ],
+    "actualAuthenticatedOwnerCount": "NOT VERIFIED",
+    "browserQA": "NOT VERIFIED"
+  },
+  "sourceFilesChangedThisTask": [
+    "scripts/dev.mjs",
+    "scripts/dev-loopback.mjs",
+    "backend/localDevelopmentStartup.test.js",
+    "backend/localFrontendLoopback.test.js"
+  ],
+  "preserved": ["existing records", "quotas", "authentication", "record reader", "scoring", "Training", "consumed paid authorizations"],
+  "paidRequests": 0,
+  "productionRecordRequests": 0
+}

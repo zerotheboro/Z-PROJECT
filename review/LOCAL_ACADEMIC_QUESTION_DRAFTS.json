@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "draftRevision": 2,
+  "ownerDecision": {
+    "status": "CONDITIONALLY_APPROVED_FOR_LOCAL_TESTING_ONLY",
+    "independentHumanAcademicCertification": false,
+    "classificationApproval": "29 corrections, two restricted retained items, 11 surplus reassociations and the existing coverage prioritization; synthetic local testing only.",
+    "questions": "Inactive drafts only; revised distractors remain pending review and scored activation is not authorized.",
+    "restrictions": [
+      "No production/public activation",
+      "No historical rewriting",
+      "No scoring/quota/architecture changes",
+      "No paid inference or deployment"
+    ]
+  },
+  "purpose": "Inactive local content candidates, not an approved assessment pack",
+  "sourceReviewSha256": "5832d69b1a01e7c8ccfd2da779817a2172939fbda482f1b1d31370e463c2e9fb",
+  "previousDraftPacket": {
+    "path": "review/LOCAL_ACADEMIC_QUESTION_DRAFTS_REVISION_1.json",
+    "sha256": "c31893d21f7b846202e7ca92ef7f74e54a1d81291dbe3904da77d0b155a632f1"
+  },
+  "distractorStatus": "Hypothesized student errors, not empirically validated misconceptions. Independent review and pilot item analysis remain necessary.",
+  "replacements": [
+    {
+      "questionId": "ec9708-2.2-lab-2-v2-draft-2",
+      "replacesQuestionId": "ec9708-2.2-lab-2-v1",
+      "supersedesDraftQuestionId": "ec9708-2.2-lab-2-v2-draft-1",
+      "contentVersion": "2026-academic-draft-2",
+      "status": "DRAFT_PENDING_HUMAN_REVIEW",
+      "activated": false,
+      "question": "Other influences are unchanged. Income rises by 10% and quantity demanded for a product falls by 4%. What is its income elasticity of demand?",
+      "options": [
+        "-0.04",
+        "-0.40",
+        "-2.50",
+        "-0.14"
+      ],
+      "distractorReview": [
+        {
+          "option": "-0.04",
+          "hypothesizedError": "Reports the quantity-demanded percentage as a decimal, without dividing by the income percentage: -4/100."
+        },
+        {
+          "option": "-2.50",
+          "hypothesizedError": "Reverses the elasticity numerator and denominator: 10/(-4)."
+        },
+        {
+          "option": "-0.14",
+          "hypothesizedError": "Adds the percentage magnitudes instead of taking their ratio: -(10+4)/100."
+        }
+      ],
+      "correctAnswer": "-0.40",
+      "classification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "objectiveIds": [
+        "ec9708-objective-2.2.2"
+      ],
+      "expectedReasoning": "YED = -4 / 10 = -0.40. All options are negative and three have magnitude below one, so sign or magnitude category alone cannot select the coefficient. The reciprocal distractor tests numerator/denominator reversal.",
+      "limitations": "Assesses the ratio using supplied percentages only. It does not assess percentage-base construction or an independently scored interpretation. This draft has not been implemented or human-approved.",
+      "reviewRequired": [
+        "Independent academic approval of wording, distractors, cognitive demand and objective alignment",
+        "Owner approval before separate versioned activation; no form equivalence assumed"
+      ]
+    },
+    {
+      "questionId": "ec9708-2.2-verification-10-v2-draft-2",
+      "replacesQuestionId": "ec9708-2.2-verification-10-v1",
+      "supersedesDraftQuestionId": "ec9708-2.2-verification-10-v2-draft-1",
+      "contentVersion": "2026-academic-draft-2",
+      "status": "DRAFT_PENDING_HUMAN_REVIEW",
+      "activated": false,
+      "question": "Other influences are unchanged. Income increases by 6% and quantity demanded falls by 3%. What is the income elasticity of demand?",
+      "options": [
+        "-0.09",
+        "-0.03",
+        "-0.50",
+        "-2.00"
+      ],
+      "distractorReview": [
+        {
+          "option": "-0.09",
+          "hypothesizedError": "Adds the percentage magnitudes instead of taking their ratio: -(6+3)/100."
+        },
+        {
+          "option": "-0.03",
+          "hypothesizedError": "Reports the quantity-demanded percentage as a decimal, ignoring the income denominator: -3/100."
+        },
+        {
+          "option": "-2.00",
+          "hypothesizedError": "Reverses the elasticity numerator and denominator: 6/(-3)."
+        }
+      ],
+      "correctAnswer": "-0.50",
+      "classification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "objectiveIds": [
+        "ec9708-objective-2.2.2"
+      ],
+      "expectedReasoning": "YED = -3 / 6 = -0.50. All options are negative; recognising a magnitude below one still leaves three alternatives. The exact coefficient must be discriminated.",
+      "limitations": "The future interpretation item would need its own reviewed scoring opportunity; no current mark is split. The calculation replacement still assesses ratio arithmetic using provided percentage changes, not percentage-base construction.",
+      "reviewRequired": [
+        "Independent academic approval of wording, distractors, cognitive demand and objective alignment",
+        "Owner approval before separate versioned activation; no form equivalence assumed"
+      ]
+    },
+    {
+      "questionId": "ec9708-2.3-lab-12-v2-draft-2",
+      "replacesQuestionId": "ec9708-2.3-lab-12-v1",
+      "supersedesDraftQuestionId": "ec9708-2.3-lab-12-v2-draft-1",
+      "contentVersion": "2026-academic-draft-2",
+      "status": "DRAFT_PENDING_HUMAN_REVIEW",
+      "activated": false,
+      "question": "Other influences are unchanged. Quantity supplied rises by 3% following a 12% rise in price. What is the price elasticity of supply?",
+      "options": [
+        "0.03",
+        "4.00",
+        "0.75",
+        "0.25"
+      ],
+      "distractorReview": [
+        {
+          "option": "0.03",
+          "hypothesizedError": "Reports the quantity-supplied percentage as a decimal without dividing by the price percentage: 3/100."
+        },
+        {
+          "option": "4.00",
+          "hypothesizedError": "Reverses the elasticity numerator and denominator: 12/3."
+        },
+        {
+          "option": "0.75",
+          "hypothesizedError": "Uses the difference in percentage changes as numerator: (12-3)/12."
+        }
+      ],
+      "correctAnswer": "0.25",
+      "classification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "objectiveIds": [
+        "ec9708-objective-2.3.2"
+      ],
+      "expectedReasoning": "PES = 3 / 12 = 0.25. All alternatives are positive; three are below one, so sign and the inelastic category cannot identify the key alone.",
+      "limitations": "These are optional new content drafts, not implemented edits or human-approved assessments. Any future separate interpretation task requires its own scoring opportunity. The existing mark and historical record remain intact.",
+      "reviewRequired": [
+        "Independent academic approval of wording, distractors, cognitive demand and objective alignment",
+        "Owner approval before separate versioned activation; no form equivalence assumed"
+      ]
+    },
+    {
+      "questionId": "ec9708-1.5-lab-7-v2-draft-2",
+      "replacesQuestionId": "ec9708-1.5-lab-7-v1",
+      "supersedesDraftQuestionId": "ec9708-1.5-lab-7-v2-draft-1",
+      "contentVersion": "2026-academic-draft-2",
+      "status": "DRAFT_PENDING_HUMAN_REVIEW",
+      "activated": false,
+      "question": "An economy produces only food and equipment. With resources and technology unchanged, it moves along its PPC toward more food. What is the opportunity cost of that movement?",
+      "options": [
+        "Food production gained",
+        "Equipment production forgone",
+        "All equipment previously produced",
+        "Both food and equipment production forgone"
+      ],
+      "distractorReview": [
+        {
+          "option": "Food production gained",
+          "hypothesizedError": "Confuses the benefit obtained with the alternative output sacrificed."
+        },
+        {
+          "option": "All equipment previously produced",
+          "hypothesizedError": "Confuses the marginal sacrifice from the movement with all previous output."
+        },
+        {
+          "option": "Both food and equipment production forgone",
+          "hypothesizedError": "Treats the movement as a loss of both outputs, despite the stated increase in food."
+        }
+      ],
+      "correctAnswer": "Equipment production forgone",
+      "classification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "objectiveIds": [
+        "ec9708-objective-1.5.2"
+      ],
+      "expectedReasoning": "On an unchanged two-good frontier, producing more food sacrifices equipment output. Both outputs are now stated; no numerical sacrifice is given.",
+      "limitations": "Identifies the particular output forgone. It does not calculate its magnitude, explain PPC shape or supply a new score until separately implemented and versioned.",
+      "reviewRequired": [
+        "Independent academic approval of wording, distractors, cognitive demand and objective alignment",
+        "Owner approval before separate versioned activation; no form equivalence assumed"
+      ]
+    }
+  ],
+  "newContent": [
+    {
+      "questionId": "ec9708-2.2-ped-expenditure-draft-2",
+      "supersedesDraftQuestionId": "ec9708-2.2-ped-expenditure-draft-1",
+      "contentVersion": "2026-academic-draft-2",
+      "status": "DRAFT_PENDING_HUMAN_REVIEW",
+      "activated": false,
+      "question": "A cinema with spare capacity estimates ticket PED at -1.5. It considers a small price reduction, with that estimate remaining relevant and other demand conditions unchanged. Which prediction and explanation about total consumer expenditure on tickets is consistent with this estimate?",
+      "options": [
+        "It falls because quantity demanded increases proportionately less than price falls",
+        "It rises because quantity demanded increases proportionately more than price falls",
+        "It stays unchanged because quantity demanded increases by the same percentage as price falls",
+        "It rises because quantity demanded increases proportionately less than price falls"
+      ],
+      "correctAnswer": "It rises because quantity demanded increases proportionately more than price falls",
+      "distractorReview": [
+        {
+          "option": "It falls because quantity demanded increases proportionately less than price falls",
+          "hypothesizedError": "Treats absolute PED above one as inelastic, giving the inelastic-demand prediction."
+        },
+        {
+          "option": "It stays unchanged because quantity demanded increases by the same percentage as price falls",
+          "hypothesizedError": "Treats all price/quantity changes as unit-elastic and offsetting."
+        },
+        {
+          "option": "It rises because quantity demanded increases proportionately less than price falls",
+          "hypothesizedError": "Chooses higher expenditure despite a quantity response too small to offset the price fall; correct direction alone cannot distinguish this option from the key."
+        }
+      ],
+      "assessmentClaim": "Recognition of a supplied prediction-and-explanation pair, not independently constructed reasoning.",
+      "independentlyConstructedReasoning": false,
+      "independentSecondaryMarks": 0,
+      "classification": {
+        "primary": "APPLY",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "comparisonSubskill": null
+      },
+      "objectiveIds": [
+        "ec9708-objective-2.2.7"
+      ],
+      "expectedReasoning": "Absolute PED exceeds one. For a sufficiently small price reduction, the proportional quantity response dominates, raising expenditure (ticket revenue). This does not establish profit.",
+      "limitations": "One paired prediction/reason response supplies one scoring opportunity, not two independent skills. Constant local conditions and applicability of the estimate are assumptions. Inelastic and unit-elastic cases still need deliberate reviewed coverage; this draft is not evidence or an approved equivalent form.",
+      "reviewRequired": [
+        "Independent academic review of the small-change convention, paired distractors and demand assumptions",
+        "Owner activation approval"
+      ]
+    }
+  ],
+  "scoringAndActivation": "Not imported by runtime packs, allocation, renderer or acceptance. Existing marks, questions, keys and evidence remain unchanged."
+}

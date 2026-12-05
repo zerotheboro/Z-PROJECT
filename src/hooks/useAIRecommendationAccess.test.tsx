@@ -3,6 +3,8 @@
 import React from "react";
 import {
   cleanup,
+  act,
+  fireEvent,
   render,
   screen,
   waitFor
@@ -65,12 +67,12 @@ function access(plan: "guest" | "free" | "premium") {
 function Probe() {
   const state = useAIRecommendationAccess();
 
-  return (
+  return (<><output aria-label="AI balance">{state.access?.remaining ?? "unknown"}</output>
     <p>
       {state.loading
         ? "loading"
         : `${state.user?.uid ?? "guest"}:${state.access?.plan ?? "error"}:${state.access?.limit ?? 0}`}
-    </p>
+    </p></>
   );
 }
 
@@ -81,6 +83,13 @@ afterEach(() => {
 });
 
 describe("useAIRecommendationAccess identity isolation", () => {
+  it("refreshes the displayed balance after Chat or Suggestion uses a credit and ignores other accounts", async () => {
+    const owner={uid:"owner-a"} as User;mocks.load.mockResolvedValue({...access("free"),remaining:3});render(<Probe />);
+    await act(async()=>{mocks.authCallback?.(owner);});await waitFor(()=>expect(screen.getByLabelText("AI balance").textContent).toBe("3"));
+    fireEvent(window,new CustomEvent("edulience-ai-credits-changed",{detail:{uid:"other"}}));expect(mocks.load).toHaveBeenCalledTimes(1);
+    mocks.load.mockResolvedValue({...access("free"),remaining:2});await act(async()=>{fireEvent(window,new CustomEvent("edulience-ai-credits-changed",{detail:{uid:"owner-a"}}));});
+    await act(async()=>{mocks.authCallback?.(owner);});await waitFor(()=>expect(screen.getByLabelText("AI balance").textContent).toBe("2"));expect(mocks.load).toHaveBeenCalledTimes(2);
+  });
   it("ignores stale quota after the authenticated user changes", async () => {
     const first = deferred<ReturnType<typeof access>>();
     const second = deferred<ReturnType<typeof access>>();

@@ -1,0 +1,2798 @@
+{
+  "status": "LOCAL_SYNTHETIC_CANDIDATE_ONLY",
+  "protocol": "integrated-v2-local-candidate",
+  "classification": {
+    "version": "ec9708-six-pillars-1",
+    "taxonomy": "ec9708-task-classification-3-local-draft",
+    "similarity": "ec9708-task-transfer-1",
+    "crossTopic": "disabled",
+    "research": "frozen-no-transfer"
+  },
+  "verification": {
+    "privateHttpAndComponentTests": "11 passed",
+    "existingClassificationAndHandoffTests": "56 passed",
+    "frontendTypecheck": "0 errors",
+    "backendTypecheck": "0 errors",
+    "privateTypecheck": "0 errors",
+    "frontendProductionBuild": "passed; private marker/routes absent",
+    "backendBuild": "passed",
+    "browser": "NOT VERIFIED — access host unavailable"
+  },
+  "changedFiles": [
+    "local-experiment/App.tsx",
+    "local-experiment/catalog.ts",
+    "local-experiment/server.mjs",
+    "local-experiment/style.css",
+    "local-experiment/ResearchLab.tsx",
+    "local-experiment/noExternalServices.ts",
+    "backend/privateResearch.test.js",
+    "backend/privateResearchUI.test.js",
+    "scripts/run-local-experiment.mjs",
+    "scripts/report-private-research.ts",
+    "review/PRIVATE_EXPERIMENT_FINAL_ACADEMIC_AUDIT.html",
+    "review/PRIVATE_EXPERIMENT_FINAL_ACADEMIC_AUDIT.json"
+  ],
+  "preview": {
+    "url": "http://127.0.0.1:5185/",
+    "command": "node scripts/run-sanitized.mjs scripts/run-local-experiment.mjs --synthetic-only",
+    "fixtureAliases": "synth-01 through synth-24; researcher",
+    "fixturePassword": "local-rehearsal-only",
+    "browserQa": "NOT VERIFIED: browser access host unavailable",
+    "testScope": "Authenticated synthetic HTTP journeys plus jsdom rendering/procedures; these are not real-browser acceptance or academic validation."
+  },
+  "decisionRequired": "Approve topic scope, methods, workload, semantic overlap, outcome forms and research safeguards before real enrollment. No approval is inferred from tests.",
+  "schedule": {
+    "A": [
+      {
+        "slot": 1,
+        "topicId": "2.1",
+        "encounter": 1,
+        "opensDay": 2,
+        "closesDay": 3
+      },
+      {
+        "slot": 2,
+        "topicId": "2.4",
+        "encounter": 1,
+        "opensDay": 4,
+        "closesDay": 5
+      },
+      {
+        "slot": 3,
+        "topicId": "2.2",
+        "encounter": 1,
+        "opensDay": 6,
+        "closesDay": 7
+      },
+      {
+        "slot": 4,
+        "topicId": "2.1",
+        "encounter": 2,
+        "opensDay": 8,
+        "closesDay": 9
+      },
+      {
+        "slot": 5,
+        "topicId": "2.4",
+        "encounter": 2,
+        "opensDay": 10,
+        "closesDay": 11
+      },
+      {
+        "slot": 6,
+        "topicId": "2.2",
+        "encounter": 2,
+        "opensDay": 12,
+        "closesDay": 13
+      }
+    ],
+    "B": [
+      {
+        "slot": 1,
+        "topicId": "2.1",
+        "encounter": 1,
+        "opensDay": 2,
+        "closesDay": 3
+      },
+      {
+        "slot": 2,
+        "topicId": "2.1",
+        "encounter": 2,
+        "opensDay": 4,
+        "closesDay": 5
+      },
+      {
+        "slot": 3,
+        "topicId": "2.4",
+        "encounter": 1,
+        "opensDay": 6,
+        "closesDay": 7
+      },
+      {
+        "slot": 4,
+        "topicId": "2.4",
+        "encounter": 2,
+        "opensDay": 8,
+        "closesDay": 9
+      },
+      {
+        "slot": 5,
+        "topicId": "2.2",
+        "encounter": 1,
+        "opensDay": 10,
+        "closesDay": 11
+      },
+      {
+        "slot": 6,
+        "topicId": "2.2",
+        "encounter": 2,
+        "opensDay": 12,
+        "closesDay": 13
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "2.1",
+      "title": "Demand and supply",
+      "suitability": "Existing whole-topic passages; suitability and workload require owner review",
+      "methods": [
+        {
+          "methodId": "active-recall",
+          "contentSetId": "private-integrated-v2-local-candidate-2.1-active-recall",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "feynman",
+          "contentSetId": "private-integrated-v2-local-candidate-2.1-feynman",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "one-sentence",
+          "contentSetId": "private-integrated-v2-local-candidate-2.1-one-sentence",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "divide-steps",
+          "contentSetId": "private-integrated-v2-local-candidate-2.1-divide-steps",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "capture-create",
+          "contentSetId": "private-integrated-v2-local-candidate-2.1-capture-create",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        }
+      ],
+      "referenceSteps": [
+        "Identify the market and time period",
+        "Separate price from non-price changes",
+        "Choose demand or supply",
+        "State the direction",
+        "Hold other influences constant"
+      ],
+      "passages": [
+        {
+          "objectiveId": "ec9708-objective-2.1.1",
+          "title": "Define effective demand",
+          "source": "Effective demand requires both willingness and ability to buy at a stated price over a period. A wish without purchasing power is not effective demand.",
+          "deliveredText": "Effective demand requires both willingness and ability to buy at a stated price over a period. A wish without purchasing power is not effective demand. The turquoise D curve represents these purchasable quantities at different prices, not wishes alone. Price is on the vertical axis and Quantity on the horizontal axis; the dashed Pe and Qe guides identify the intersection E with supply.",
+          "diagram": "2-1-demand-and-supply.png",
+          "sha256": "c7f2a754b296edd87872047adb23a13f3c6e4aa93b490713b2172b66352f873e"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.1.2",
+          "title": "Aggregate individual quantities",
+          "source": "Individual curves describe one buyer or seller. Market demand and supply add individual quantities horizontally at each common price, not the prices themselves.",
+          "deliveredText": "Individual curves describe one buyer or seller. Market demand and supply add individual quantities horizontally at each common price, not the prices themselves. At the common price 4 marked by the horizontal guide, buyer A wants 2 units and buyer B wants 3, so the A+B curve shows 5. Repeating horizontal addition at other prices constructs the whole market curve; adding the prices would not measure units demanded.",
+          "diagram": "market-demand-sum.svg",
+          "sha256": "3e197c17fb873dd45083765326f8e61c666c579a4924bccb068448a7fc8b7678"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.1.3",
+          "title": "Explain determinants of demand",
+          "source": "Demand can change with income, tastes, population, expectations and the prices of substitutes or complements. An income rise raises demand for a normal good but can reduce demand for an inferior good.",
+          "deliveredText": "Demand can change with income, tastes, population, expectations and the prices of substitutes or complements. An income rise raises demand for a normal good but can reduce demand for an inferior good. For example, higher income can shift demand for a normal good right, as in the top-left D-up panel, while reducing demand for an inferior alternative, as in D-down. Compare purchases at an unchanged own price; these income effects are not movements along the original curve.",
+          "diagram": "2-4-interaction-of-demand-and-supply.png",
+          "sha256": "279004836db1f096a622486645c039c094e3360a15ef56ecca4e7a91427ab3e5"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.1.4",
+          "title": "Explain determinants of supply",
+          "source": "Supply can change with input costs, technology, productivity, taxes, subsidies, the number of firms and production conditions. Lower unit costs generally allow more output at each price.",
+          "deliveredText": "Supply can change with input costs, technology, productivity, taxes, subsidies, the number of firms and production conditions. Lower unit costs generally allow more output at each price. A more efficient bakery oven can shift supply right, as in the bottom-left S-up panel, because more bread can be offered at each price. Higher energy costs can shift it left, as in S-down, even if customers' preferences have not changed.",
+          "diagram": "2-4-interaction-of-demand-and-supply.png",
+          "sha256": "ffd491ea1953e4eff106a405745d06e0ba0bc8de341ef4fc16ace5a850701386"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.1.5",
+          "title": "Interpret demand shifts",
+          "source": "A non-price demand determinant shifts the demand curve. A rise in the price of a substitute may shift demand right; a rise in the price of a complement may shift it left, other things equal.",
+          "deliveredText": "A non-price demand determinant shifts the demand curve. A rise in the price of a substitute may shift demand right; a rise in the price of a complement may shift it left, other things equal. In the top-left D-up panel, D moves right to D′ while S stays fixed. The top-right D-down panel moves demand left instead. These are whole-curve changes; neither is caused merely by moving to a new price on the old D curve.",
+          "diagram": "2-4-interaction-of-demand-and-supply.png",
+          "sha256": "d3cfd83de1d5fdd4a763870a9b0f46f9016bd276fab6ba8ec59c5cacf75a7510"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.1.6",
+          "title": "Interpret supply shifts",
+          "source": "A non-price supply determinant shifts the supply curve. A cost increase normally shifts supply left; an improvement in productive technology normally shifts it right, other things equal.",
+          "deliveredText": "A non-price supply determinant shifts the supply curve. A cost increase normally shifts supply left; an improvement in productive technology normally shifts it right, other things equal. The bottom-left S-up panel moves S right to S′, illustrating increased supply; the bottom-right S-down panel moves it left. Demand stays fixed in both panels, so the changed production conditions are not being mistaken for a change in buyers' preferences.",
+          "diagram": "2-4-interaction-of-demand-and-supply.png",
+          "sha256": "17c84cfd0e8461f88135a4d418971da4a1f6b3ce2b3afadf91e0b6c04181cf48"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.1.7",
+          "title": "Distinguish shifts from movements",
+          "source": "Changing a good's own price causes movement along its existing demand or supply curve. A curve shift means a different quantity is wanted or offered at the same price; it is not the same event as a movement along a curve.",
+          "deliveredText": "Changing a good's own price causes movement along its existing demand or supply curve. A curve shift means a different quantity is wanted or offered at the same price; it is not the same event as a movement along a curve. On the intersecting D/S diagram, choosing another point on the same turquoise D would describe a change in quantity demanded. A change in demand would require a different D curve, which this particular picture does not draw.",
+          "diagram": "2-1-demand-and-supply.png",
+          "sha256": "348e80d1e22e50463b89a3e407959ecef9ff7401d931d1afa710dfec485cdbe1"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.1.1",
+          "label": "Define effective demand"
+        },
+        {
+          "id": "ec9708-objective-2.1.2",
+          "label": "Aggregate individual quantities"
+        },
+        {
+          "id": "ec9708-objective-2.1.3",
+          "label": "Explain determinants of demand"
+        },
+        {
+          "id": "ec9708-objective-2.1.4",
+          "label": "Explain determinants of supply"
+        },
+        {
+          "id": "ec9708-objective-2.1.5",
+          "label": "Interpret demand shifts"
+        },
+        {
+          "id": "ec9708-objective-2.1.6",
+          "label": "Interpret supply shifts"
+        },
+        {
+          "id": "ec9708-objective-2.1.7",
+          "label": "Distinguish shifts from movements"
+        }
+      ],
+      "pillars": [
+        "REMEMBER",
+        "UNDERSTAND",
+        "APPLY",
+        "CALCULATE",
+        "COMPARE_EVALUATE",
+        "INTERPRET"
+      ],
+      "counts": {
+        "baseline": 7,
+        "mini1": 2,
+        "mini2": 2,
+        "immediate": 4,
+        "delayed": 4,
+        "labPractice": 4
+      },
+      "exactIdOverlap": 0,
+      "unassessedObjectives": [],
+      "questions": [
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-memory-1-v1",
+          "question": "What makes demand effective?",
+          "options": [
+            "Willingness and ability to pay",
+            "A wish regardless of income",
+            "A producer's planned output",
+            "A government's production target"
+          ],
+          "correct": "Willingness and ability to pay",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.1:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-memory-2-v1",
+          "question": "How is market demand obtained at a common price?",
+          "options": [
+            "Add individual quantities demanded",
+            "Add all individual prices",
+            "Average individual prices only",
+            "Subtract supply from each buyer's demand"
+          ],
+          "correct": "Add individual quantities demanded",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.1:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-memory-3-v1",
+          "question": "A change in a good's own price causes what on an unchanged demand curve?",
+          "options": [
+            "A movement along the curve",
+            "A shift of the whole curve",
+            "A change in consumer income",
+            "A change in the number of buyers"
+          ],
+          "correct": "A movement along the curve",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "conceptual-relationship",
+            "operation": "explain-relationship",
+            "knowledgeFamily": "2.1:conceptual-relationship",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-memory-4-v1",
+          "question": "Which is a non-price determinant of supply?",
+          "options": [
+            "Input costs",
+            "The product's own price alone",
+            "Buyers' incomes alone",
+            "Buyers' tastes alone"
+          ],
+          "correct": "Input costs",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.1:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-understanding-1-v1",
+          "question": "Household income rises and bicycles are normal goods. What is the demand effect, other things equal?",
+          "options": [
+            "Demand shifts right",
+            "Demand shifts left",
+            "Only movement down unchanged demand",
+            "Only movement up unchanged supply"
+          ],
+          "correct": "Demand shifts right",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.3",
+            "ec9708-objective-2.1.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-understanding-2-v1",
+          "question": "Component costs fall for bicycle producers. What is the supply effect, other things equal?",
+          "options": [
+            "Supply shifts right",
+            "Supply shifts left",
+            "Demand shifts right",
+            "Movement along unchanged supply only"
+          ],
+          "correct": "Supply shifts right",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.4",
+            "ec9708-objective-2.1.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.1-understanding-3-v1",
+          "question": "Bicycle price falls while all non-price demand determinants stay fixed. What happens?",
+          "options": [
+            "Quantity demanded rises along the curve",
+            "The demand curve shifts right",
+            "The demand curve shifts left",
+            "Consumer income necessarily rises"
+          ],
+          "correct": "Quantity demanded rises along the curve",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.1:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini1",
+          "id": "ec9708-2.1-lab-23-v1",
+          "question": "A firm's technology worsens, raising the resources needed per unit. What is the usual supply effect?",
+          "options": [
+            "A leftward supply shift",
+            "A rightward supply shift",
+            "A rightward demand shift",
+            "Only an own-price movement along supply"
+          ],
+          "correct": "A leftward supply shift",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.4",
+            "ec9708-objective-2.1.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini1",
+          "id": "ec9708-2.1-lab-24-v1",
+          "question": "At a common price, two consumers want and can buy 11 and 16 units. What is combined effective demand?",
+          "options": [
+            "27 units",
+            "13.5 units",
+            "5 units",
+            "32 units"
+          ],
+          "correct": "27 units",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [],
+            "subskill": "sum-or-difference",
+            "operation": "calculate",
+            "knowledgeFamily": "2.1:sum-or-difference",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.1",
+            "ec9708-objective-2.1.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini2",
+          "id": "ec9708-2.1-lab-25-v1",
+          "question": "Which event is an own-price movement rather than a demand shift?",
+          "options": [
+            "Buyers purchase less after the product's price rises, other things equal",
+            "Buyers purchase less at every price after tastes change",
+            "Buyers purchase more at every price after incomes rise",
+            "More consumers enter the market at unchanged prices"
+          ],
+          "correct": "Buyers purchase less after the product's price rises, other things equal",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "COMPARE_EVALUATE",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "compare",
+            "operation": "distinguish-alternatives",
+            "knowledgeFamily": "2.1:compare",
+            "comparisonSubskill": "compare",
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.3",
+            "ec9708-objective-2.1.5",
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini2",
+          "id": "ec9708-2.1-lab-26-v1",
+          "question": "A more expensive complement reduces a product's appeal. What is the likely demand effect?",
+          "options": [
+            "Demand shifts left",
+            "Demand shifts right",
+            "Supply shifts right by definition",
+            "Only movement along unchanged supply occurs"
+          ],
+          "correct": "Demand shifts left",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.3",
+            "ec9708-objective-2.1.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.1-verification-1-v1",
+          "question": "At $8, three firms supply 10, 15 and 25 units. What is market quantity supplied?",
+          "options": [
+            "50 units",
+            "25 units",
+            "16.67 units",
+            "40 units"
+          ],
+          "correct": "50 units",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [],
+            "subskill": "sum-or-difference",
+            "operation": "calculate",
+            "knowledgeFamily": "2.1:sum-or-difference",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.1-verification-2-v1",
+          "question": "A successful advertising campaign changes tastes toward a good. What occurs, other things equal?",
+          "options": [
+            "Demand shifts right",
+            "Only quantity demanded changes along old demand",
+            "Supply shifts left by definition",
+            "Demand shifts left"
+          ],
+          "correct": "Demand shifts right",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.3",
+            "ec9708-objective-2.1.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.1-verification-3-v1",
+          "question": "A new machine lowers production cost per unit. What happens to supply?",
+          "options": [
+            "More is supplied at each price",
+            "Less is supplied at each price",
+            "Only movement along unchanged demand occurs",
+            "Consumer willingness to pay must fall"
+          ],
+          "correct": "More is supplied at each price",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.4",
+            "ec9708-objective-2.1.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.1-verification-4-v1",
+          "question": "The figure shows S0 moving to S1. Which event could explain it?",
+          "options": [
+            "Lower unit production costs",
+            "Higher unit production costs",
+            "A rise in the good's own price alone",
+            "A fall in buyers' incomes alone"
+          ],
+          "correct": "Lower unit production costs",
+          "diagram": {
+            "kind": "market",
+            "variant": "supply-shift",
+            "label": "Supply shifts right from S0 to S1; demand remains D"
+          },
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND",
+              "INTERPRET"
+            ],
+            "subskill": "diagram-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.4",
+            "ec9708-objective-2.1.6",
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.1-verification-5-v1",
+          "question": "Demand for an inferior good responds to higher income in what way, other things equal?",
+          "options": [
+            "It shifts left",
+            "It must shift right",
+            "It changes only through the good's own price",
+            "It becomes identical to supply"
+          ],
+          "correct": "It shifts left",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.1-verification-6-v1",
+          "question": "What distinguishes a curve shift from a movement along demand?",
+          "options": [
+            "A shift changes quantity wanted at a given price",
+            "A shift can only be caused by own-price changes",
+            "A movement requires a change in preferences",
+            "A movement changes every point on the curve"
+          ],
+          "correct": "A shift changes quantity wanted at a given price",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "COMPARE_EVALUATE",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "compare",
+            "operation": "distinguish-alternatives",
+            "knowledgeFamily": "2.1:compare",
+            "comparisonSubskill": "compare",
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.5",
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.1-verification-7-v1",
+          "question": "The number of suppliers in a market falls. What is the likely effect at each price?",
+          "options": [
+            "A lower market quantity supplied",
+            "A higher market quantity supplied",
+            "A higher market quantity demanded by definition",
+            "An unchanged supply curve by definition"
+          ],
+          "correct": "A lower market quantity supplied",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.2",
+            "ec9708-objective-2.1.4",
+            "ec9708-objective-2.1.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.1-verification-8-v1",
+          "question": "A product's price rises with all other supply determinants fixed. What is this?",
+          "options": [
+            "Movement up its existing supply curve",
+            "A rightward shift of its supply curve",
+            "A leftward shift of its supply curve",
+            "A change in production technology"
+          ],
+          "correct": "Movement up its existing supply curve",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.1:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.1-lab-1-v1",
+          "question": "At $5, two buyers demand 12 and 18 units. What is their total demand at $5?",
+          "options": [
+            "30 units",
+            "15 units",
+            "6 units",
+            "60 units"
+          ],
+          "correct": "30 units",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [],
+            "subskill": "sum-or-difference",
+            "operation": "calculate",
+            "knowledgeFamily": "2.1:sum-or-difference",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.1-lab-2-v1",
+          "question": "Which event shifts demand for normal restaurant meals left, other things equal?",
+          "options": [
+            "A fall in consumer incomes",
+            "A fall in the meals' own price",
+            "A fall in restaurants' wage costs",
+            "An improvement in kitchen technology"
+          ],
+          "correct": "A fall in consumer incomes",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.3",
+            "ec9708-objective-2.1.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.1-lab-3-v1",
+          "question": "Which event shifts supply of bread left?",
+          "options": [
+            "Higher flour costs",
+            "Lower bakery energy costs",
+            "More productive ovens",
+            "An increase in the number of bakeries"
+          ],
+          "correct": "Higher flour costs",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.1:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.4",
+            "ec9708-objective-2.1.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.1-lab-4-v1",
+          "question": "In the figure, what does D0 to D1 represent?",
+          "options": [
+            "More demand at each given price",
+            "More supply at each given price",
+            "Only an own-price movement along D0",
+            "Less demand at each given price"
+          ],
+          "correct": "More demand at each given price",
+          "diagram": {
+            "kind": "market",
+            "variant": "demand-shift",
+            "label": "Demand shifts right from D0 to D1; supply remains S"
+          },
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-shift-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.1.5",
+            "ec9708-objective-2.1.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        }
+      ]
+    },
+    {
+      "id": "2.4",
+      "title": "Market equilibrium",
+      "suitability": "Existing whole-topic passages; suitability and workload require owner review",
+      "methods": [
+        {
+          "methodId": "active-recall",
+          "contentSetId": "private-integrated-v2-local-candidate-2.4-active-recall",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "feynman",
+          "contentSetId": "private-integrated-v2-local-candidate-2.4-feynman",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "one-sentence",
+          "contentSetId": "private-integrated-v2-local-candidate-2.4-one-sentence",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "divide-steps",
+          "contentSetId": "private-integrated-v2-local-candidate-2.4-divide-steps",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "capture-create",
+          "contentSetId": "private-integrated-v2-local-candidate-2.4-capture-create",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        }
+      ],
+      "referenceSteps": [
+        "Locate the initial intersection",
+        "Identify the changed determinant",
+        "Shift the appropriate curve",
+        "Find the new intersection",
+        "Explain price adjustment and linked effects"
+      ],
+      "passages": [
+        {
+          "objectiveId": "ec9708-objective-2.4.1",
+          "title": "Explain equilibrium and disequilibrium",
+          "source": "Market equilibrium occurs where quantity demanded equals quantity supplied at a price. Below that price, excess demand creates upward pressure; above it, excess supply creates downward pressure, assuming prices can adjust.",
+          "deliveredText": "Market equilibrium occurs where quantity demanded equals quantity supplied at a price. Below that price, excess demand creates upward pressure; above it, excess supply creates downward pressure, assuming prices can adjust. E in the D/S diagram is the meeting point, with Pe and Qe shown by dashed guides. To reason about disequilibrium, compare the quantities on D and S at the same price above or below Pe; the picture itself marks only the equilibrium guides.",
+          "diagram": "2-1-demand-and-supply.png",
+          "sha256": "746ec036b5cfe22dd56a5f28c7c136047dd167e29d3664ef8444525d07ed4169"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.4.2",
+          "title": "Explain adjustment after demand and supply changes",
+          "source": "With other things equal and ordinary slopes, higher demand raises equilibrium price and quantity; higher supply lowers price and raises quantity. Simultaneous shifts may leave one outcome ambiguous unless their relative sizes are known.",
+          "deliveredText": "With other things equal and ordinary slopes, higher demand raises equilibrium price and quantity; higher supply lowers price and raises quantity. Simultaneous shifts may leave one outcome ambiguous unless their relative sizes are known. Read the four panels with the other curve held fixed: D-up raises both P and Q, D-down lowers both, S-up lowers P while raising Q, and S-down raises P while lowering Q. The panels show separate shifts, not a prediction of both outcomes when two curves move together.",
+          "diagram": "2-4-interaction-of-demand-and-supply.png",
+          "sha256": "f478bc4d2142281290a74678e78479aa7528a64ea9a8fd18ac143ed4c3023e92"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.4.3",
+          "title": "Distinguish linked markets",
+          "source": "Joint demand concerns complements used together; alternative demand concerns substitutes. Derived demand arises because an input helps produce another product. Joint supply occurs when producing one product also yields another, such as beef and hides.",
+          "deliveredText": "Joint demand concerns complements used together; alternative demand concerns substitutes. Derived demand arises because an input helps produce another product. Joint supply occurs when producing one product also yields another, such as beef and hides. The car-fuel connection represents joint demand, while tea or coffee illustrates alternative demand. The Bread -> Bakers arrow shows derived input demand. The branch from cattle to beef and hides shows joint supply. These links require different explanations rather than the same demand story for every pair.",
+          "diagram": "linked-markets.svg",
+          "sha256": "b988570382f6a92f395398182fe463d651dcceaeee6c842571ba7df4976887f2"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.4.4",
+          "title": "Explain the functions of prices",
+          "source": "Prices ration scarce output, signal relative scarcity and preferences, and create incentives for changes in production and consumption. A signal is not a guarantee of a quick response: capacity and adjustment time still matter.",
+          "deliveredText": "Prices ration scarce output, signal relative scarcity and preferences, and create incentives for changes in production and consumption. A signal is not a guarantee of a quick response: capacity and adjustment time still matter. At Pe in the diagram, buyers and sellers agree on quantity Qe. Reasoning about a higher price on the same D and S curves shows how fewer purchases and more offered output can be encouraged. Purchasing power still affects access, so price rationing is not equal allocation.",
+          "diagram": "2-1-demand-and-supply.png",
+          "sha256": "035a0ba8001c0d7ed98689ec9e62fac83389683c88a26eb3c1372aa4d951111f"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.4.1",
+          "label": "Explain equilibrium and disequilibrium"
+        },
+        {
+          "id": "ec9708-objective-2.4.2",
+          "label": "Explain adjustment after demand and supply changes"
+        },
+        {
+          "id": "ec9708-objective-2.4.3",
+          "label": "Distinguish linked markets"
+        },
+        {
+          "id": "ec9708-objective-2.4.4",
+          "label": "Explain the functions of prices"
+        }
+      ],
+      "pillars": [
+        "REMEMBER",
+        "UNDERSTAND",
+        "APPLY",
+        "CALCULATE",
+        "INTERPRET"
+      ],
+      "counts": {
+        "baseline": 7,
+        "mini1": 2,
+        "mini2": 2,
+        "immediate": 4,
+        "delayed": 4,
+        "labPractice": 4
+      },
+      "exactIdOverlap": 0,
+      "unassessedObjectives": [],
+      "questions": [
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-memory-1-v1",
+          "question": "When is a market in equilibrium?",
+          "options": [
+            "Quantity demanded equals quantity supplied",
+            "Price equals zero",
+            "Every buyer wants unlimited units",
+            "Every firm has identical costs"
+          ],
+          "correct": "Quantity demanded equals quantity supplied",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.4:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-memory-2-v1",
+          "question": "What is excess demand?",
+          "options": [
+            "Quantity demanded exceeds quantity supplied at the price",
+            "Quantity supplied exceeds quantity demanded at the price",
+            "Demand equals supply at every possible price",
+            "Output exceeds every producer's capacity"
+          ],
+          "correct": "Quantity demanded exceeds quantity supplied at the price",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.4:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-memory-3-v1",
+          "question": "Demand for timber used to make furniture is what type of demand?",
+          "options": [
+            "Derived demand",
+            "Joint supply",
+            "Demand for a substitute by definition",
+            "Perfectly inelastic demand by definition"
+          ],
+          "correct": "Derived demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.4:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-memory-4-v1",
+          "question": "Which relationship describes complementary goods used together?",
+          "options": [
+            "Joint demand",
+            "Alternative demand",
+            "Joint supply",
+            "Derived supply"
+          ],
+          "correct": "Joint demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.4:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-understanding-1-v1",
+          "question": "Demand rises with supply unchanged and upward sloping. What happens at equilibrium?",
+          "options": [
+            "Price and quantity both rise",
+            "Price falls and quantity rises",
+            "Price rises and quantity falls",
+            "Price and quantity both fall"
+          ],
+          "correct": "Price and quantity both rise",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-understanding-2-v1",
+          "question": "A price above equilibrium creates which pressure, other things equal?",
+          "options": [
+            "Unsold supply encourages a price reduction",
+            "Unmet demand encourages a price increase",
+            "All trading necessarily stops permanently",
+            "Quantity demanded must exceed quantity supplied"
+          ],
+          "correct": "Unsold supply encourages a price reduction",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.4-understanding-3-v1",
+          "question": "How does a higher price ration a scarce product in a market?",
+          "options": [
+            "It reduces the quantity buyers are willing and able to purchase",
+            "It gives every buyer an equal physical ration",
+            "It removes all differences in purchasing power",
+            "It guarantees more resources immediately exist"
+          ],
+          "correct": "It reduces the quantity buyers are willing and able to purchase",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "causal-mechanism",
+            "operation": "explain-cause",
+            "knowledgeFamily": "2.4:causal-mechanism",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini1",
+          "id": "ec9708-2.4-lab-23-v1",
+          "question": "At a price, quantity demanded is 55 and quantity supplied is 35. What exists?",
+          "options": [
+            "A shortage of 20 units",
+            "A surplus of 20 units",
+            "A shortage of 90 units",
+            "Equilibrium at 55 units"
+          ],
+          "correct": "A shortage of 20 units",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [],
+            "subskill": "sum-or-difference",
+            "operation": "calculate",
+            "knowledgeFamily": "2.4:sum-or-difference",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini1",
+          "id": "ec9708-2.4-lab-24-v1",
+          "question": "What normally happens if supply rises and demand remains unchanged?",
+          "options": [
+            "The equilibrium price falls while quantity rises",
+            "The equilibrium price rises while quantity falls",
+            "Both equilibrium price and quantity fall",
+            "Both equilibrium price and quantity rise"
+          ],
+          "correct": "The equilibrium price falls while quantity rises",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini2",
+          "id": "ec9708-2.4-lab-25-v1",
+          "question": "More demand for steelmaking increases demand for iron ore. Which link is involved?",
+          "options": [
+            "Derived demand",
+            "Joint supply of steel and ore",
+            "Alternative demand for ore and steel",
+            "Demand independent of steel output"
+          ],
+          "correct": "Derived demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.4:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini2",
+          "id": "ec9708-2.4-lab-26-v1",
+          "question": "What can a rising market price encourage a producer to do?",
+          "options": [
+            "Consider expanding supply in response to the incentive",
+            "Assume all extra production is immediately costless",
+            "Ignore every change in consumer demand",
+            "Treat profit as guaranteed regardless of costs"
+          ],
+          "correct": "Consider expanding supply in response to the incentive",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.4-verification-1-v1",
+          "question": "At $9, quantity supplied is 75 and quantity demanded is 55. What exists?",
+          "options": [
+            "A surplus of 20 units",
+            "A shortage of 20 units",
+            "Equilibrium at 130 units",
+            "A shortage of 130 units"
+          ],
+          "correct": "A surplus of 20 units",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [],
+            "subskill": "sum-or-difference",
+            "operation": "calculate",
+            "knowledgeFamily": "2.4:sum-or-difference",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.4-verification-2-v1",
+          "question": "In the figure, what does a rightward supply shift do to equilibrium?",
+          "options": [
+            "Lowers price and raises quantity",
+            "Raises price and lowers quantity",
+            "Raises both price and quantity",
+            "Lowers both price and quantity"
+          ],
+          "correct": "Lowers price and raises quantity",
+          "diagram": {
+            "kind": "market",
+            "variant": "supply-shift",
+            "label": "Unchanged downward demand and a rightward supply shift"
+          },
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-shift-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.4-verification-3-v1",
+          "question": "A fall in demand occurs with supply unchanged. What happens under ordinary slopes?",
+          "options": [
+            "Equilibrium price and quantity fall",
+            "Equilibrium price and quantity rise",
+            "Price rises while quantity falls",
+            "Price falls while quantity rises"
+          ],
+          "correct": "Equilibrium price and quantity fall",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.4-verification-4-v1",
+          "question": "Coffee and tea compete as alternative drinks. What relationship is illustrated?",
+          "options": [
+            "Alternative demand",
+            "Joint demand",
+            "Joint supply",
+            "Derived demand for an input"
+          ],
+          "correct": "Alternative demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.4:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.4-verification-5-v1",
+          "question": "Construction expands and demand for bricks rises. Which relationship is central?",
+          "options": [
+            "Derived demand",
+            "Joint supply",
+            "Demand for substitutes",
+            "Demand unrelated to final output"
+          ],
+          "correct": "Derived demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.4:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.4-verification-6-v1",
+          "question": "Demand rises and supply falls simultaneously. Which outcome is certain with ordinary slopes?",
+          "options": [
+            "Equilibrium price rises",
+            "Equilibrium quantity rises",
+            "Equilibrium quantity falls",
+            "Equilibrium quantity stays fixed"
+          ],
+          "correct": "Equilibrium price rises",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.4-verification-7-v1",
+          "question": "A higher price encourages entry into a market. Which price function is illustrated?",
+          "options": [
+            "Incentivising production",
+            "Guaranteeing equal income",
+            "Removing resource scarcity",
+            "Fixing all future output levels"
+          ],
+          "correct": "Incentivising production",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.4:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.4-verification-8-v1",
+          "question": "Why need a shortage not persist when prices can adjust?",
+          "options": [
+            "A rising price can reduce demand and increase supply quantities",
+            "A shortage means supply exceeds demand",
+            "A rising price necessarily shifts demand right",
+            "A shortage removes every producer's capacity constraint"
+          ],
+          "correct": "A rising price can reduce demand and increase supply quantities",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "causal-mechanism",
+            "operation": "explain-cause",
+            "knowledgeFamily": "2.4:causal-mechanism",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1",
+            "ec9708-objective-2.4.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.4-lab-1-v1",
+          "question": "At a price of $4, demand is 90 and supply is 60. What exists?",
+          "options": [
+            "A shortage of 30 units",
+            "A surplus of 30 units",
+            "Equilibrium at 150 units",
+            "A shortage of 150 units"
+          ],
+          "correct": "A shortage of 30 units",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [],
+            "subskill": "sum-or-difference",
+            "operation": "calculate",
+            "knowledgeFamily": "2.4:sum-or-difference",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.1"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.4-lab-2-v1",
+          "question": "In the figure, what is the effect of D0 shifting to D1?",
+          "options": [
+            "A higher equilibrium price and quantity",
+            "A lower equilibrium price and higher quantity",
+            "A higher equilibrium price and lower quantity",
+            "A lower equilibrium price and quantity"
+          ],
+          "correct": "A higher equilibrium price and quantity",
+          "diagram": {
+            "kind": "market",
+            "variant": "demand-shift",
+            "label": "An unchanged upward supply curve and a rightward demand shift"
+          },
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "graph-shift-reading",
+            "operation": "read-economic-diagram",
+            "knowledgeFamily": "economic-diagram-relations",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.4-lab-3-v1",
+          "question": "Supply increases while demand is unchanged and downward sloping. What is the outcome?",
+          "options": [
+            "Price falls and quantity rises",
+            "Price rises and quantity falls",
+            "Price and quantity both rise",
+            "Price and quantity both fall"
+          ],
+          "correct": "Price falls and quantity rises",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.4:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.2"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.4-lab-4-v1",
+          "question": "A fall in demand for cars reduces demand for car-assembly labour. What link is illustrated?",
+          "options": [
+            "Derived demand",
+            "Joint supply",
+            "Alternative demand for labour and cars",
+            "A fixed equilibrium at every wage"
+          ],
+          "correct": "Derived demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "concept-membership",
+            "operation": "classify-concept",
+            "knowledgeFamily": "2.4:concept-membership",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.4.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Price elasticity of demand (PED)",
+      "suitability": "PED-only subset; broader composite objective coverage is partial",
+      "methods": [
+        {
+          "methodId": "active-recall",
+          "contentSetId": "private-integrated-v2-local-candidate-2.2-active-recall",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "feynman",
+          "contentSetId": "private-integrated-v2-local-candidate-2.2-feynman",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "one-sentence",
+          "contentSetId": "private-integrated-v2-local-candidate-2.2-one-sentence",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "divide-steps",
+          "contentSetId": "private-integrated-v2-local-candidate-2.2-divide-steps",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        },
+        {
+          "methodId": "capture-create",
+          "contentSetId": "private-integrated-v2-local-candidate-2.2-capture-create",
+          "version": "integrated-v2-local-candidate",
+          "sourceVersion": "2026-v2-pilot-1",
+          "limitation": "Task suitability, not established personal method effectiveness; research forms await academic approval."
+        }
+      ],
+      "referenceSteps": [
+        "Choose the relevant elasticity",
+        "Calculate percentage changes consistently",
+        "Divide quantity change by its cause",
+        "Interpret sign and magnitude",
+        "Apply the result with its limitations"
+      ],
+      "passages": [
+        {
+          "objectiveId": "ec9708-objective-2.2.1",
+          "title": "Own-price responsiveness",
+          "source": "PED measures the percentage response of quantity demanded to a percentage change in the good's own price. YED measures the response to income; XED measures the response to another good's price.",
+          "deliveredText": "PED measures the percentage response of quantity demanded to a percentage change in the good's own price.",
+          "diagram": null,
+          "sha256": "3f8ff41b891498ad290da326a0cc604ebb6bdcc1dcff0578fb46a80dfcc2f45e"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.2",
+          "title": "Calculate elasticity with consistent percentage bases",
+          "source": "Calculate each elasticity as percentage change in quantity demanded divided by the relevant percentage change in price or income. Use the stated percentage changes; if levels are given, this pilot uses initial values as the percentage base unless otherwise stated.",
+          "deliveredText": "Calculate each elasticity as percentage change in quantity demanded divided by the relevant percentage change in price or income. Use the stated percentage changes; if levels are given, this pilot uses initial values as the percentage base unless otherwise stated. The diagram marks A at price 10 and quantity 100 and B at price 11 and quantity 80. Using initial values, the changes are +10% and -20%, giving PED = -20/10 = -2. Retain the sign before interpreting the magnitude, and do not mix initial and midpoint bases.",
+          "diagram": "ped-expenditure.svg",
+          "sha256": "ce56ba14fd612f468c2a4ba971fdfc5ba1e984ee25960f4862ccad007d226810"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.3",
+          "title": "Interpret elasticity signs and magnitudes",
+          "source": "PED is normally negative; its absolute size measures price responsiveness. Positive YED identifies a normal good and negative YED an inferior good. Positive XED indicates substitutes and negative XED complements; size shows responsiveness, other things equal.",
+          "deliveredText": "PED is normally negative; its absolute size measures price responsiveness.",
+          "diagram": null,
+          "sha256": "2d47b949a2624753b4f4bbe2d5d33df11af9521e6bda40f2cda91fbeb53b147e"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.4",
+          "title": "Classify responsiveness",
+          "source": "An absolute elasticity above one is elastic, below one inelastic and equal to one unit elastic. Zero is perfectly inelastic. Perfectly elastic demand is horizontal at a given price; perfect inelasticity is vertical.",
+          "deliveredText": "An absolute elasticity above one is elastic, below one inelastic and equal to one unit elastic. Zero is perfectly inelastic. Perfectly elastic demand is horizontal at a given price; perfect inelasticity is vertical. On the illustrated straight demand line, point A has |PED| = 4, B has 1 and C has 0.25. These are point coefficients at different starting price-quantity ratios, not classifications based only on how steep the line looks. The perfectly elastic and perfectly inelastic limits are not drawn here.",
+          "diagram": "ped-along-demand.svg",
+          "sha256": "efb352fd98555ddd57a1aba8df9ad67a74d6e80828aaf2fdb20b9112645e78c0"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.5",
+          "title": "Distinguish slope from elasticity",
+          "source": "A straight downward demand line has constant slope but changing PED: the upper section is elastic, its midpoint unit elastic and the lower section inelastic. Slope and elasticity are different measurements.",
+          "deliveredText": "A straight downward demand line has constant slope but changing PED: the upper section is elastic, its midpoint unit elastic and the lower section inelastic. Slope and elasticity are different measurements. For the illustrative line Q = 100 - P, A is P = 80, Q = 20 and C is P = 20, Q = 80. Their point |PED| values are 4 and 0.25, with B at the midpoint equal to 1. The line's slope has not changed; the price-to-quantity ratio has.",
+          "diagram": "ped-along-demand.svg",
+          "sha256": "55fd0623a9e1d3b29bcf95ec82781b93626a79983b2cdd7f81608760e7c293af"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.6",
+          "title": "Explain determinants of elasticity",
+          "source": "PED depends on substitute availability, necessity, budget share and adjustment time. YED depends on whether a product is a necessity, luxury or inferior alternative. XED depends on the closeness of substitutes or strength of complementarity.",
+          "deliveredText": "PED depends on substitute availability, necessity, budget share and adjustment time.",
+          "diagram": null,
+          "sha256": "2d253f8d4600beeed9d055de1b33d84ea0944cb23e02c2a334c4fc22af8f24c0"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.7",
+          "title": "Relate PED to expenditure",
+          "source": "Total expenditure equals price times quantity. For a price rise along demand, expenditure falls when demand is price elastic, rises when inelastic and is locally unchanged at unit elasticity. Use actual price and quantity for finite changes.",
+          "deliveredText": "Total expenditure equals price times quantity. For a price rise along demand, expenditure falls when demand is price elastic, rises when inelastic and is locally unchanged at unit elasticity. Use actual price and quantity for finite changes. The outlined rectangles represent expenditure: A covers 10 x 100 = 1,000, whereas B covers 11 x 80 = 880. The smaller quantity outweighs the higher unit price in this finite-change example. A locally unit-elastic point does not guarantee identical expenditure over a large change.",
+          "diagram": "ped-expenditure.svg",
+          "sha256": "aa753d05cba29fe5b77d117bde4211f62bf7ce922f3302160910a8f2b15055da"
+        },
+        {
+          "objectiveId": "ec9708-objective-2.2.8",
+          "title": "Apply elasticity estimates with limitations",
+          "source": "Businesses use PED when considering pricing, YED when forecasting income-related sales and XED when assessing related markets. Estimates depend on context and time; they do not guarantee future demand.",
+          "deliveredText": "Estimates depend on context and time; they do not guarantee future demand.",
+          "diagram": null,
+          "sha256": "e307151110e0ed6df31f72d53c2815fb3ec07f7c151ab128db6fd7462639d655"
+        }
+      ],
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.2.1",
+          "label": "Define PED, YED and XED"
+        },
+        {
+          "id": "ec9708-objective-2.2.2",
+          "label": "Calculate elasticity with consistent percentage bases"
+        },
+        {
+          "id": "ec9708-objective-2.2.3",
+          "label": "Interpret elasticity signs and magnitudes"
+        },
+        {
+          "id": "ec9708-objective-2.2.4",
+          "label": "Classify responsiveness"
+        },
+        {
+          "id": "ec9708-objective-2.2.5",
+          "label": "Distinguish slope from elasticity"
+        },
+        {
+          "id": "ec9708-objective-2.2.6",
+          "label": "Explain determinants of elasticity"
+        },
+        {
+          "id": "ec9708-objective-2.2.7",
+          "label": "Relate PED to expenditure"
+        },
+        {
+          "id": "ec9708-objective-2.2.8",
+          "label": "Apply elasticity estimates with limitations"
+        }
+      ],
+      "pillars": [
+        "REMEMBER",
+        "CALCULATE",
+        "COMPARE_EVALUATE",
+        "UNDERSTAND",
+        "INTERPRET",
+        "APPLY"
+      ],
+      "counts": {
+        "baseline": 6,
+        "mini1": 2,
+        "mini2": 2,
+        "immediate": 4,
+        "delayed": 4,
+        "labPractice": 4
+      },
+      "exactIdOverlap": 0,
+      "unassessedObjectives": [],
+      "questions": [
+        {
+          "role": "baseline",
+          "id": "ec9708-2.2-memory-3-v1",
+          "question": "Demand with absolute PED below one is described as what?",
+          "options": [
+            "Price inelastic",
+            "Price elastic",
+            "Unit price elastic",
+            "Perfectly price elastic"
+          ],
+          "correct": "Price inelastic",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.2:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.2-understanding-1-v1",
+          "question": "Price rises 10% and quantity demanded falls 20%. What is PED?",
+          "options": [
+            "−2",
+            "−0.5",
+            "+2",
+            "+0.5"
+          ],
+          "correct": "−2",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.2",
+            "ec9708-objective-2.2.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.2-understanding-3-v1",
+          "question": "A straight downward-sloping demand line has what property?",
+          "options": [
+            "Constant slope but varying elasticity",
+            "Constant elasticity at every point",
+            "Zero elasticity at every point",
+            "Infinite elasticity at every point"
+          ],
+          "correct": "Constant slope but varying elasticity",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "COMPARE_EVALUATE",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "compare",
+            "operation": "distinguish-alternatives",
+            "knowledgeFamily": "2.2:compare",
+            "comparisonSubskill": "compare",
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.2-lab-3-v1",
+          "question": "Which condition normally makes demand more price elastic?",
+          "options": [
+            "More close substitutes are available",
+            "The good becomes harder to substitute",
+            "Consumers have less time to adjust",
+            "The purchase takes a smaller budget share"
+          ],
+          "correct": "More close substitutes are available",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "causal-mechanism",
+            "operation": "explain-cause",
+            "knowledgeFamily": "2.2:causal-mechanism",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.2-lab-5-v1",
+          "question": "Which describes perfectly price-inelastic demand?",
+          "options": [
+            "Quantity demanded stays fixed when price changes",
+            "Price stays fixed for any quantity demanded",
+            "Quantity changes by the same percentage as price",
+            "Quantity changes more proportionately than price"
+          ],
+          "correct": "Quantity demanded stays fixed when price changes",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.2:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "baseline",
+          "id": "ec9708-2.2-lab-11-v1",
+          "question": "Own price rises 4% and demand quantity falls 6%. What is PED?",
+          "options": [
+            "−1.5",
+            "+1.5",
+            "−0.67",
+            "+0.67"
+          ],
+          "correct": "−1.5",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.1",
+            "ec9708-objective-2.2.2",
+            "ec9708-objective-2.2.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini1",
+          "id": "ec9708-2.2-lab-23-v1",
+          "question": "Demand quantity falls 15% after own price rises 5%. What is PED?",
+          "options": [
+            "−3",
+            "+3",
+            "−0.33",
+            "+0.33"
+          ],
+          "correct": "−3",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.2",
+            "ec9708-objective-2.2.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini1",
+          "id": "ec9708-2.2-lab-26-v1",
+          "question": "Price rises from $6 to $8 while sales fall from 100 to 60. What is the expenditure change?",
+          "options": [
+            "From $600 to $480",
+            "From $600 to $800",
+            "From $600 to $360",
+            "From $600 to $600"
+          ],
+          "correct": "From $600 to $480",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "price-times-quantity",
+            "operation": "calculate",
+            "knowledgeFamily": "2.2:price-times-quantity",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null,
+            "evidenceScope": "limited-question",
+            "evidenceLimitations": [
+              "Expenditure arithmetic only: computing price times quantity does not establish the relationship between PED and expenditure direction."
+            ]
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini2",
+          "id": "ec9708-2.2-lab-14-v1",
+          "question": "Which PED magnitude indicates the larger percentage response?",
+          "options": [
+            "2.4",
+            "0.8",
+            "0.3",
+            "0"
+          ],
+          "correct": "2.4",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "INTERPRET",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "coefficient-or-value-meaning",
+            "operation": "interpret-quantity",
+            "knowledgeFamily": "2.2:coefficient-or-value-meaning",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.3",
+            "ec9708-objective-2.2.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "mini2",
+          "id": "ec9708-2.2-lab-19-v1",
+          "question": "Price is $8 with 75 sales, then $10 with 50 sales. What happens to expenditure?",
+          "options": [
+            "It falls from $600 to $500",
+            "It rises from $600 to $750",
+            "It remains at $600",
+            "It rises from $500 to $600"
+          ],
+          "correct": "It falls from $600 to $500",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "price-times-quantity",
+            "operation": "calculate",
+            "knowledgeFamily": "2.2:price-times-quantity",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null,
+            "evidenceScope": "limited-question",
+            "evidenceLimitations": [
+              "Expenditure arithmetic only: computing price times quantity does not establish the relationship between PED and expenditure direction."
+            ]
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.2-verification-1-v1",
+          "question": "Price falls 6% and quantity demanded rises 9%. What is PED?",
+          "options": [
+            "−1.5",
+            "+1.5",
+            "−0.67",
+            "+0.67"
+          ],
+          "correct": "−1.5",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.2",
+            "ec9708-objective-2.2.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.2-verification-4-v1",
+          "question": "Which demand curve is perfectly elastic?",
+          "options": [
+            "A horizontal line at a given price",
+            "A vertical line at a given quantity",
+            "Every straight downward-sloping line",
+            "Every curved downward-sloping line"
+          ],
+          "correct": "A horizontal line at a given price",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "REMEMBER",
+            "secondary": [],
+            "subskill": "concept-retrieval",
+            "operation": "retrieve",
+            "knowledgeFamily": "2.2:concept-retrieval",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.4"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.2-verification-7-v1",
+          "question": "Price falls from $15 to $12 and sales rise from 40 to 60. What happens to expenditure?",
+          "options": [
+            "It rises from $600 to $720",
+            "It falls from $600 to $480",
+            "It remains at $600",
+            "It rises from $600 to $900"
+          ],
+          "correct": "It rises from $600 to $720",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "price-times-quantity",
+            "operation": "calculate",
+            "knowledgeFamily": "2.2:price-times-quantity",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null,
+            "evidenceScope": "limited-question",
+            "evidenceLimitations": [
+              "Expenditure arithmetic only: computing price times quantity does not establish the relationship between PED and expenditure direction."
+            ]
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "immediate",
+          "id": "ec9708-2.2-verification-8-v1",
+          "question": "A firm has a PED estimate from another country and year. Which judgement is most justified?",
+          "options": [
+            "Check local conditions before applying the estimate",
+            "The estimate guarantees the same revenue change",
+            "PED cannot vary between products or time periods",
+            "The estimate establishes the firm's YED as well"
+          ],
+          "correct": "Check local conditions before applying the estimate",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "COMPARE_EVALUATE",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "evaluate",
+            "operation": "judge-claim-limits",
+            "knowledgeFamily": "2.2:evaluate",
+            "comparisonSubskill": "evaluate",
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.6",
+            "ec9708-objective-2.2.8"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.2-verification-9-v1",
+          "question": "Price rises 3% and quantity demanded falls 9%. What is PED?",
+          "options": [
+            "−3",
+            "−0.33",
+            "+3",
+            "+0.33"
+          ],
+          "correct": "−3",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "percentage-change-ratio",
+            "operation": "calculate",
+            "knowledgeFamily": "elasticity-percentage-ratios",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.2",
+            "ec9708-objective-2.2.3"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.2-verification-5-v1",
+          "question": "Where is demand unit elastic on a standard straight downward demand line?",
+          "options": [
+            "At its midpoint",
+            "At every point",
+            "At the price-axis intercept",
+            "At the quantity-axis intercept"
+          ],
+          "correct": "At its midpoint",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "conceptual-relationship",
+            "operation": "explain-relationship",
+            "knowledgeFamily": "2.2:conceptual-relationship",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.2-verification-12-v1",
+          "question": "Price falls from $20 to $18 while sales rise from 30 to 40. What is the expenditure change?",
+          "options": [
+            "From $600 to $720",
+            "From $600 to $540",
+            "From $600 to $800",
+            "From $600 to $600"
+          ],
+          "correct": "From $600 to $720",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "price-times-quantity",
+            "operation": "calculate",
+            "knowledgeFamily": "2.2:price-times-quantity",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null,
+            "evidenceScope": "limited-question",
+            "evidenceLimitations": [
+              "Expenditure arithmetic only: computing price times quantity does not establish the relationship between PED and expenditure direction."
+            ]
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "delayed",
+          "id": "ec9708-2.2-verification-15-v1",
+          "question": "Why should a business check adjustment time before using a PED estimate?",
+          "options": [
+            "Customers' opportunities to change purchases can vary over time",
+            "PED always measures changes in income",
+            "Every product has the same elasticity permanently",
+            "Adjustment time determines only supply, never demand"
+          ],
+          "correct": "Customers' opportunities to change purchases can vary over time",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "causal-mechanism",
+            "operation": "explain-cause",
+            "knowledgeFamily": "2.2:causal-mechanism",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.6",
+            "ec9708-objective-2.2.8"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.2-lab-4-v1",
+          "question": "Price rises from $10 to $12 and sales fall from 100 to 70. What happens to expenditure?",
+          "options": [
+            "It falls from $1000 to $840",
+            "It rises from $1000 to $1200",
+            "It stays at $1000",
+            "It falls from $1000 to $700"
+          ],
+          "correct": "It falls from $1000 to $840",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "CALCULATE",
+            "secondary": [
+              "REMEMBER"
+            ],
+            "subskill": "price-times-quantity",
+            "operation": "calculate",
+            "knowledgeFamily": "2.2:price-times-quantity",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null,
+            "evidenceScope": "limited-question",
+            "evidenceLimitations": [
+              "Expenditure arithmetic only: computing price times quantity does not establish the relationship between PED and expenditure direction."
+            ]
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.7"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.2-lab-6-v1",
+          "question": "Why can PED change along a straight demand line?",
+          "options": [
+            "The price-to-quantity ratio changes along the line",
+            "The line's slope must change at every point",
+            "Income must rise along the line",
+            "The good becomes a substitute for itself"
+          ],
+          "correct": "The price-to-quantity ratio changes along the line",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "UNDERSTAND",
+            "secondary": [],
+            "subskill": "causal-mechanism",
+            "operation": "explain-cause",
+            "knowledgeFamily": "2.2:causal-mechanism",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.5"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.2-lab-10-v1",
+          "question": "A nearby substitute becomes easier to obtain. What is a likely effect on own-price PED magnitude?",
+          "options": [
+            "It increases as switching becomes easier",
+            "It must fall to zero",
+            "It becomes a measure of income changes",
+            "It must become exactly one"
+          ],
+          "correct": "It increases as switching becomes easier",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.2:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.6",
+            "ec9708-objective-2.2.8"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        },
+        {
+          "role": "labPractice",
+          "id": "ec9708-2.2-lab-17-v1",
+          "question": "A product with no close substitutes is likely to have what, other things equal?",
+          "options": [
+            "Less price-responsive demand",
+            "More price-responsive demand",
+            "An automatically negative YED",
+            "A guaranteed positive XED with every good"
+          ],
+          "correct": "Less price-responsive demand",
+          "diagram": null,
+          "task": {
+            "version": "ec9708-task-classification-3-local-draft",
+            "primary": "APPLY",
+            "secondary": [
+              "UNDERSTAND"
+            ],
+            "subskill": "economic-scenario-prediction",
+            "operation": "predict-specified-outcome",
+            "knowledgeFamily": "2.2:economic-scenario-prediction",
+            "comparisonSubskill": null,
+            "responseFormat": "single-choice-four-options",
+            "prerequisites": "not-documented",
+            "comparabilityReview": "not-reviewed",
+            "comparisonGroup": null
+          },
+          "objectiveIds": [
+            "ec9708-objective-2.2.6"
+          ],
+          "status": "DRAFT_RESEARCH_FORM_EXISTING_ITEM"
+        }
+      ]
+    }
+  ],
+  "concerns": [
+    "All forms are existing-item REVIEW CANDIDATES. No independent academic approval, equivalent difficulty, reliability or gain/retention validity is established.",
+    "Identifiers are disjoint within this protocol, but variants/paraphrases and shared answer material remain. Normal Training may have exposed these items previously. Obtain prior-exposure reports; inspect semantic overlap before real recruitment.",
+    "All items are four-option single-choice. They sample recognition/application, not independently constructed evaluation or full-topic mastery. Secondary pillars earn no separate marks.",
+    "The existing renderer shuffles options while preserving answer identity. Correct options are first in the source bank, and the client renderer still receives keys. Real independent outcomes need a separately approved key-free delivery/scoring boundary and test-security review.",
+    "Group A has method prompts, four Lab practice items and ratings in addition to the common two-item mini check. Group B can reread and take notes freely. This exposure/workload difference is part of the COMBINED intervention, not an isolated method effect. Trial timing/workload before enrollment.",
+    "Thirty minutes is guidance, not an enforced time limit. Stored wall-clock duration includes idle time and breaks; it is not verified study time. Returning to a partially completed Lab may repeat exposure.",
+    "PED is a scoped subset of the broader 2.2 catalog. Composite objective IDs retain their original meaning; the PED sentences/questions do not establish YED/XED coverage. Owner must approve this subset and its workload.",
+    "Demand/supply baseline samples own-price movement twice; immediate and delayed forms differ in numerical aggregation and diagram demands. Equilibrium immediate items include alternative demand while delayed items include simultaneous shifts. These are not interchangeable forms without review and cannot directly establish baseline-adjusted gains as currently sampled.",
+    "PED baseline contains two percentage-ratio calculations. Its initial −1.5 answer recurs in a different immediate item, and mini −3 recurs in a delayed item. Immediate expenditure is 600→720 and delayed expenditure is also 600→720 with different price/quantity inputs. IDs differ, but answer and operation familiarity threaten independence. No replacements were invented; owner review/new approved material is required.",
+    "Checked arithmetic: 12+18=30, 11+16=27, 10+15+25=50; 55−35=20 and 75−55=20. PED −20/10=−2, −6/4=−1.5, 9/−6=−1.5, −9/3=−3. Expenditure 10×100→12×70 is 1000→840; 6×100→8×60 is 600→480; 8×75→10×50 is 600→500; 15×40→12×60 and 20×30→18×40 are both 600→720. This offline check is not independent academic certification.",
+    "Private authentication is designated synthetic fixture authentication only. No real identity, consent, research access authorization, recruitment or fulfillment is implemented.",
+    "Restrictions are server-enforced inside the private origin. They do not revoke access through the unchanged normal website, another browser or outside study. A real enrollment restriction would require separately approved account-linked controls; do not interpret the rehearsal as enforcing that boundary.",
+    "Existing Home/header components import ordinary account and Firebase behavior. The private app retains its isolated navigation shell and approved CSS, reusing passage, question and Individual Method Lab components without mounting production authentication. Full normal-shell reuse is not claimed.",
+    "Synthetic JSON state is serialized durably in one process. It is not a reviewed multi-process research datastore. Backups, access auditing, consent, withdrawal/data retention, and a real researcher identity model remain release blockers.",
+    "Retention opens at actual immediate timestamp + seven full days, with completion through eight days preferred. Later attempts remain flagged, even past Day 21. One documented Day-14 study extension cannot shorten retention.",
+    "Partial compensation and actual Premium/cash fulfillment need owner/ethics approval. Full-completion claim simulation is independent of marks/group; no financial or billing calls occur."
+  ],
+  "preservation": "Normal Training scoring, quotas, accepted evidence, Profile Chat and inactive academic drafts are not modified. Research observations are never published to the Learning Profile."
+}

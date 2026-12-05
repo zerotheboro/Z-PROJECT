@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import {
   useTrainingState as useState
 } from "../trainingProgressState";
@@ -155,10 +156,10 @@ function NoteTaking4x4Experiment({
           <p>STEP 1 · ORGANIZE</p>
           <h2>{data.topic}</h2>
           <div className="four-by-four-layout">
-            <div className="four-by-four-source">
+            <div className="four-by-four-source"><EconomicsInlineStudy>
               <h3>Learning material</h3>
               <p>{data.content}</p>
-            </div>
+            </EconomicsInlineStudy></div>
             <div className="four-by-four-grid">
               {subIdeas.map((idea, index) => (
                 <div

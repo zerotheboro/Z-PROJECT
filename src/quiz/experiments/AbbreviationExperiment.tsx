@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import { useTrainingState as useState } from "../trainingProgressState";
 import type { AbbreviationEngineData, LabEngineProps } from "../methodEngineTypes";
 import { LabRatings, MultipleChoiceRunner, scoreMultipleChoice, TextResponse, useExperimentTimer } from "../engines/shared";
@@ -26,7 +27,7 @@ function AbbreviationExperiment({ method, category, name, data, onComplete }: Pr
 
   return <section className="method-experiment">
     {stage === "intro" && <div><p>METHOD LAB · MEMORY</p><h2>{name}</h2><p>You'll compress several related items into an abbreviation, acronym, or mnemonic and use it to recall the originals.</p><button type="button" onClick={() => { startTimer(); setStage("study"); }}>Start experiment</button></div>}
-    {stage === "study" && <div><p>STEP 1 · STUDY THE ITEMS</p><h2>{data.topic}</h2><ol>{data.items.map((item) => <li key={item}>{item}</li>)}</ol><button type="button" onClick={() => setStage("create")}>Create an abbreviation</button></div>}
+    {stage === "study" && <div><p>STEP 1 · STUDY THE ITEMS</p><h2>{data.topic}</h2><EconomicsInlineStudy><ol>{data.items.map((item) => <li key={item}>{item}</li>)}</ol></EconomicsInlineStudy><button type="button" onClick={() => setStage("create")}>Create an abbreviation</button></div>}
     {stage === "create" && <div><p>STEP 2 · CREATE</p><h2>Create a compact abbreviation, acronym, or mnemonic.</h2><TextResponse value={mnemonic} onChange={setMnemonic} placeholder="Create your abbreviation or mnemonic..."/><button type="button" disabled={mnemonic.trim().length < 2} onClick={() => setStage("recall")}>Use my mnemonic</button></div>}
     {stage === "recall" && <div><p>STEP 3 · RECALL</p><h2>Use your mnemonic to reconstruct every original item.</h2><TextResponse value={recall} onChange={setRecall} placeholder="Recall the original items..."/><button type="button" disabled={recall.trim().length < 10} onClick={() => setStage("test")}>Continue to test</button></div>}
     {stage === "test" && <div><p>STEP 4 · FINAL RECALL TEST</p><p>Question {questionIndex + 1}{" / "}{data.questions.length}</p><MultipleChoiceRunner question={currentQuestion}

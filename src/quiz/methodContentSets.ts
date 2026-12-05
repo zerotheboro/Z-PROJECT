@@ -76,7 +76,7 @@ export const methodLabContentSets = {
   "two-x-video-speed": addVariants("two-x-video-speed-lab", labData.twoXVideoExperiment, methodLabContentVariants["two-x-video-speed"]),
   // Reuse approved material/questions; Economics still resolves the normal,
   // independently allocated Lab and Match pools through withEconomics.
-  "hundred-second-delay": addVariants("hundred-second-delay-lab", delayContent({ ...labData.wallStareExperiment, method: "hundred-second-delay" as const, category: "memory" as const, title: "100-SECOND DELAY" }, "lab"), methodLabContentVariants["ten-minute-wall-stare"].map(data => delayContent({ ...data, method: "hundred-second-delay" as const, category: "memory" as const, title: "100-SECOND DELAY" }, "lab")))
+  "hundred-second-delay": addVariants("hundred-second-delay-lab", delayContent({ ...labData.wallStareExperiment, method: "hundred-second-delay" as const, category: "memory" as const, title: "5-MINUTE DELAY" }, "lab"), methodLabContentVariants["ten-minute-wall-stare"].map(data => delayContent({ ...data, method: "hundred-second-delay" as const, category: "memory" as const, title: "5-MINUTE DELAY" }, "lab")))
 } satisfies Record<
   TrainingMethodId,
   readonly MethodContentSet<unknown>[]
@@ -106,7 +106,7 @@ export const methodMatchContentSets = {
   "ten-minute-wall-stare": addVariants("ten-minute-wall-stare-match", matchData.wallStareMatchData, methodMatchContentVariants["ten-minute-wall-stare"]),
   "strooper-effect": addVariants("strooper-effect-match", matchData.strooperEffectMatchData, methodMatchContentVariants["strooper-effect"]),
   "two-x-video-speed": addVariants("two-x-video-speed-match", matchData.twoXVideoMatchData, methodMatchContentVariants["two-x-video-speed"]),
-  "hundred-second-delay": addVariants("hundred-second-delay-match", delayContent({ ...matchData.wallStareMatchData, method: "hundred-second-delay" as const, title: "100-SECOND DELAY · ROUND 2" }, "match"), methodMatchContentVariants["ten-minute-wall-stare"].map(data => delayContent({ ...data, method: "hundred-second-delay" as const, title: "100-SECOND DELAY · ROUND 2" }, "match")))
+  "hundred-second-delay": addVariants("hundred-second-delay-match", delayContent({ ...matchData.wallStareMatchData, method: "hundred-second-delay" as const, title: "5-MINUTE DELAY · ROUND 2" }, "match"), methodMatchContentVariants["ten-minute-wall-stare"].map(data => delayContent({ ...data, method: "hundred-second-delay" as const, title: "5-MINUTE DELAY · ROUND 2" }, "match")))
 } satisfies Record<
   TrainingMethodId,
   readonly MethodContentSet<unknown>[]

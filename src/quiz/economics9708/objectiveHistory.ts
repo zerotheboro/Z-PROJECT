@@ -23,6 +23,7 @@ function checkedSidecar(value: unknown, evidence: CompletedSessionEvidence, pres
   };
   requireValue(methods.length === labs.length && methods.length === new Set(methods).size && labs.length === evidence.observations.filter(o => o.phase === "lab").length);
   const responses: EconomicsResponses = { schemaVersion: 1, activityVersion: "mapped-1", topicId: sidecar.topicId, sessionStartedAt: sidecar.sessionStartedAt,
+    ...(sidecar.taskClassificationVersion ? { taskClassificationVersion: sidecar.taskClassificationVersion } : {}),
     activities: sidecar.activities.map(a => ({ contentSetId: a.contentSetId, responses: a.answers.map(q => ({ questionId: q.questionId, answerOptionId: q.answerOptionId,
       offeredOptionIds: q.offeredOptionIds, role: q.role })) })) };
   const rebuilt = deriveEconomicsObjectiveEvidence({ mode: evidence.mode, selectedMethods: methods,

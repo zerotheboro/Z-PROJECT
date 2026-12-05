@@ -31,6 +31,15 @@ import ChooseMethods
 const PostSleepPage = import.meta.env.DEV
   ? lazy(() => import("./quiz/timedActivities/PostSleepPage")) : null;
 
+// Local compatibility for an old bookmarked pathname. Run before HashRouter
+// reads its initial location; retain query options and all existing hash routes.
+export function normalizeLegacyProfileURL() {
+  if (import.meta.env.DEV !== true || import.meta.env.PROD === true || typeof window === "undefined" ||
+    !/^\/learning-profile\/?$/.test(window.location.pathname) || window.location.hash && window.location.hash !== "#") return false;
+  window.history.replaceState(window.history.state, "", `/#/training/profile${window.location.search}`);
+  return true;
+}
+
 function scrollToHashTarget(hash) {
   if (!hash || hash === "#") {
     return false;

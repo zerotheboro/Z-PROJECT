@@ -1,3 +1,5 @@
+@use "./TrainingMobile";
+
 /* =========================================================
    EDULIENCE TRAINING SYSTEM
    Uses ONLY existing Edulience visual identity
@@ -503,6 +505,12 @@
   .method-picker {
 
     width: min(1200px, 94vw);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100svh - 7rem);
+    min-height: 0;
+    scroll-margin-top: 7rem;
+    > :not(.method-picker-groups) { flex-shrink: 0; }
   }
 
 
@@ -546,11 +554,21 @@
   gap: var(--space-4);
   margin: var(--space-3) 0;
 
-  // Use the page scroll: the old nested 420px viewport cut through cards,
-  // availability text and offset shadows, especially on small screens.
-  max-height: none;
-  overflow: visible;
-  padding: 0 0.5rem 0.5rem 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lightblue) var(--complement-of-yellow);
+  scrollbar-gutter: stable;
+  // Leave room for the final row's offset shadows inside the scroll region.
+  padding: 0.25rem 0.75rem 1rem 0.25rem;
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: var(--complement-of-yellow); border-radius: var(--radius); }
+  &::-webkit-scrollbar-thumb { background: var(--lightblue); border-radius: var(--radius); }
+  &:focus-visible { outline: 2px solid var(--lightblue); outline-offset: 3px; }
 }
 
 
@@ -623,7 +641,7 @@
       rgba(245, 245, 245, 0.16);
 
     background:
-      var(--darker-black);
+      var(--energetic--yellow);
 
     color: var(--font-color);
 
@@ -765,12 +783,12 @@ a.nav-logo h3{
   .reflection {
 
     width:
-      min(920px, 96vw);
+      min(1200px, 96vw);
 
     margin: 0 auto;
 
     padding:
-      clamp(1.8rem, 5vw, 4rem);
+      clamp(1.8rem, 2vw, 4rem);
 
     border:
       2px solid
@@ -2315,6 +2333,23 @@ a.nav-logo h3{
   margin-top: 0;
 }
 
+.commitment-warning {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(560px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 2px solid var(--lightblue);
+  background: var(--complement-of-yellow);
+  box-shadow: var(--shadow);
+  &::backdrop { background: rgba(0, 0, 0, 0.8); }
+  h2 { color: var(--energetic--yellow); font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; }
+  p { color: var(--font-color); margin-block: 1rem; }
+}
+.commitment-timer-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.commitment-interruptions { font: 700 0.9rem/1.5 var(--font-body); color: var(--font-color); }
+
 .training-dialog img {
   height: var(--space-5);
   margin: var(--space-1) auto ;
@@ -2593,30 +2628,36 @@ a.nav-logo h3{
 }
 
 /* Economics study media only. Assessments, timers and answer grids are unchanged. */
-.economics-study-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  grid-template-areas: "passage illustration";
-  gap: var(--space-2);
-  align-items: start;
-  .economics-study-passage { grid-area: passage; min-width: 0; }
-  .economics-study-illustration { grid-area: illustration; min-width: 0; }
-  .economics-topic-images { margin: 0; }
-  .economics-topic-image { max-inline-size: 100%; }
-  &:not(:has(> .economics-study-illustration img)) { display: block; }
-  .economics-study-illustration:not(:has(img)) { display: none; }
-}
+.economics-study-layout,
 .assessment.assessment-v2 .study-content:has(> .economics-topic-images) {
   display: flow-root;
-  > .economics-topic-images { float: right; width: 42%; margin: 0 0 var(--space-2) var(--space-2); }
+  .economics-topic-images { display: contents; }
+  .economics-topic-image {
+    float: right;
+    clear: right;
+    width: 34%;
+    max-inline-size: 20rem;
+    margin: 0 0 var(--space-2) var(--space-2);
+    img { inline-size: auto; max-inline-size: 100%; block-size: auto; }
+  }
 }
+.economics-study-layout {
+  .economics-study-passage, .economics-study-illustration { display: contents; }
+  .economics-study-passage p { max-width: none; line-height: 1.75; margin-block: 0 1rem; }
+  &--left .economics-topic-image { float: left; clear: left; margin: 0 var(--space-2) var(--space-2) 0; }
+}
+
+
 .doodle-study-layout {
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-2); align-items: start;
   > .study-content { min-width: 0; margin-block: 0; }
   .economics-study-layout {
     display: flow-root;
-    .economics-study-illustration { float: right; width: min(32%, 13rem); margin: 0 0 1rem 1.25rem; }
+    .economics-study-illustration { display: block; float: right; width: min(32%, 13rem); margin: 0 0 1rem 1.25rem; }
     .economics-study-passage { display: contents; }
+    .economics-topic-images { display: grid; }
+    .economics-topic-image { float: none; clear: none; width: auto; max-inline-size: 100%; margin: 0; }
+    .economics-topic-image img { inline-size: 100%; }
     .economics-topic-image img { max-height: 10rem; object-fit: contain; }
     .economics-topic-image figcaption { font-size: .75rem; line-height: 1.4; }
     .economics-topic-images { gap: .65rem; }
@@ -2650,10 +2691,109 @@ a.nav-logo h3{
 }
 @media (max-width: 720px) { .two-x-economics-study { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
-  .economics-study-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "illustration" "passage"; }
+  .economics-study-layout .economics-topic-image,
+  .assessment.assessment-v2 .study-content:has(> .economics-topic-images) .economics-topic-image {
+    float: none; width: auto; max-inline-size: 100%; margin: 0 auto var(--space-2);
+  }
   .doodle-study-layout { grid-template-columns: minmax(0, 1fr); }
   .doodle-study-layout .economics-study-layout .economics-study-illustration { float: none; width: min(100%, 19rem); margin: 0 auto 1rem; }
   .doodle-study-layout .economics-study-layout .economics-topic-image img { max-height: 13rem; }
   .doodle-study-layout > .doodle-canvas-panel { position: static; }
-  .assessment.assessment-v2 .study-content > .economics-topic-images { float: none; width: 100%; margin: 0 0 var(--space-2); }
+}
+
+.economics-study-layout .economics-study-illustration:empty { display: none; }
+.economics-reading-objective { display: flow-root; margin-block-end: 1rem; }
+.economics-reading-objective > ul { clear: both; padding-inline-start: 1.25em; margin-block: 0 1rem; }
+.assessment.assessment-v2 .economics-reading-context-heading {
+  clear: both; font: 600 clamp(1rem, 1.5vw, 1.15rem)/1.4 var(--font-body);
+  color: var(--energetic--yellow); margin: 0.875rem 0 0.5rem;
+}
+.assessment.assessment-v2 .economics-reading-heading {
+  font: 400 clamp(1.15rem, 1.8vw, 1.4rem)/1.3 var(--font-heading);
+  margin: 0 0 0.65rem;
+}
+.doodle-study-layout .economics-reading-objective .economics-topic-images { display: contents; }
+.doodle-study-layout .economics-reading-objective .economics-topic-image {
+  float: right; width: min(34%, 14rem); margin: 0 0 0.75rem 1rem;
+  img { max-height: none; }
+}
+.doodle-study-layout .economics-reading-objective .economics-topic-diagram {
+  float: none; width: min(100%, 28rem); margin: 0 auto 0.875rem;
+}
+
+@media (max-width: 720px) {
+  @include TrainingMobile.compact-layout;
+  // Landing page only: keep the original desktop rules and the method-picker
+  // scroll region intact. Primary actions precede secondary panels in the DOM.
+  #training-hub {
+    --training-mobile-gap: clamp(.75rem, 2vw, 1rem);
+    padding-top: calc(4.75rem + var(--training-mobile-gap));
+    .training-hero { padding: clamp(.75rem, 3vw, 1.125rem); }
+    .training-hero h1 { margin-bottom: .5rem; line-height: 1.05; }
+    .training-hero > p:first-child { margin-bottom: .4rem; }
+    .training-hero > p { line-height: 1.5; }
+    .training-hero .training-resume-card { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--lightblue); }
+    .training-hero .training-resume-card h2 { margin: 0 0 .5rem; font-size: var(--fs-h2); line-height: 1.1; }
+    .training-hero .training-resume-card label { display: block; font-size: .9375rem; }
+    .training-hero .training-resume-card select { display: block; width: 100%; min-width: 0; min-height: 44px; margin-block: .25rem .5rem; font-size: 1rem; }
+    .training-entry-options { padding: 0; border: 0; background: transparent; box-shadow: none; gap: var(--training-mobile-gap); }
+    .training-entry-card { padding: clamp(.875rem, 3vw, 1.25rem); }
+    .training-entry-card > p:first-child { margin-bottom: .4rem; }
+    .training-entry-card h2 { margin-bottom: .5rem; }
+    .training-entry-card > p:not(:first-child) { line-height: 1.55; }
+    .training-entry-card button { width: 100%; min-height: 44px; margin: .75rem 0 0; padding: .7rem .85rem; }
+    .training-streak-card, .training-access-card { padding: var(--training-mobile-inset); }
+    .training-streak-details { gap: .4rem 1rem; margin-top: .6rem; }
+    .training-access-usage { gap: .35rem; }
+    .training-access-usage p { padding: .5rem 0; border: 0; border-radius: 0; background: transparent; gap: .2rem; }
+    .training-upgrade-cta { margin-top: .65rem; }
+  }
+}
+@media (max-width: 399px) {
+  .training-page { --fs-display: clamp(1.75rem, 7.5vw, 1.875rem); --fs-h1: clamp(1.75rem, 7.5vw, 1.875rem); --fs-h2: clamp(1.375rem, 6vw, 1.5625rem); }
+  #training-hub {
+    h1 { font-size: var(--fs-display); }
+    h2 { font-size: var(--fs-h2); line-height: 1.1; }
+    .training-hero > p:first-child, .training-entry-card > p:first-child, .training-access-plan, .training-streak-card > p:first-child {
+      font-size: clamp(.75rem, 3.3vw, .875rem); letter-spacing: .09em;
+    }
+    button { font-size: var(--fs-button); min-height: 44px; }
+  }
+  // Only the header belonging to this Training landing page. Keep the icons
+  // recognizable, with 44px hit targets and accessible link names at 323px.
+  .site-header:has(+ #training-hub) {
+    #NAV { width: calc(100% - .75rem); grid-template-columns: 44px minmax(0, 1fr) auto; gap: .125rem; padding: .25rem; }
+    .nav-logo { justify-content: center; width: 44px; min-height: 44px; }
+    .nav-logo img { width: 28px; height: 28px; }
+    .nav-links { gap: 0; }
+    .nav-item { justify-content: center; flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; }
+    .nav-item img, .nav-item .nav-item-icon { width: clamp(24px, 6.8vw, 28px); height: clamp(24px, 6.8vw, 28px); }
+    .nav-item > span:not(.nav-item-icon) { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .nav-account-button { min-width: 44px; min-height: 44px; padding: .35rem; }
+    .nav-avatar { width: 28px; height: 28px; }
+    .nav-sign-in { min-height: 44px; padding: .4rem .45rem; font-size: .9375rem; }
+  }
+}
+@media (min-width: 721px) and (max-width: 960px) and (max-height: 540px) and (orientation: landscape) {
+  @include TrainingMobile.compact-layout;
+}
+
+/* Ordinary Economics articles only: clearing a list/heading pushes it below
+   the entire figure, separating a one-line introduction from its own list.
+   Keep each objective's float containment, but let its content flow normally.
+   Doodling retains its separate, previously approved reading/canvas rules. */
+.assessment.assessment-v2 .economics-study-layout:not(:where(.doodle-study-layout *)) {
+  .economics-reading-objective { container-name: economics-reading; container-type: inline-size; }
+  .economics-reading-objective > ul { clear: none; display: flow-root; }
+  .economics-reading-context-heading { clear: none; }
+}
+
+/* Use the reading pane's width, including nested source panes, rather than a
+   device-specific breakpoint. Below this width, stack the figure before the
+   introduction/list instead of forcing either into a narrow float column. */
+@container economics-reading (max-width: 48rem) {
+  .assessment.assessment-v2 .economics-study-layout:not(:where(.doodle-study-layout *)) .economics-reading-objective .economics-topic-image {
+    float: none; clear: none; width: min(100%, 28rem); max-inline-size: 100%; margin: 0 auto 1rem;
+    img { inline-size: 100%; block-size: auto; }
+  }
 }

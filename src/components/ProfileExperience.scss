@@ -1,0 +1,125 @@
+/* Profile-only presentation. Global navbar and Training styles are unchanged. */
+.cumulative-profile {
+  .profile-layout.profile-assistant-layout { grid-template-columns: 3rem minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); }
+  .profile-layout.profile-assistant-layout.chat-open { grid-template-columns: clamp(280px, var(--profile-chat-width, 23%), 40vw) minmax(0, 1fr); }
+  .profile-chat-slot { align-self: start; position: sticky; top: 7rem; min-width: 0; }
+  .profile-chat-tab { display: flex; flex-direction: column; padding: .75rem .4rem; width: 3rem; border: 2px solid var(--lightblue);
+    border-radius: var(--radius); background: var(--darker-black); color: var(--energetic--yellow); box-shadow: var(--shadow); }
+  .profile-chat-tab span { writing-mode: vertical-rl; font-size: .85rem; }
+  .profile-section-selector { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+  .profile-section-selector a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .65rem; min-height: 44px; font-size: .85rem;
+    border: 2px solid var(--darker-black); border-radius: .65rem; background: var(--font-color); }
+  .profile-section-selector a[aria-current] { background: var(--energetic--yellow); }
+  .profile-section-selector .profile-nav-arrow { display: none; }
+  .profile-chat-panel { display: flex; flex-direction: column; max-height: calc(100dvh - 8rem); border: 2px solid var(--lightblue); border-radius: var(--radius);
+    background: var(--darker-black); color: var(--font-color); box-shadow: var(--shadow); overflow: hidden; }
+  .profile-chat-panel > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem; background: var(--complement-of-yellow); }
+  .profile-chat-panel > header, .profile-chat-panel > form, .profile-chat-starters { flex-shrink: 0; }
+  .profile-chat-panel header > div { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .profile-chat-panel h2 { font-size: 1.5rem; margin: 0; }
+  .profile-chat-panel .profile-chat-collapse { flex: 0 0 44px; width: 44px; padding: .35rem;
+    background: var(--darker-black); color: var(--energetic--yellow); border: 2px solid var(--lightblue); border-radius: 10px; box-shadow: var(--shadow); }
+  .profile-chat-panel .profile-chat-collapse:hover { background: var(--complement-of-yellow); color: var(--energetic--yellow); }
+  .profile-chat-collapse svg { display: block; flex-shrink: 0; }
+  .profile-chat-log { overflow-y: auto; overscroll-behavior: contain; min-height: 3rem; flex: 1 1 auto; padding: .75rem; }
+  .profile-chat-panel p, .profile-chat-panel small { color: var(--font-color); font-size: .95rem; line-height: 1.55; white-space: pre-wrap; }
+  .profile-chat-panel .profile-chat-preview { flex-shrink: 0; align-self: flex-start; margin: .4rem .75rem 0; color: var(--lightblue); font-size: .75rem; line-height: 1.3; }
+  .profile-chat-record-choice { margin-block: .5rem; overflow-wrap: anywhere; }
+  .profile-chat-record-choice label { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .9rem; }
+  .profile-chat-record-choice input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; accent-color: var(--lightblue); }
+  .profile-chat-record-choice button { font-size: .85rem; padding: .45rem .6rem; background: var(--complement-of-yellow); color: var(--font-color); border: 1px solid var(--lightblue); }
+  .profile-chat-record-choice summary { font-size: .9rem; cursor: pointer; margin-block: .5rem; }
+  .profile-chat-record-choice summary::before, .profile-chat-record-choice summary::after { content: none; }
+  .profile-chat-record-choice ul { padding-left: 1.1rem; font-size: .85rem; }
+  .profile-chat-record-choice a { display: block; color: var(--energetic--yellow); text-decoration: underline; }
+  .profile-chat-unavailable { border-inline-start: 3px solid var(--tomato); padding-inline-start: .75rem; }
+  .profile-chat-message { padding: .75rem; margin-block: .5rem; border-radius: .65rem; background: var(--complement-of-yellow); }
+  .profile-chat-message.user { border-inline-start: 3px solid var(--energetic--yellow); }
+  .profile-chat-message.assistant { border-inline-start: 3px solid var(--lightblue); }
+  .profile-chat-answer-kind { display: block; margin-top: .35rem; }
+  .profile-chat-sources { display: block; margin-top: .65rem; padding-top: .5rem; border-top: 1px solid var(--lightblue); font-size: .8rem; }
+  .profile-chat-sources > p { font-size: .8rem; font-weight: 700; margin: 0 0 .25rem; }
+  .profile-chat-sources ul, .profile-chat-answer-list { padding-inline-start: 1.1rem; margin-block: .4rem; }
+  .profile-chat-sources li { font-size: .8rem; overflow-wrap: anywhere; }
+  .profile-chat-sources a { color: var(--energetic--yellow); text-decoration: underline; }
+  .profile-chat-table { max-width: 100%; min-width: 0; overflow-x: auto; margin-block: .5rem; }
+  .profile-chat-table table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  .profile-chat-table th, .profile-chat-table td { width: auto; font-size: inherit; padding: .4rem; border-bottom: 1px solid var(--lightblue); text-align: left; vertical-align: top; color: var(--font-color); }
+  .profile-chat-table th { background: var(--darker-black); color: var(--energetic--yellow); }
+  .profile-chat-starters { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem .75rem; }
+  .profile-chat-panel .profile-chat-starters button { min-width: 0; font-size: .8rem; padding: .45rem .65rem; text-align: left;
+    background: var(--complement-of-yellow); color: var(--font-color); border: 2px solid var(--lightblue); border-radius: 10px; box-shadow: var(--shadow); }
+  .profile-chat-panel .profile-chat-starters button:hover { background: var(--darker-black); color: var(--energetic--yellow); }
+  .profile-chat-log [role="alert"] { border-inline-start: 3px solid var(--tomato); padding-inline-start: .75rem; }
+  .profile-chat-resize { position: absolute; top: .75rem; bottom: .75rem; right: -12px; width: 12px; cursor: col-resize; touch-action: none; border-radius: 6px; }
+  .profile-chat-resize::before { content: ""; position: absolute; top: 25%; bottom: 25%; left: 4px; width: 4px; border-radius: 4px; background: var(--lightblue); }
+  .profile-chat-resize:hover::before, .profile-chat-resize:focus-visible::before { background: var(--energetic--yellow); }
+  .profile-chat-resize:focus-visible { outline: 2px solid var(--energetic--yellow); outline-offset: 2px; }
+  .profile-chat-resize-help { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .profile-chat-panel form { display: grid; gap: .5rem; padding: .75rem; border-top: 1px solid var(--lightblue); }
+  .profile-chat-panel textarea { width: 100%; min-width: 0; min-height: 5rem; max-height: 12rem; resize: vertical; font: inherit; padding: .65rem; border-radius: .5rem; }
+  .profile-chat-panel form button { background: var(--energetic--yellow); color: var(--darker-black); }
+  .cumulative-history.profile-journey { list-style: none; margin: 1.5rem 0; padding: 0; border-left: 0; }
+  .profile-journey > .profile-journey-step { position: relative; margin: 0; padding: 0 0 1.25rem; min-width: 0; }
+  .profile-journey > .profile-journey-step::before { content: none; }
+  .profile-journey-step:not(:last-child)::before { content: ""; position: absolute; top: 2rem; bottom: -1rem; left: 2.75rem; width: 4px; background: var(--lightblue); border: 1px solid var(--complement-of-yellow); }
+  .profile-checkpoint { position: relative; border: 2px solid var(--lightblue); border-radius: var(--radius); background: var(--darker-black); color: var(--font-color); box-shadow: var(--shadow); }
+  .profile-checkpoint[open] { border-color: var(--tomato); }
+  .profile-checkpoint > summary { display: flex; align-items: start; gap: 1rem; padding: 1rem; cursor: pointer; list-style: none; }
+  .profile-checkpoint > summary::marker, .profile-checkpoint > summary::-webkit-details-marker { display: none; content: ""; }
+  .profile-checkpoint > summary::before, .profile-checkpoint > summary::after { content: none; display: none; }
+  .profile-checkpoint-node { display: grid; place-items: center; flex: 0 0 3.25rem; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--energetic--yellow); color: var(--darker-black); border: 3px solid var(--complement-of-yellow); box-shadow: 3px 3px 0 #000; }
+  .profile-checkpoint-heading { display: grid; gap: .4rem; min-width: 0; flex: 1; }
+  .profile-checkpoint h3 { margin: .25rem 0; font-size: clamp(1.25rem, 2vw, 1.6rem); color: var(--font-color); }
+  .profile-checkpoint .profile-status-pill { justify-self: start; background: var(--complement-of-yellow); color: var(--font-color); }
+  .profile-checkpoint-context, .profile-checkpoint-methods { font-size: .9rem; line-height: 1.5; }
+  .profile-checkpoint-action { color: var(--energetic--yellow); font-size: .85rem; }
+  .profile-checkpoint-chevron { color: var(--lightblue); font-size: 1.5rem; transition: transform 150ms ease; }
+  .profile-checkpoint[open] > summary .profile-checkpoint-chevron { transform: rotate(180deg); }
+  .profile-checkpoint-details { margin: 0 1rem 1rem; padding-top: 1rem; border-top: 1px solid var(--lightblue); }
+  .profile-checkpoint-details p, .profile-checkpoint-details li { color: var(--font-color); }
+  .profile-checkpoint-details .cumulative-private { background: var(--complement-of-yellow); }
+  .profile-journey .profile-checkpoint-details [aria-label="Session method results"] > li { background: var(--complement-of-yellow); color: var(--font-color); }
+  .profile-checkpoint-details .profile-score-bar { background: var(--font-color); padding: .6rem; border-radius: .5rem; color: var(--darker-black); }
+  .profile-checkpoint-details .profile-score-bar span, .profile-checkpoint-details .profile-score-bar strong { color: var(--darker-black); }
+  .profile-checkpoint-details .profile-recorded-marker { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--energetic--yellow); border-inline-start: 3px solid var(--tomato); padding-inline-start: .65rem; }
+  .profile-recorded-marker span { font-size: .8rem; color: var(--font-color); }
+  .profile-checkpoint-ask { margin-top: .75rem; background: var(--energetic--yellow); color: var(--darker-black); }
+}
+@media (max-width: 960px) {
+  .cumulative-profile {
+    .profile-layout.profile-assistant-layout, .profile-layout.profile-assistant-layout.chat-open { grid-template-columns: minmax(0, 1fr); }
+    .profile-chat-slot { position: static; }
+    .profile-chat-resize, .profile-chat-resize-help { display: none; }
+    .profile-chat-tab { flex-direction: row; width: auto; padding: .6rem .8rem; }
+    .profile-chat-tab span { writing-mode: horizontal-tb; }
+    .profile-chat-panel { position: fixed; z-index: 12001; inset: 1rem auto 1rem .5rem; width: min(92vw, 28rem); max-height: none; }
+    .profile-chat-backdrop { position: fixed; z-index: 12000; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border-radius: 0; box-shadow: none; background: rgba(0,0,0,.65); }
+    .profile-chat-backdrop:hover, .profile-chat-backdrop:active { background: rgba(0,0,0,.65); transform: none; box-shadow: none; }
+    .profile-checkpoint > summary { padding: .75rem; gap: .65rem; }
+    .profile-checkpoint-node { flex-basis: 2.75rem; width: 2.75rem; height: 2.75rem; }
+    .profile-checkpoint-details { margin-inline: .75rem; }
+    .profile-journey-step:not(:last-child)::before { left: 2.25rem; }
+    .profile-section-selector a { flex: 1 1 8rem; }
+  }
+}
+@media (max-width: 600px) { .cumulative-profile .profile-chat-panel { inset: .5rem; width: auto; } }
+@media (max-height: 520px) { .cumulative-profile .profile-chat-panel {
+  .profile-chat-starters { display: none; }
+  textarea { min-height: 3rem; max-height: 5rem; }
+} }
+@media (prefers-reduced-motion: reduce) { .cumulative-profile .profile-checkpoint-chevron { transition: none; } }
+/* Chat-only hierarchy; existing sidebar width, hard shadows and mobile drawer remain. */
+.cumulative-profile .profile-chat-panel .profile-chat-privacy { font-size: .78rem; line-height: 1.45; margin-block: .3rem .6rem; }
+.cumulative-profile .profile-chat-panel .profile-chat-unavailable button,
+.cumulative-profile .profile-chat-panel [role="alert"] button,
+.cumulative-profile .profile-chat-panel .profile-chat-consent {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  background: var(--complement-of-yellow); color: var(--font-color);
+  border: 2px solid var(--lightblue); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: .5rem .75rem; font-size: .85rem; line-height: 1.35; white-space: normal;
+}
+.cumulative-profile .profile-chat-panel .profile-chat-unavailable button:hover,
+.cumulative-profile .profile-chat-panel [role="alert"] button:hover,
+.cumulative-profile .profile-chat-panel .profile-chat-consent:hover { background: var(--energetic--yellow); color: var(--darker-black); }
+.cumulative-profile .profile-chat-panel > header small{display:block;font-size:.75rem;line-height:1.35;margin-top:.2rem}.cumulative-profile .profile-chat-panel > header h2{font-size:1.35rem;text-align:left;line-height:1.1}.cumulative-profile .profile-chat-panel .profile-chat-credit-note{font-size:.78rem;margin-block:.2rem .6rem}.cumulative-profile .profile-chat-snapshot{border-block:1px solid var(--lightblue);padding-block:.6rem;margin-block:.5rem}.cumulative-profile .profile-chat-snapshot h3{color:var(--energetic--yellow);font-size:1rem;margin:0 0 .4rem}.cumulative-profile .profile-chat-snapshot ul{list-style:none;padding:0;margin:0}.cumulative-profile .profile-chat-snapshot li{font-size:.8rem;padding-block:.4rem;line-height:1.4}.cumulative-profile .profile-chat-snapshot li span{display:block;font-size:.75rem}.cumulative-profile .profile-chat-snapshot p{font-size:.8rem;margin:.2rem 0}.cumulative-profile .profile-chat-panel details summary{cursor:pointer;min-height:36px;font-size:.85rem}.cumulative-profile .profile-chat-panel details summary::before,.cumulative-profile .profile-chat-panel details summary::after{content:none}.cumulative-profile .profile-chat-starters{display:block;margin:0}.cumulative-profile .profile-chat-starters button{margin:.25rem .35rem .25rem 0}.cumulative-profile .profile-chat-panel textarea{background:var(--darker-black);color:var(--font-color);border:1px solid var(--lightblue)}

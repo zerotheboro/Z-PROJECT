@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-04",
+  "status": "LOCAL IMPLEMENTATION VERIFIED; NORMAL-ACCOUNT SHARED CREDIT ACTIVATION BLOCKED",
+  "tasks": {
+    "experiment": {
+      "status": "READ-ONLY AUDIT PRESERVED",
+      "report": "review/EXPERIMENT_READINESS_AUDIT.html",
+      "machineReport": "review/EXPERIMENT_READINESS_AUDIT.json",
+      "sourceHashManifest": "review/EXPERIMENT_READINESS_SOURCE_HASHES.json",
+      "unchangedSourceFiles": 7,
+      "preservedFindings": [
+        "Assessment answer keys exposed to the browser",
+        "Shared synthetic fixture and researcher credentials",
+        "Access restrictions confined to the private origin",
+        "Assessment comparability not independently reviewed",
+        "In-Lab activity recovery after reload incomplete",
+        "Actual browser acceptance NOT VERIFIED"
+      ],
+      "experimentBehaviorChanged": false,
+      "realEnrollmentOrRewardActivation": false
+    },
+    "sharedCredits": {
+      "status": "IMPLEMENTED AND TESTED WITH MOCKS AND DEMO FIRESTORE; NORMAL OWNER AUTHORITY MISMATCH BLOCKS INFERENCE",
+      "authority": "Existing aiRecommendationDailyUsage documents and users/{uid}/entitlements/current",
+      "limitsUnchanged": {"guest": 1, "signedInFree": 3, "premium": 10, "premiumDeep": 1, "reset": "00:00 UTC"},
+      "chargePolicy": "One validated usable genuine Chat or Recommendation reply consumes one shared daily credit. Preview, failed, rejected, empty or oversized replies consume zero.",
+      "durability": "Both features save the validated reply in their existing daily reservation before finalizing its charge. Owner-scoped, original-day request identities recover saved replies across restart and UTC rollover without another inference or deduction.",
+      "concurrency": "Both features reserve transactionally from the same daily document. Deep eligibility and existing per-plan limits remain unchanged.",
+      "unknownOutcomes": "A reservation without a durably confirmed outcome fails closed. It is not automatically expired into another inference. The same request returns pending; manual operator investigation may be required.",
+      "privacy": "Durable receipts contain selected reply/source facts, not the raw prompt. Existing client rules deny direct ledger access. Deployed rules and deployed backend parity were not verified or changed.",
+      "legacyBalance": "Old local message ledgers remain unchanged, but are not a fallback or a second balance in shared-credit mode.",
+      "normalFrontendRecommendationAPI": "https://z-project-ba3t.onrender.com",
+      "localChatQuotaAuthority": "demo-edulience-phase2a Firestore Emulator at 127.0.0.1:18787",
+      "normalAccountProject": "edulience-920ba",
+      "missingRequirement": "An explicitly authorized server-side quota adapter bound to the same normal Firebase project and existing quota/entitlement store as Recommendation, with correctly verified project identity and approved ledger read/write authority. No environment-variable toggle can safely turn demo authority into normal-project authority. No such normal-project credentials or balance writes were introduced.",
+      "safeAlternative": "Use a genuinely matched synthetic demo Auth/Firestore environment for tests. The existing Auth port 9099 currently belongs to INSPIRE and was left untouched; do not use that project's accounts for Edulience.",
+      "normalAccountBalance": "UNKNOWN; no balance fabricated, reset or migrated",
+      "ownerProviderGuard": {
+        "hashesUnchanged": 11,
+        "attemptsConsumed": 4,
+        "remainingAttempts": 6,
+        "reservedUSD": 0.02,
+        "remainingReservationUSD": 0.03,
+        "existingCeilingUSD": 0.05,
+        "note": "Separate provider authorization and reservation guard, not the shared daily product-credit balance. No paid call or renewal performed. Shared-credit authority must also pass before inference."
+      }
+    },
+    "chatUI": {
+      "status": "IMPLEMENTED; ACTUAL BROWSER ACCEPTANCE NOT VERIFIED",
+      "changes": [
+        "Student-facing heading, shared credit balance and concise privacy/consent controls",
+        "Compact factual learning snapshot without fabricated aggregates or dates",
+        "Session-specific Lab/Verification grouping and existing source links preserved",
+        "Conversation, draft and pending-request recovery scoped by Firebase project, account and consent",
+        "Raw record diagnostics hidden unless DEV and VITE_PROFILE_CHAT_DIAGNOSTICS=true",
+        "Owner/model/trial jargon removed from the normal chat; simulated replies retain an accurate Preview indication",
+        "Existing navy/yellow/turquoise styling, resize handle and mobile drawer preserved"
+      ],
+      "paidAccessExpansion": false
+    }
+  },
+  "verification": {
+    "focusedRegression": {"passed": 308, "failed": 0, "files": 22, "receipt": ".local-experiment-state/three-task-final-regressions.json"},
+    "experimentAuditTestsEarlierInThisTask": {"passed": 12, "failed": 0, "note": "Synthetic HTTP/UI/retention checks only; no experiment behavior changes"},
+    "firestoreIntegration": {"status": "PASS", "checks": ["shared Chat/Recommendation balance", "duplicate reply recovery", "cross-feature concurrency", "free previews", "failed/empty replies", "durable-ready recovery", "UTC reset and original-day replay"], "realModelCalls": 0, "productionBalancesTouched": 0},
+    "frontendTypecheck": "PASS, zero errors",
+    "backendTypecheckAndBuild": "PASS, zero errors",
+    "productionFrontendBuild": "PASS; existing large-chunk warning remains",
+    "productionPrivateExperimentMarkerMatches": 0,
+    "activeBackendScalabilityInputs": 0,
+    "changedLineWhitespaceCheck": "PASS; existing untouched whitespace outside changed lines was not reformatted",
+    "browser": "NOT VERIFIED: supported browser access host unavailable; no native safety bypass or substituted jsdom claim",
+    "authenticatedHTTP": "PASS with mocked provider and synthetic authenticated identities through real loopback HTTP test servers. Actual owner's browser access not verified.",
+    "authEmulator": "Edulience end-to-end check blocked: 9099 occupied by INSPIRE's demo Auth Emulator. Its process/configuration/records were not changed.",
+    "runningEndpoints": [
+      {"url": "http://localhost:5173/", "http": 200},
+      {"url": "http://127.0.0.1:18086/api/profile-chat/health", "http": 200},
+      {"url": "http://127.0.0.1:18086/api/profile-chat/access", "unauthenticatedHTTP": 401},
+      {"url": "http://127.0.0.1:18084/api/development/profile/status", "unauthenticatedHTTP": 401}
+    ]
+  },
+  "preview": {
+    "profile": "http://localhost:5173/#/training/profile",
+    "suggestion": "http://localhost:5173/#/library#AI-recommendation",
+    "startup": "npm run dev",
+    "chatPort": 18086,
+    "trainingPort": 18084,
+    "firestoreEmulatorPort": 18787,
+    "note": "Normal dev restarts the existing Chat service without renewing provider authorization. Authority mismatch is shown as unavailable credits, not a false disconnection or a made-up balance."
+  },
+  "implementationAndVerificationFilesChanged": [
+    "aiRecommendationQuota.js",
+    "server.js",
+    "profileChat.js",
+    "scripts/local-profile-chat.mjs",
+    "scripts/run-local-profile-chat.mjs",
+    "scripts/run-owner-profile-chat.mjs",
+    "scripts/dev.mjs",
+    "src/services/profileAssistantContext.ts",
+    "src/services/profileChat.ts",
+    "src/services/profileLearningSnapshot.ts",
+    "src/components/ProfileAssistantLayout.tsx",
+    "src/components/ProfileExperience.scss",
+    "src/MIDSECTION/AIRecomendation.jsx",
+    "src/services/profileLearningSnapshot.test.ts",
+    "src/services/profileChat.test.ts",
+    "src/components/ProfileChatDevelopment.test.tsx",
+    "src/components/ProfileChatConnection.test.tsx",
+    "src/MIDSECTION/AIRecomendation.test.tsx",
+    "backend/sharedAICredits.test.js",
+    "backend/profileChat.test.js",
+    "backend/profileChatRecordRoutes.test.js",
+    "backend/privateResearchReadiness.test.js",
+    "test-support/sharedAICredits.emulator.mjs"
+  ],
+  "handoffFile": "review/THREE_TASK_IMPLEMENTATION_HANDOFF.json",
+  "ignoredArtifacts": "Existing .local-experiment-state verification receipts and dist/dist-backend build outputs; no owner spending files or experiment runtime records modified",
+  "notPerformed": ["paid inference", "quota reset", "production balance write", "real enrollment", "commit", "push", "deployment", "accepted-evidence gate activation"]
+}

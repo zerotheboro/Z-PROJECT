@@ -50,6 +50,7 @@ export type ComparisonEngineData = {
 };
 
 export type SpatialMemoryEngineData = {
+  runtime?: import("./economics9708/runtime").MappedRuntime;
   title: string;
   locations: readonly string[];
   pairings: readonly {

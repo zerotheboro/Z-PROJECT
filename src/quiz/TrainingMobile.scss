@@ -1,0 +1,141 @@
+// One compact layout for phones and short phone-landscape viewports. No global
+// brand tokens, desktop rules, method stages or content are changed here.
+@mixin compact-layout {
+  .training-page,
+  .assessment.assessment-v2 {
+    --training-mobile-gutter: clamp(0.5rem, 2.5vw, 1rem);
+    --training-mobile-inset: clamp(0.625rem, 2.5vw, 1rem);
+    --training-reading-inset: clamp(0.375rem, 1.5vw, 0.75rem);
+    --training-mobile-gap: clamp(0.75rem, 2vw, 1.125rem);
+    --fs-display: clamp(2rem, 7vw, 3rem);
+    --fs-h1: clamp(1.75rem, 6.5vw, 2.5rem);
+    --fs-h2: clamp(1.5rem, 5.5vw, 2rem);
+    --fs-body: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);
+    --fs-button: clamp(0.9375rem, 0.9rem + 0.4vw, 1rem);
+    min-width: 0;
+    padding: calc(5.5rem + var(--training-mobile-gap)) var(--training-mobile-gutter)
+      calc(5rem + env(safe-area-inset-bottom, 0px));
+    :where(section, article, div, figure, fieldset, input, textarea, select) { min-width: 0; }
+    :where(p, li, h1, h2, h3, button, label, summary, a) { overflow-wrap: anywhere; }
+    :where(input, textarea, select, button) { max-width: 100%; }
+    :where(input, textarea, select) { font-size: 1rem; }
+    h1, h2, h3 { max-width: 100%; }
+    button { white-space: normal; min-height: 44px; }
+  }
+
+  .training-page {
+    .training-hero,
+    .training-streak-card,
+    .training-access-card,
+    > section:not(.training-hero):not(.training-streak-card):not(.training-access-card) {
+      width: 100%; padding: var(--training-mobile-inset);
+      margin-block: 0 var(--training-mobile-gap);
+    }
+    > section:not(.training-hero):not(.training-streak-card):not(.training-access-card).training-entry-options { padding: 0; }
+    .training-hero h1 { line-height: 1.05; }
+    .training-streak-card h2 { font-size: var(--fs-h2); }
+    .training-entry-card { min-width: 0; padding: var(--training-mobile-inset); }
+    .training-access-usage,
+    .training-entry-options,
+    .method-picker-grid { grid-template-columns: minmax(0, 1fr); }
+
+    // The page may grow; its heading/footer must not collapse the list on short
+    // screens. Retain the existing scroll region, thin scrollbar and shadows.
+    .method-picker { max-height: none; }
+    .method-picker-groups {
+      flex: none; min-height: 16rem; max-height: clamp(16rem, 55svh, 30rem);
+      align-content: start; gap: var(--training-mobile-gap);
+      margin-block: var(--training-mobile-gap);
+    }
+    .method-picker-group,
+    .method-picker-grid { min-width: 0; }
+    .method-picker-heading,
+    .method-picker-actions {
+      display: flex; align-items: stretch; flex-direction: column;
+      gap: var(--training-mobile-gap);
+    }
+    .method-picker-heading > p { white-space: normal; }
+    .method-picker-group h3 { font-size: clamp(1.25rem, 5vw, 1.625rem); }
+    .method-picker .method-picker-grid .method-picker-card {
+      min-height: clamp(8rem, 22vw, 10rem); padding: var(--training-mobile-inset);
+    }
+    .method-picker-card strong { font-size: clamp(1.3rem, 5vw, 1.65rem); line-height: 1.15; }
+    .method-picker-card .method-picker-description { font-size: 1rem; line-height: 1.6; }
+    .method-picker-actions { padding-top: var(--training-mobile-gap); }
+    > section.method-picker .method-picker-actions button { width: 100%; margin: 0; }
+  }
+
+  .assessment.assessment-v2 {
+    .learning-situation,
+    .baseline-challenge,
+    .method-introduction,
+    .method-lab,
+    .method-match,
+    .reflection { width: 100%; min-width: 0; padding: var(--training-mobile-inset); }
+    h2 { font-size: var(--fs-h2); line-height: 1.1; }
+    h3 { font-size: clamp(1.2rem, 4.5vw, 1.5rem); line-height: 1.25; margin-top: var(--training-mobile-gap); }
+    p, li { font-size: var(--fs-body); line-height: 1.65; }
+    section > p:first-child { font-size: 0.75rem; letter-spacing: 0.08em; }
+    ul, ol { padding-left: 1.25rem; margin-block: var(--training-mobile-gap); }
+    .option-grid,
+    .cornell-columns,
+    .four-by-four-grid,
+    .four-by-four-response-grid { grid-template-columns: minmax(0, 1fr); }
+    .study-content,
+    .cornell-source,
+    .cornell-sheet,
+    .four-by-four-source,
+    .four-by-four-item,
+    .four-by-four-response,
+    .problem-rule,
+    .memory-pair,
+    .doodle-canvas-panel { padding: var(--training-mobile-inset); }
+    .study-content { margin-block: var(--training-mobile-gap); }
+    :where(.study-content, .cornell-source, .four-by-four-source):has(> .economics-study-layout) {
+      padding-inline: var(--training-reading-inset);
+    }
+    // Do not charge a second reading inset inside an already padded source pane.
+    .study-content .study-content,
+    .cornell-source .study-content,
+    .four-by-four-source .study-content { padding-inline: 0; margin-inline: 0; border-left: 0; }
+    .economics-study-passage p,
+    .economics-study-passage li { font-size: var(--fs-body); line-height: 1.55; }
+    .economics-study-passage p { margin-bottom: 0.75rem; }
+    .economics-reading-objective { margin-bottom: 0.875rem; }
+    .economics-reading-objective ul { padding-inline-start: 1.125em; margin-block: 0 0.75rem; }
+    .economics-reading-objective li + li { margin-top: 0.4rem; }
+    .economics-reading-heading { font-size: 1.125rem; margin-block: 0 0.625rem; }
+    .method-introduction ol { padding: var(--training-mobile-inset) var(--training-mobile-inset) var(--training-mobile-inset) 2rem; }
+    .method-lab-progress,
+    .method-match-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: var(--training-mobile-gap); }
+    .method-lab-progress span,
+    .method-match-header span { max-width: 100%; overflow-wrap: anywhere; letter-spacing: 0.06em; }
+    .cornell-cues { border-right: 0; border-bottom: 2px solid rgba(245,245,245,0.12); }
+    .memory-pair { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .assessment-navigation { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .assessment-navigation button { flex: 1 1 9rem; margin: 0; }
+    .training-system-message,
+    .training-save-toolbar,
+    .training-save-error { width: 100%; max-width: 100%; }
+    .training-system-message { padding: var(--training-mobile-inset); }
+    .training-save-toolbar { align-items: stretch; flex-direction: column; }
+    .training-save-toolbar button { width: 100%; margin: 0; }
+
+    .economics-topic-image { max-inline-size: 100%; }
+    .economics-diagram svg { display: block; max-width: 100%; height: auto; }
+    .economics-study-layout .economics-topic-image,
+    .study-content:has(> .economics-topic-images) .economics-topic-image {
+      float: none; width: auto; max-inline-size: 100%; margin: 0 auto var(--training-mobile-gap);
+    }
+    .doodle-study-layout { grid-template-columns: minmax(0, 1fr); gap: var(--training-mobile-gap); }
+    .doodle-study-layout .economics-study-layout .economics-study-illustration {
+      float: none; width: 100%; margin: 0 0 var(--training-mobile-gap);
+    }
+    .doodle-study-layout .economics-study-layout .economics-topic-image img { max-height: none; }
+    .doodle-study-layout > .doodle-canvas-panel { position: static; }
+    .doodle-canvas-panel canvas { height: clamp(12rem, 40svh, 18rem); }
+    .two-x-video-player { margin-block: var(--training-mobile-gap); }
+    .two-x-video-player iframe,
+    .economics-video-player iframe { max-width: 100%; min-width: 0; }
+  }
+}

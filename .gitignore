@@ -28,3 +28,6 @@ dist-stage2
 
 # env
 .env
+# Private local account chat allowance receipts; never commit or deploy.
+.local-profile-chat-state/
+.local-experiment-state/

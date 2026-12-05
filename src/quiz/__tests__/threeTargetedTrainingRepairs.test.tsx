@@ -171,8 +171,8 @@ describe("identified Feynman study duration", () => {
   });
 
   it("leaves Baseline and Active Recall durations unchanged", () => {
-    expect(baselineConceptContentSets.map(item => item.studyTime)).toEqual([35, 35, 35]);
-    expect(baselineMemoryContentSets.map(item => item.studyTime)).toEqual([30, 30, 30]);
-    expect(activeRecallExperiment.studyTime).toBe(30); expect(activeRecallExperiment.retrievalTime).toBe(30);
+    expect(baselineConceptContentSets.map(item => item.studyTime)).toEqual([60, 60, 60]);
+    expect(baselineMemoryContentSets.map(item => item.studyTime)).toEqual([60, 60, 60]);
+    expect(activeRecallExperiment.studyTime).toBe(60); expect(activeRecallExperiment.retrievalTime).toBe(60);
   });
 });

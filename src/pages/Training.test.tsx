@@ -157,6 +157,7 @@ import Training from "./Training";
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
 });
 
 beforeEach(() => {
@@ -236,6 +237,41 @@ function renderTraining() {
 }
 
 describe("training entry choices", () => {
+  it.each([323, 375, 390, 1280])("keeps accessible primary/secondary order and every existing action at %spx", width => {
+    const query = { matches: width <= 720, addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    vi.stubGlobal("matchMedia", () => query);
+    renderTraining();
+    const testMe = screen.getByRole("heading", { name: "Test me" });
+    const individual = screen.getByRole("heading", { name: "Individual methods" });
+    const daily = screen.getByText("DAILY TRAINING");
+    const premium = screen.getByRole("button", { name: "Sign in to upgrade" });
+    expect(testMe.compareDocumentPosition(individual) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    if (width <= 720) {
+      expect(individual.compareDocumentPosition(daily) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(daily.compareDocumentPosition(premium) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(screen.getByRole("region", { name: "Study content options" }).closest(".training-hero")).toBeTruthy();
+    } else {
+      expect(daily.compareDocumentPosition(testMe) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(screen.getByRole("region", { name: "Study content options" }).closest(".training-hero")).toBeNull();
+    }
+    expect(screen.getAllByText("DAILY TRAINING")).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "Start assessment" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "Choose methods" })).toHaveLength(1);
+    expect(accessMocks.start).not.toHaveBeenCalled();
+    expect(billingMocks.checkout).not.toHaveBeenCalled();
+  });
+  it("retains the selected topic and does not reserve Training when the mobile layout changes", () => {
+    let resize = () => {};
+    const query = { matches: true, addEventListener: (_event: string, listener: () => void) => { resize = listener; }, removeEventListener: vi.fn() };
+    vi.stubGlobal("matchMedia", () => query);
+    renderTraining();
+    fireEvent.change(screen.getByRole("combobox", { name: "Training subject" }), { target: { value: "9708" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Economics topic" }), { target: { value: "2.2" } });
+    act(() => { query.matches = false; resize(); });
+    expect(screen.getByRole("combobox", { name: "Economics topic" })).toHaveProperty("value", "2.2");
+    expect(accessMocks.start).not.toHaveBeenCalled(); expect(billingMocks.checkout).not.toHaveBeenCalled();
+    expect(screen.getByText("DAILY TRAINING").compareDocumentPosition(screen.getByRole("heading", { name: "Test me" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
   it("passes the selected Economics topic through the actual Test Me entry", async () => {
     renderTraining();
     fireEvent.change(screen.getByRole("combobox",{name:"Training subject"}),{target:{value:"9708"}});

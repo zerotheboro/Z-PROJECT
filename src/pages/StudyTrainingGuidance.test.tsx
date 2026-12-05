@@ -49,12 +49,12 @@ import "../quiz/timedActivities/PostSleepPanel";
 import { studyTrainingLink, studyTrainingTopic } from "../services/studyTrainingGuidance";
 
 function Location() { const l = useLocation(); return <output data-testid="location">{l.pathname + l.search}</output>; }
-function App({ entry = "/training/profile" }: { entry?: string }) {
+function App({ entry = "/training/profile?economics=1.5" }: { entry?: string }) {
   return <MemoryRouter initialEntries={[entry]}><Routes>
     <Route path="/training/profile" element={<LearningProfilePage />} />
     <Route path="/training" element={<><Training /><Link to="/training/profile">Back to profile</Link></>} />
     <Route path="/training/assessment" element={<p>Existing assessment route</p>} />
-    <Route path="/training/choose" element={<><ChooseMethods /><p>Existing method selection route</p></>} />
+    <Route path="/training/choose" element={<><ChooseMethods /><p>Existing method selection route</p><Link to="/training/profile">Back to profile</Link></>} />
   </Routes><Location /></MemoryRouter>;
 }
 const panel = () => within(screen.getByRole("region", { name: "A next step from your Learning Profile" }));
@@ -85,24 +85,27 @@ it.each(["1.5", "2.2"])("recomputes %s advice from accepted completion evidence 
   mocks.snapshot = fixture.snapshot;
   render(<App />); await screen.findByRole("region", { name: "Your Study Strategy" });
   fireEvent.change(strategy().getByLabelText("Economics topic"), { target: { value: topic } });
-  expect(strategy().getByRole("link", { name: "Open Training" }).getAttribute("href")).toBe(`/training?studyTopic=${topic}`);
-  fireEvent.click(strategy().getByRole("link", { name: "Open Training" }));
-  await screen.findByRole("button", { name: "Use this topic" });
+  const result = recommendEconomicsStudy("strategy-student-a", topic, fixture.snapshot.strategyEvidence!.rows);
+  if (result.status !== "recommended") throw new Error("Missing fixture recommendation");
+  const method = result.recommendation.methodId;
+  expect(strategy().getByRole("link", { name: /Practise with/ }).getAttribute("href")).toContain(`/training/choose?economics=${topic}&studyMethod=${method}`);
+  fireEvent.click(strategy().getByRole("link", { name: /Practise with/ }));
+  await screen.findByRole("button", { name: "Use suggested topic and method" });
   expect(mocks.read).toHaveBeenLastCalledWith("strategy-student-a");
-  expect(panel().getByRole("heading", { name: topic === "1.5" ? "Distinguish utilisation from capacity" : "Relate PED to expenditure" })).toBeTruthy();
-  expect(panel().getByText(topic === "1.5" ? "Feynman Technique" : /^divide steps$/i)).toBeTruthy();
-  expect(panel().getByText("Limited recorded answer evidence")).toBeTruthy();
-  expect(content().getByLabelText("Training subject")).toHaveProperty("value", "general");
+  const guidance = within(screen.getByRole("region", { name: "Individual Training study suggestion" }));
+  expect(guidance.getByText(/focus is advisory/)).toBeTruthy();
+  expect(guidance.getByText(topic === "1.5" ? "Feynman Technique" : /^divide steps$/i)).toBeTruthy();
+  expect(screen.getByText("0 / 3 selected")).toBeTruthy();
   expect(mocks.reserve).not.toHaveBeenCalled(); expect(mocks.save).not.toHaveBeenCalled();
-  fireEvent.click(panel().getByRole("button", { name: "Use this topic" }));
-  expect(content().getByLabelText("Economics topic")).toHaveProperty("value", topic);
+  fireEvent.click(guidance.getByRole("button", { name: "Use suggested topic and method" }));
+  expect(screen.getByLabelText("Economics topic")).toHaveProperty("value", topic);
   expect(mocks.reserve).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "Start assessment" }));
+  fireEvent.click(screen.getByRole("button", { name: "Start training" }));
   await screen.findByText("Existing assessment route");
   expect(mocks.reserve).toHaveBeenCalledTimes(1);
-  expect(mocks.reserve).toHaveBeenCalledWith(mocks.auth.currentUser, expect.objectContaining({ mode: "auto", methodIds: [] }));
+  expect(mocks.reserve).toHaveBeenCalledWith(mocks.auth.currentUser, expect.objectContaining({ mode: "manual", methodIds: [method] }));
   const draft = mocks.save.mock.calls[0][0] as TrainingDraft;
-  expect(draft.selectedMethods).toEqual([]); expect(draft.internalState.curriculum?.named.economics9708).toMatchObject({ topicId: topic, activityVersion: "mapped-1" });
+  expect(draft.selectedMethods).toEqual([method]); expect(draft.internalState.curriculum?.named.economics9708).toMatchObject({ topicId: topic, activityVersion: "mapped-1" });
   expect(JSON.stringify(fixture.request)).toBe(frozen);
   expect(getStudyComparison(mocks.auth.currentUser, topic)?.trainingOpenedAt).toBeTruthy();
 });
@@ -136,18 +139,18 @@ it("lets the student change the suggested whole topic without altering method ch
   expect(mocks.reserve).not.toHaveBeenCalled();
 });
 
-it("uses newer accepted evidence arriving between the Profile suggestion and Training arrival", async () => {
+it("rejects a stale handoff when newer accepted evidence changes the suggestion before Training arrival", async () => {
   mocks.snapshot = followProfile([followRecord({ wrong: ["ec9708-1.5-lab-1-v1"] })]);
   render(<App />); await screen.findByRole("region", { name: "Your Study Strategy" });
-  expect(strategy().getByRole("heading", { name: "Distinguish utilisation from capacity" })).toBeTruthy();
+  expect(strategy().getByLabelText("Learning focus").textContent).toContain("Distinguish utilisation from capacity");
   mocks.snapshot = followProfile([followRecord({ wrong: ["ec9708-1.5-lab-1-v1"] }), laterFollowRecord()]);
-  fireEvent.click(strategy().getByRole("link", { name: "Open Training" })); await screen.findByRole("button", { name: "Use this topic" });
-  expect(panel().getByRole("heading", { name: "Explain changes in productive capacity" })).toBeTruthy();
-  expect(panel().queryByRole("heading", { name: "Distinguish utilisation from capacity" })).toBeNull();
+  fireEvent.click(strategy().getByRole("link", { name: /Practise with/ })); await screen.findByText(/earlier suggestion could not be confirmed/);
+  expect(screen.queryByRole("button", { name: "Use suggested topic and method" })).toBeNull();
   expect(mocks.reserve).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("link", { name: "Back to profile" }));
   await screen.findByRole("region", { name: "Your Study Strategy" });
-  expect(strategy().getByRole("heading", { name: "Explain changes in productive capacity" })).toBeTruthy();
+  fireEvent.change(strategy().getByLabelText("Economics topic"), { target: { value: "1.5" } });
+  expect(strategy().getByLabelText("Learning focus").textContent).toContain("Explain changes in productive capacity");
 });
 
 it("refreshes by rereading current evidence, without restoring consent or a method from the URL", async () => {

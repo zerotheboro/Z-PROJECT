@@ -26,13 +26,15 @@ vi.mock("../components/TrainingAccessCard", () => ({ default: () => <p>Existing 
 vi.mock("../components/TrainingStreakCard", () => ({ default: () => <p>Existing streak</p> }));
 import YourStudyStrategy from "../components/YourStudyStrategy";
 import Training from "./Training";
+import ChooseMethods from "../quiz/ChooseMethods";
 
 function Profile() {
   const [data, setData] = useState(mocks.latest!);
   return <main className="cumulative-profile"><YourStudyStrategy ownerUid={mocks.auth.currentUser!.uid} snapshot={data} refresh={() => setData(mocks.latest!)} /></main>;
 }
-function App() { return <MemoryRouter initialEntries={["/training/profile"]}><Routes>
-  <Route path="/training/profile" element={<Profile />} /><Route path="/training" element={<><Training /><Link to="/training/profile">Return to profile</Link></>} />
+function App() { return <MemoryRouter initialEntries={["/training/profile?economics=1.5"]}><Routes>
+  <Route path="/training/profile" element={<Profile />} /><Route path="/training" element={<><Training /><Link to="/training/profile?economics=1.5">Return to profile</Link></>} />
+  <Route path="/training/choose" element={<><ChooseMethods /><Link to="/training/profile?economics=1.5">Return to profile</Link></>} />
 </Routes></MemoryRouter>; }
 const panel = () => within(screen.getByRole("region", { name: "Your Study Strategy" }));
 const report = () => within(screen.getByRole("complementary", { name: "Recommendation follow-through" }));
@@ -44,8 +46,8 @@ afterEach(() => { cleanup(); resetStudyFollowThroughSession(); vi.useRealTimers(
 it("observes the actual Training route but never infers an attempt or reserves quota merely from opening it", async () => {
   render(<App />); await screen.findByRole("complementary", { name: "Recommendation follow-through" });
   expect(report().getByText(/Training page opened: not observed here/)).toBeTruthy();
-  fireEvent.click(panel().getByRole("link", { name: "Open Training" }));
-  expect(screen.getByRole("heading", { name: "Train how you learn." })).toBeTruthy(); expect(mocks.start).not.toHaveBeenCalled();
+  fireEvent.click(panel().getByRole("link", { name: /Practise with/ }));
+  expect(screen.getByRole("heading", { name: "Train your way" })).toBeTruthy(); expect(mocks.start).not.toHaveBeenCalled();
   expect(getStudyComparison(mocks.auth.currentUser, "1.5")?.trainingOpenedAt).toBe(FOLLOW_DISPLAY);
   fireEvent.click(screen.getByRole("link", { name: "Return to profile" }));
   await screen.findByRole("complementary", { name: "Recommendation follow-through" });
@@ -56,7 +58,7 @@ it("updates advice after accepted Feynman evidence and clearly separates new per
   render(<App />); await screen.findByRole("complementary", { name: "Recommendation follow-through" });
   const old = followRecord({ wrong: ["ec9708-1.5-lab-1-v1"] }); mocks.latest = followProfile([old, laterFollowRecord()]);
   fireEvent.click(panel().getByRole("button", { name: "Refresh study strategy" }));
-  expect(panel().getByRole("heading", { name: "Explain changes in productive capacity" })).toBeTruthy();
+  expect(panel().getByLabelText("Learning focus").textContent).toContain("Explain changes in productive capacity");
   expect(report().getByText(/1 accepted session record is newly visible/)).toBeTruthy();
   expect(report().getByText(/consistent with the suggestion, not proof it was followed or caused a change/)).toBeTruthy();
   expect(report().getByText(/Familiar questions were repeated/)).toBeTruthy();

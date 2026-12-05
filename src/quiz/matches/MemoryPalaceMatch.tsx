@@ -1,3 +1,6 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
+import EconomicsMemoryPalace from "../economics9708/EconomicsMemoryPalace";
+import { palaceForRuntime } from "../economics9708/memoryPalaceContent";
 import {
   useTrainingState as useState
 } from "../trainingProgressState";
@@ -28,6 +31,7 @@ function MemoryPalaceMatch({
   originalScore,
   onComplete
 }: Props) {
+  const palace = palaceForRuntime(data.runtime);
 
   const [stage, setStage] =
     useState<Stage>("encode");
@@ -118,7 +122,7 @@ function MemoryPalaceMatch({
 
       {/* ENCODE */}
 
-      {stage === "encode" && (
+      {stage === "encode" && (palace.length ? <EconomicsMemoryPalace lessonFirst objectives={palace} onReady={() => setStage("retrieve")} /> : (
         <div>
 
           <p>
@@ -134,7 +138,7 @@ function MemoryPalaceMatch({
             and place each item there.
           </p>
 
-          <div className="memory-palace-pairs">
+          <EconomicsInlineStudy><div className="memory-palace-pairs">
 
             {
               data
@@ -167,7 +171,7 @@ function MemoryPalaceMatch({
                 )
             }
 
-          </div>
+          </div></EconomicsInlineStudy>
 
           <p>
             Try to make each mental
@@ -184,7 +188,7 @@ function MemoryPalaceMatch({
           </button>
 
         </div>
-      )}
+      ))}
 
       {/* RETRIEVE */}
 

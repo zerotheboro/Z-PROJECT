@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import { useTrainingState as useState } from "../trainingProgressState";
 import type { AbbreviationEngineData, MatchEngineProps } from "../methodEngineTypes";
 import { MultipleChoiceRunner, scoreMultipleChoice, TextResponse, useExperimentTimer, VerificationConfidence } from "../engines/shared";
@@ -23,7 +24,7 @@ function AbbreviationMatch({ method, data, originalScore, onComplete }: Props) {
   }
 
   return <section className="method-match-experiment">
-    {stage === "study" && <div><p>{data.title.toUpperCase()}</p><h2>{data.topic}</h2><ol>{data.items.map((item) => <li key={item}>{item}</li>)}</ol><button type="button" onClick={() => setStage("create")}>Create an abbreviation</button></div>}
+    {stage === "study" && <div><p>{data.title.toUpperCase()}</p><h2>{data.topic}</h2><EconomicsInlineStudy><ol>{data.items.map((item) => <li key={item}>{item}</li>)}</ol></EconomicsInlineStudy><button type="button" onClick={() => setStage("create")}>Create an abbreviation</button></div>}
     {stage === "create" && <div><h2>Create a compact abbreviation, acronym, or mnemonic.</h2><TextResponse value={mnemonic} onChange={setMnemonic} placeholder="Create your abbreviation or mnemonic..."/><button type="button" disabled={mnemonic.trim().length < 2} onClick={() => setStage("recall")}>Use my mnemonic</button></div>}
     {stage === "recall" && <div><h2>Use your mnemonic to reconstruct the original items.</h2><TextResponse value={recall} onChange={setRecall} placeholder="Recall the original items..."/><button type="button" disabled={recall.trim().length < 10} onClick={() => setStage("test")}>Continue to test</button></div>}
     {stage === "test" && <div><p>VERIFICATION TEST</p><p>Question {questionIndex + 1}{" / "}{data.questions.length}</p><MultipleChoiceRunner question={currentQuestion}

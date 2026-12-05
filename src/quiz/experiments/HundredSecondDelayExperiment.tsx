@@ -5,13 +5,15 @@ import type { LabEngineProps, MatchEngineProps, WallStareEngineData } from "../m
 import { useTimedActivityIdentity } from "../timedActivities/TimedActivityIdentity";
 import { activityKey } from "../timedActivities/commitment";
 import { useCommitment } from "../timedActivities/useCommitment";
-import { commitmentDisclosure, CommitmentNotice } from "../timedActivities/CommitmentNotice";
+import { commitmentDisclosure, CommitmentNotice, CommitmentWarning, InterruptionIndicator } from "../timedActivities/CommitmentNotice";
 import { EconomicsPassageLayout } from "../economics9708/EconomicsStudyLayout";
-import EconomicsTopicImages from "../economics9708/EconomicsTopicImages";
+import EconomicsPassageImages from "../economics9708/EconomicsPassageImages";
+import { economicsLearningPassages } from "../economics9708/learningPassages";
 import { requireEconomicsPack } from "../economics9708/packs";
 import { mapTopicLearningContent } from "../economics9708/objectives";
 
-export const HUNDRED_SECOND_DELAY_MS = 100_000;
+const DELAY_WAIT_MS = 300_000;
+const delayOptions = { monitorFocus: true, legacyDurationsMs: [100_000] } as const;
 type LabProps = LabEngineProps<WallStareEngineData>;
 type MatchProps = MatchEngineProps<WallStareEngineData>;
 type Props = LabProps & { phase: "lab" } | MatchProps & { phase: "match" };
@@ -30,7 +32,7 @@ function HundredSecondDelayActivity(props: Props) {
   const { elapsedMs } = useExperimentTimer({ startImmediately: true });
   const identity = useTimedActivityIdentity(), scope = useTrainingScopeName();
   const monitor = useCommitment(identity ? activityKey(identity, `hundred-second-delay:${scope}`) : null,
-    HUNDRED_SECOND_DELAY_MS, stage === "wait");
+    DELAY_WAIT_MS, stage === "wait", 1500, delayOptions);
   // A read of the durable timer on mount can discover that its start committed
   // immediately before the draft stage write was interrupted.
   const timer = monitor.timer;
@@ -38,20 +40,20 @@ function HundredSecondDelayActivity(props: Props) {
   const missing = monitor.loaded && stage !== "study" && stage !== "restudy" && !timer;
   const invalid = timer?.status === "invalid" && stage !== "restudy" || missing;
   const finished = timer?.status === "finished" && !monitor.error;
-  const image = useMemo(() => {
+  const passages = useMemo(() => {
     const topic = /^ec9708-(\d+)_(\d+)-/.exec(contentSetId ?? "");
-    if (!topic) return null;
+    if (!topic) return [];
     const topicId = `${topic[1]}.${topic[2]}`, ids = new Set(data.questions.map(q => q.id));
     const mapping = mapTopicLearningContent(requireEconomicsPack(topicId));
     const objectives = mapping.questions.filter(q => q.phase === (props.phase === "lab" ? "lab" : "verification") && ids.has(q.questionId)).flatMap(q => q.objectiveIds);
-    return <EconomicsTopicImages topicId={topicId} objectiveIds={objectives} />;
+    return economicsLearningPassages(topicId, objectives);
   }, [contentSetId, data.questions, props.phase]);
   useEffect(() => {
     // Reconcile the interrupted timer-start/draft-write window before exposing
     // source material, and attach monitoring only to the waiting stage.
     if ((stage === "study" && timer || stage === "restudy" && timer?.status === "running") && !monitor.error) setStage("wait");
-    if (view === "wait" && finished && document.visibilityState !== "hidden" && monitor.confirmFinished()) setStage("test");
-  }, [stage, view, timer, monitor.error]);
+    if (view === "wait" && finished && monitor.isPresent && !monitor.hasUnacknowledgedWarning && document.visibilityState !== "hidden" && monitor.confirmFinished()) setStage("test");
+  }, [stage, view, timer, monitor.error, monitor.isPresent, monitor.hasUnacknowledgedWarning]);
 
   const begin = () => {
     if (!monitor.loaded || monitor.error || document.visibilityState === "hidden") return;
@@ -70,20 +72,23 @@ function HundredSecondDelayActivity(props: Props) {
   };
   return <section className="hundred-second-delay-method">
     <h2>{name}</h2>
+    <CommitmentWarning monitor={monitor} />
+    {timer?.durationMs === 100_000 && <p>This saved delay keeps its original 100-second deadline.</p>}
     {monitor.error && <><p role="alert">{monitor.error} This attempt cannot be submitted.</p><button type="button" onClick={monitor.refresh}>Retry timer recovery</button></>}
     {!monitor.loaded ? <p role="status">Checking the saved countdown…</p> : invalid ? <>
       <CommitmentNotice exits={timer?.exits ?? 0} invalid reason={missing ? "The saved countdown is unavailable. This attempt cannot be scored." : timer?.reason} />
       <button type="button" disabled={Boolean(monitor.error)} onClick={restartStudy}>Restart from the study passage</button>
     </> : (view === "study" || view === "restudy") && !monitor.error ? <>
       <h3>{data.topic}</h3>
-      <StudyPanel><EconomicsPassageLayout image={image}>{data.material.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</EconomicsPassageLayout></StudyPanel>
-      <p>When you are ready, the passage and illustration will disappear for 100 seconds. Questions unlock afterward.</p>
+      <StudyPanel><EconomicsPassageLayout image={<EconomicsPassageImages passages={passages} />} passages={passages}>{data.material.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</EconomicsPassageLayout></StudyPanel>
+      <p>When you are ready, the passage and illustration will disappear for 5 minutes. Questions unlock afterward.</p>
       <p>{commitmentDisclosure}</p>
       <button type="button" onClick={begin}>I'm ready</button>
     </> : view === "wait" ? <>
       <p>Wait without looking at notes or other learning material.</p>
       <CommitmentNotice exits={timer?.exits ?? 0} />
-      <p className="training-timer-value" role="timer" aria-live="off" aria-label="100-second delay time remaining">{Math.floor(monitor.remaining / 60)}:{String(monitor.remaining % 60).padStart(2, "0")}</p>
+      <div className="commitment-timer-row"><p className="training-timer-value" role="timer" aria-live="off" aria-label="5-minute delay time remaining">{Math.floor(monitor.remaining / 60)}:{String(monitor.remaining % 60).padStart(2, "0")}</p>
+        <InterruptionIndicator exits={timer?.exits ?? 0} /></div>
       <p role="status">{finished ? "The wait is complete. Return to this tab to answer the questions." : "Questions unlock when the countdown reaches zero."}</p>
     </> : !finished || monitor.error ? <p role="alert">The completed countdown could not be confirmed. No result can be submitted.</p> : view === "test" ?
       <MultipleChoiceRunner question={data.questions[index]} selectedAnswer={answers[data.questions[index].id]}

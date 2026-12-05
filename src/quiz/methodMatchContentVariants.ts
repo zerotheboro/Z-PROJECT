@@ -650,7 +650,7 @@ export const methodMatchContentVariants = {
   "ten-minute-wall-stare": [
     {
       method: "ten-minute-wall-stare" as const,
-      title: "10 MIN WALL STARE · ROUND 2",
+      title: "5 MIN WALL STARE · ROUND 2",
       topic: "How dunes move",
       material: "Wind lifts or rolls loose sand grains. When wind slows or encounters an obstacle, grains settle. More sand tends to accumulate on the windward side and move over the crest, so a dune can migrate downwind over time.",
       questions: [
@@ -661,7 +661,7 @@ export const methodMatchContentVariants = {
     },
     {
       method: "ten-minute-wall-stare" as const,
-      title: "10 MIN WALL STARE · ROUND 2",
+      title: "5 MIN WALL STARE · ROUND 2",
       topic: "How leaves exchange gases",
       material: "Small pores called stomata connect internal leaf spaces with the air. Carbon dioxide diffuses inward for photosynthesis, while oxygen and water vapor can diffuse outward. Guard cells adjust pore opening and help balance gas exchange with water loss.",
       questions: [

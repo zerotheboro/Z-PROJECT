@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useId, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useStudyStrategyEvidence } from "../hooks/useStudyStrategyEvidence";
 import { useStudyFollowThrough } from "../hooks/useStudyFollowThrough";
 import { recommendEconomicsStudy } from "../quiz/economics9708/studyRecommendations";
@@ -9,17 +9,62 @@ import { isTrainingMethodId } from "../quiz/type";
 import type { CumulativeProfileSnapshot } from "../services/cumulativeProfileReader";
 import type { StudyRecommendation } from "../quiz/economics9708/studyRecommendations";
 import type { EconomicsObjectiveEvidence } from "../quiz/economics9708/assessmentEvidence";
+import { mapTopicLearningContent } from "../quiz/economics9708/objectives";
+import { requireEconomicsPack } from "../quiz/economics9708/packs";
 import "./YourStudyStrategy.scss";
-import { studyTrainingLink } from "../services/studyTrainingGuidance";
+import { individualStudyLink, rememberIndividualStudyHandoff } from "../services/individualStudyHandoff";
+import { auth } from "../firebase";
+import { localLearningDecisionContext, localLearningIntelligenceEnabled } from "../services/learningIntelligenceConfig";
+import type { LearningDecisionContext, LearningPolicyPin } from "../quiz/economics9708/learningIntelligencePolicy";
+import { assertTaskClassification } from "../quiz/economics9708/learningPillars";
+import type { TrainingMethodId } from "../quiz/type";
 
-const strength = { "repeated-recorded-errors": "Several recorded questions suggest a review",
-  "limited-recorded-answers": "Limited recorded answer evidence", "task-suitability-only": "Task-based suggestion · not personalised performance evidence" };
-const purpose = { "review-recorded-error": "Review this concept", "cover-unassessed-content": "Explore this part of the topic",
-  consolidate: "Consolidate your understanding", "future-retention-check": "Plan a later check" };
+// Presentation summaries of the existing canonical procedures, not suitability
+// rules. The engine alone selects the objective, question, pillars and method.
+const methodReason: Partial<Record<TrainingMethodId, string>> = {
+  "active-recall": "retrieving the material without looking, then checking gaps",
+  "leitner-system": "testing recall with cards and revisiting missed items",
+  "memory-palace": "linking information to familiar locations and using those cues to retrieve it",
+  feynman: "explaining the concept in your own words and checking unclear parts",
+  "one-sentence": "expressing the central idea in one accurate sentence and checking its meaning",
+  "divide-steps": "breaking the process into smaller steps and reconstructing their sequence",
+  "capture-create": "capturing key knowledge and creating examples of how and when to apply it",
+  "kidlin-rule": "clarifying the situation and rewriting the problem as a precise actionable statement"
+};
+const taskWords = {
+  REMEMBER: "remembering key information", UNDERSTAND: "understanding ideas", CALCULATE: "working through calculations",
+  INTERPRET: "interpreting diagrams or results", APPLY: "using ideas in a situation", COMPARE_EVALUATE: "comparing ideas or judging a claim"
+};
+function StudyStrategyReason({ recommendation: r }: { recommendation: StudyRecommendation }) {
+  const i = r.intelligence, procedure = methodReason[r.methodId];
+  let classified = false;
+  try { if (i && procedure) { assertTaskClassification(i.task); classified = true; } } catch { /* Keep the existing safe explanation. */ }
+  if (!i || !classified) return <p>{procedure ? `${getMethodName(r.methodId)} suits this focus because it offers practice in ${procedure}.` : r.explanation}</p>;
+  return <p>{getMethodName(r.methodId)} fits a task that involves {taskWords[i.task.primary]}. It gives you practice in {procedure}.</p>;
+}
+function taskEvidence(r: StudyRecommendation) {
+  try { if (r.intelligence) {
+    assertTaskClassification(r.intelligence.task);
+    const t = r.intelligence.task;
+    return `This focus involves ${[t.primary, ...t.secondary].map(p => taskWords[p]).join(" and ")}. The method is matched to that task.`;
+  } } catch { /* Keep the unclassified explanation safe. */ }
+  return "The suggestion matches the topic's learning task and the method's study approach.";
+}
+function personalEvidence(r: StudyRecommendation, synthetic: boolean) {
+  if (synthetic) return "Synthetic preview only — not verified personal evidence.";
+  const i = r.intelligence;
+  if (i && i.context.source !== "curriculum-only" && i.crossTopic.influence === "exploratory-familiar-method" && i.usedEvidenceReferences.length)
+    return "A related recorded task helped suggest this method.";
+  const recorded = r.evidenceReferences.some(ref => ref.role === "scored") && r.evidenceStrength !== "task-suitability-only" &&
+    (!i || i.personalEvidenceStatus === "accepted-recorded-task-performance");
+  if (!recorded) return "No qualified personal assessment evidence is available for this focus.";
+  return r.purpose === "review-recorded-error" ? "Your recorded assessment answers suggest reviewing this focus."
+    : "Your recorded assessment answers informed this focus.";
+}
 const phase = { "baseline-post-study": "Baseline · after studying", "method-lab": "Method Lab", "method-match": "Top-two verification" };
 const date = (value: string | null) => value ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value)) + " UTC" : "Completion date not recorded";
 function importantLimits(r: StudyRecommendation) {
-  const limits = new Set(r.limitations), messages = ["This suggests a suitable task, not your best method. Answers and study times are reported by the student; outside study is unknown."];
+  const limits = new Set(r.limitations), messages: string[] = [];
   if (limits.has("historical-objective-context-unavailable") || limits.has("incomplete-answer-capture-in-supplied-history")) messages.push("Some saved sessions have less answer detail. Advice uses only the details available here.");
   if (limits.has("prior-method-and-objective-exposure-carryover") || limits.has("repeated-questions-not-independent-corroboration")) messages.push("Earlier methods and familiar questions may influence later answers. Repeated attempts do not prove independent improvement.");
   if (limits.has("baseline-is-post-study")) messages.push("Baseline answers were collected after studying; they do not show what you knew beforehand.");
@@ -30,67 +75,85 @@ function importantLimits(r: StudyRecommendation) {
   return messages;
 }
 
-export default function YourStudyStrategy({ ownerUid, snapshot, refresh }: { ownerUid: string; snapshot?: CumulativeProfileSnapshot; refresh?: () => void }) {
-  const id = useId(), state = useStudyStrategyEvidence(ownerUid, snapshot);
-  const [topicId, setTopicId] = useState("1.5");
+export default function YourStudyStrategy({ ownerUid, snapshot, refresh, policyPin }: { ownerUid: string; snapshot?: CumulativeProfileSnapshot; refresh?: () => void; policyPin?: LearningPolicyPin }) {
+  const id = useId(), location = useLocation(), state = useStudyStrategyEvidence(ownerUid, snapshot), owner = auth.currentUser;
+  const navigationTopic = useMemo(() => {
+    const values = new URLSearchParams(location.search).getAll("economics");
+    return values.length === 1 && economicsCoverageManifest.some(t => t.id === values[0] && t.status === "playable") ? values[0] : "";
+  }, [location.search]);
+  const [selection, setSelection] = useState({ owner, ownerUid, search: location.search, topicId: navigationTopic });
+  useEffect(() => { setSelection({ owner, ownerUid, search: location.search, topicId: navigationTopic }); }, [owner, ownerUid, location.search, navigationTopic]);
+  const topicId = selection.owner === owner && selection.ownerUid === ownerUid && selection.search === location.search ? selection.topicId : navigationTopic;
   const source = state.data?.strategyEvidence;
-  const acceptedResult = useMemo(() => source?.ownerUid === ownerUid ? recommendEconomicsStudy(ownerUid, topicId, source.rows) : null,
-    [source, ownerUid, topicId]);
+  const enabled = localLearningIntelligenceEnabled();
+  const decisionContext = useMemo<LearningDecisionContext | undefined>(() => localLearningDecisionContext(source?.scope, policyPin), [enabled, policyPin, source]);
+  const acceptedResult = useMemo(() => topicId && source?.ownerUid === ownerUid ? recommendEconomicsStudy(ownerUid, topicId, source.rows, decisionContext) : null,
+    [source, ownerUid, topicId, decisionContext]);
   // Only inspect objective metadata after the unchanged engine has validated
   // the owner and canonical sidecars. These checks label UI state, not scores.
   const hasTopicAnswers = acceptedResult?.status === "recommended" && source?.rows.some(row => {
     const detail = (row.data as { objectiveEvidence?: EconomicsObjectiveEvidence }).objectiveEvidence;
     return detail?.topicId === topicId && detail.activities.some(activity => activity.answers.some(answer => answer.role === "scored"));
   });
-  const status = state.loading ? "loading" : state.error ? "failed"
+  const status = !topicId ? "choose-topic" : state.loading ? "loading" : state.error ? "failed"
     : source && source.ownerUid !== ownerUid ? "insufficient"
       : !state.local && !source ? "unconfigured"
         : !source ? state.data?.publication?.pendingSessions ? "pending" : "insufficient"
           : acceptedResult?.status !== "recommended" ? "insufficient" : hasTopicAnswers ? "ready" : "no-objective-evidence";
+  useEffect(() => { if (status === "unconfigured") console.info("Study strategy diagnostic: accepted_reader_unconfigured"); }, [status]);
   // Curriculum-only suggestions never consume browser reports, pending rows or
   // failed/malformed source data, and never enter accepted evidence tracking.
-  const generalResult = useMemo(() => status === "unconfigured" || status === "pending"
-    ? recommendEconomicsStudy(ownerUid, topicId, []) : null, [status, ownerUid, topicId]);
+  const generalResult = useMemo(() => topicId && (status === "unconfigured" || status === "pending")
+    ? recommendEconomicsStudy(ownerUid, topicId, [], decisionContext ? { ...decisionContext, source: "curriculum-only" } : undefined) : null, [status, ownerUid, topicId, decisionContext]);
   const result = acceptedResult ?? generalResult;
   const r = result?.status === "recommended" ? result.recommendation : null;
-  const follow = useStudyFollowThrough(ownerUid, topicId, source, Boolean(import.meta.env.DEV && state.visible && !state.loading && r && acceptedResult?.status === "recommended"));
+  // Human-readable labels only; the unchanged engine validates the evidence.
+  const objectiveLabels = useMemo(() => r ? new Map(mapTopicLearningContent(requireEconomicsPack(topicId)).objectives.map(o => [o.id, o.label])) : null, [r, topicId]);
+  const follow = useStudyFollowThrough(ownerUid, topicId, source, Boolean(import.meta.env.DEV && state.visible && !state.loading && r && acceptedResult?.status === "recommended"), decisionContext);
   if (!import.meta.env.DEV || !state.visible) return null;
-  const topic = economicsCoverageManifest.find(t => t.id === topicId);
   const retry = refresh ?? state.refresh;
-  const trainingLink = studyTrainingLink(topicId);
-  return <section className="study-strategy" id="your-study-strategy" aria-labelledby={`${id}-heading`} aria-busy={state.loading} data-strategy-state={status}>
-    <div className="study-strategy-heading"><div><p className="cumulative-eyebrow">A PRACTICAL NEXT STEP · LOCAL PREVIEW</p><h2 id={`${id}-heading`}>Your Study Strategy</h2>
-      <p>Choose a whole topic. Find one useful thing to work on next.</p></div>
-      <label htmlFor={`${id}-topic`}>Economics topic<select id={`${id}-topic`} value={topicId} onChange={e => setTopicId(e.target.value)}>
+  return <section className="study-strategy" id="your-study-strategy" aria-labelledby={`${id}-heading`} aria-busy={Boolean(topicId && state.loading)} data-strategy-state={status}>
+    <h2 id={`${id}-heading`}>Your Study Strategy</h2>
+    <label className="study-strategy-topic" htmlFor={`${id}-topic`}><span>Choose topic</span>
+      <select id={`${id}-topic`} aria-label="Economics topic" value={topicId} onChange={e => setSelection({ owner, ownerUid, search: location.search, topicId: e.target.value })}>
+        <option value="">Choose an Economics topic</option>
         {economicsCoverageManifest.map(t => <option key={t.id} value={t.id} disabled={t.status !== "playable"}>{t.title}{t.status !== "playable" ? " — not available yet" : ""}</option>)}
-      </select></label></div>
-    {state.loading ? <p role="status">Loading accepted learning evidence for your study strategy…</p>
-      : state.error ? <div><p role="alert">Your study strategy could not be loaded safely. Your saved results have not changed.</p><button type="button" onClick={retry}>Retry study strategy</button></div>
-        : <>
-              {status === "unconfigured" && <p role="status">Personal study advice is not connected in this local setup: the accepted-evidence reader is not configured. Your saved history is still available.</p>}
-              {status === "no-objective-evidence" && <p role="status">No accepted objective answers are available for this topic yet. The starting suggestion below is based on the task, not proven personal results.</p>}
-              {status === "pending" && <p role="status">Your accepted sessions are waiting for profile preparation or publication. They are not included in personal advice yet; the starting suggestion below uses only the curriculum.</p>}
-              {status === "insufficient" && <div><p role="status">The available evidence cannot support a safe recommendation for this topic.</p><p>Your saved results have not changed. Choose a topic in Training or retry loading your study strategy.</p>{state.local && <button type="button" onClick={retry}>Retry study strategy</button>}</div>}
-              {r && <>
-              <p className="study-strategy-source">{!hasTopicAnswers ? "General starting suggestion from reviewed topic–method compatibility. It is not personally proven and does not use legacy browser scores."
-                : source?.scope === "published-generation" ? "Based on the displayed local synthetic profile generation. This is not a verified real-student publication." : "Based on accepted records from the local demo account. Acceptance is separate from profile publication."}</p>
-              {(source?.pendingAcceptedSessions ?? 0) > 0 && <p className="study-strategy-notice">Newer accepted sessions are still awaiting profile preparation and are not included in this advice.</p>}
-              {source?.legacyReportsExcluded && <p className="study-strategy-notice">Older saved reports do not contain accepted answer evidence. This suggestion uses topic suitability, not those legacy scores.</p>}
-              <div className="study-strategy-grid"><article><p className="cumulative-eyebrow">{purpose[r.purpose]}</p><h3>{r.objectiveLabel}</h3>
-                <p className="study-strategy-method">Try <strong>{getMethodName(r.methodId)}</strong></p><p>{r.action}</p>
-                <details className="profile-card-details"><summary>How to use {getMethodName(r.methodId)}</summary><ol>{r.contentSuggestion.canonicalHow.map((step, i) => <li key={i}>{step}</li>)}</ol></details>
-              </article><aside aria-label="Why this study strategy fits"><span className="profile-status-pill">{strength[r.evidenceStrength]}</span><h3>Why this fits the task</h3><p>{r.explanation}</p>
-                <p>No full-topic mastery or learning gain is inferred from these tasks.</p></aside></div>
-              <p>{importantLimits(r)[0]}</p>
-              {(r.limitations.includes("prior-method-and-objective-exposure-carryover") || r.limitations.includes("repeated-questions-not-independent-corroboration")) &&
-                <p className="study-strategy-notice">Earlier methods and familiar questions may influence these answers. Repeated attempts do not prove independent improvement.</p>}
-              <details className="profile-card-details study-strategy-details"><summary>Evidence and things to keep in mind</summary>
+      </select></label>
+    {!topicId ? <p className="study-strategy-prompt" role="status">Choose a topic to see a suggested method.</p>
+      : state.loading ? <p role="status">Loading accepted learning evidence for your study strategy…</p>
+        : state.error ? <div><p role="alert">Your study strategy could not be loaded safely. Your saved results have not changed.</p><button type="button" onClick={retry}>Retry study strategy</button></div>
+          : !r ? <div><p role="status">The available evidence cannot support a safe recommendation for this topic.</p>
+            {state.local && <button type="button" onClick={retry}>Retry study strategy</button>}
+            <Link className="profile-primary-action" to={`/training/choose?economics=${encodeURIComponent(topicId)}`} onClick={event => {
+              if (auth.currentUser?.uid !== ownerUid || state.loading || state.error) event.preventDefault();
+            }}>Open Individual Training</Link></div>
+            : <article className="study-strategy-recommendation" aria-label="Suggested study method" data-classification-version={r.intelligence?.task.version}>
+              <p className="cumulative-eyebrow">Suggested method</p><h3>{getMethodName(r.methodId)}</h3>
+              <p className="study-strategy-focus" aria-label="Learning focus">Focus: {r.objectiveLabel}</p>
+              <div className="study-strategy-actions"><Link className="profile-primary-action" to={individualStudyLink(r)} onClick={event => {
+                if (auth.currentUser?.uid !== ownerUid || state.loading || state.error) { event.preventDefault(); return; }
+                rememberIndividualStudyHandoff(auth.currentUser, ownerUid, r);
+                if (acceptedResult?.status === "recommended") follow.openTraining(event);
+              }}>{`Practise with ${getMethodName(r.methodId)}`}</Link>
+                {state.local && <button className="profile-refresh" type="button" onClick={retry}>Refresh study strategy</button>}
+              </div>
+              <div className="study-strategy-why"><h4>Why this method?</h4><StudyStrategyReason recommendation={r} /></div>
+              <h4>Supporting evidence</h4><dl className="study-strategy-evidence" aria-label="Supporting evidence">
+                <div><dt>Task-based evidence</dt><dd>{taskEvidence(r)}</dd></div>
+                <div><dt>Personal evidence</dt><dd>{personalEvidence(r, source?.scope === "published-generation")}</dd></div>
+              </dl>
+              <div className="study-strategy-limits"><h4>Limitations</h4><p>This covers one task, not the whole topic. It cannot prove mastery, improvement, a method's effect or your best method.</p></div>
+              <details className="profile-card-details study-strategy-details"><summary>View assessment details</summary>
+                <p>{source?.scope === "published-generation" ? "Displayed synthetic generation — not a verified real-student publication." : r.evidenceReferences.length ? "Accepted local demo records — acceptance is separate from profile publication." : "No scored answer references are available for this focus. Legacy practice is not treated as verified V2 evidence."}</p>
+                {(source?.pendingAcceptedSessions ?? 0) > 0 || status === "pending" ? <p>Newer accepted sessions awaiting profile preparation are not included in this advice.</p> : null}
+                {r.evidenceReferences.length > 0 && <ul>{r.evidenceReferences.map((ref, i) => <li key={i}>
+                  {ref.objectiveIds.map(objectiveId => objectiveLabels?.get(objectiveId)).filter(Boolean).join(", ") || "Concept detail unavailable"} ·
+                  {phase[ref.stage]}{isTrainingMethodId(ref.methodId) ? ` · ${getMethodName(ref.methodId)}` : ""} · {date(ref.completedAt)} ·
+                  {ref.role === "scored" ? ref.correct ? "Recorded correct answer" : "Recorded incorrect answer" : "Practice response, separate from scored assessment"}.
+                </li>)}</ul>}
+                {r.referencesTruncated && <p>Showing selected supporting tasks; more recorded responses were considered.</p>}
                 <ul>{importantLimits(r).map(message => <li key={message}>{message}</li>)}</ul>
-                {r.evidenceReferences.length ? <><h3>Recorded tasks supporting this advice</h3><ul>{r.evidenceReferences.map((ref, i) => <li key={i}>
-                  {phase[ref.stage]}{isTrainingMethodId(ref.methodId) ? ` · ${getMethodName(ref.methodId)}` : ""} · {date(ref.completedAt)} · {ref.role === "scored" ? ref.correct ? "Recorded correct answer" : "Recorded incorrect answer" : "Practice response, separate from scored assessment"}.
-                </li>)}</ul>{r.referencesTruncated && <p>Showing selected supporting tasks; more recorded responses were considered.</p>}</>
-                  : <p>No scored answer evidence supports a personal conclusion for this focus. This is a topic-based study suggestion.</p>}
-              </details>
+                <p>Answers and study times are student-reported; outside study is unknown. Missing evidence does not mean you have never studied the topic. Secondary tasks add no separate marks.</p>
               {follow.value && follow.report && <aside className="study-strategy-follow" aria-label="Recommendation follow-through">
                 <h3>Since an earlier suggestion</h3>
                 <p>Comparison focus: {follow.value.observation.recommendation.objectiveLabel}. Suggested method: {getMethodName(follow.value.observation.recommendation.methodId)}.</p>
@@ -114,12 +177,7 @@ export default function YourStudyStrategy({ ownerUid, snapshot, refresh }: { own
                   </>}
                 <p>This local comparison is kept in memory across navigation, not as a saved recommendation receipt. Reloading, closing the tab or signing out resets it. Changing topics starts a new comparison. Outside study and the student's intent remain unknown.</p>
               </aside>}
-            </>}
-            </>}
-    <div className="study-strategy-actions"><Link className="profile-primary-action" to={trainingLink} onClick={acceptedResult?.status === "recommended" ? follow.openTraining : undefined}>Open Training</Link>
-      {state.local && <button className="profile-refresh" type="button" disabled={state.loading} onClick={retry}>Refresh study strategy</button>}
-      <p>Selected topic: <strong>{topic?.title ?? "Choose an available Economics topic"}</strong>. {r
-        ? `${trainingLink.includes("?studyTopic=") ? "Open Training to review this whole-topic guidance." : "Open Training, then choose this topic in the content picker."} The method is a suggestion: your saved session, method allocation and normal access checks stay unchanged.`
-        : "Open Training to choose this whole topic normally. Your saved session and normal access checks stay unchanged."}</p></div>
+              </details>
+            </article>}
   </section>;
 }

@@ -14,6 +14,12 @@ import { resolve } from "path";
 export default defineConfig({
   plugins: [react()],
   base: "/",
+  // Preserve Vite's default secret-file exclusions and never serve private
+  // backend allowance receipts through the development website.
+  server: {
+    watch: { ignored: ["**/local-experiment/**", "**/.local-experiment-state/**"] },
+    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.local-profile-chat-state/**", "**/.local-experiment-state/**", "**/local-experiment/**"] }
+  },
   build: {
     rollupOptions: {
       input: {

@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import {
   useTrainingState as useState
 } from "../trainingProgressState";
@@ -245,7 +246,7 @@ function InterleavingExperiment({
             Problem types to practise
           </h2>
 
-          {data
+          <EconomicsInlineStudy>{data
             .instructions.map(
               (item) => (
 
@@ -272,7 +273,7 @@ function InterleavingExperiment({
               )
             )}
 
-          <button
+          </EconomicsInlineStudy><button
             type="button"
             onClick={() =>
               setStage("practice")

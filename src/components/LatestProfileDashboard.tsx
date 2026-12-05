@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { LearningProfile } from "../quiz/type";
 import { getMethodName } from "../quiz/methodRegistry";
-import { ProfileIcon, ProfileRail, ProfileSectionTitle, TaskScoreBar, validTaskScore } from "./ProfileVisuals";
+import { ProfileIcon, ProfileSectionSelector, ProfileSectionTitle, TaskScoreBar, validTaskScore } from "./ProfileVisuals";
+import ProfileAssistantLayout from "./ProfileAssistantLayout";
+import { savedProfileAssistantContext } from "../services/profileAssistantContext";
 import "./CumulativeProfile.scss";
 import ManualPracticeHistory from "./ManualPracticeHistory";
 import type { ManualPracticeState } from "./ManualPracticeHistory";
@@ -27,14 +29,13 @@ export default function LatestProfileDashboard({ profile, cumulativeAvailable, m
   const [active, setActive] = useState("learning-overview");
   const view = useMemo(() => buildSavedLearningProfileView(ownerUid, profile, manual),
     [ownerUid, profile, manual?.ownerUid, manual?.uid, manual?.records, manual?.assessments, manual?.loading, manual?.error, manual?.hasMore]);
+  const chat = useMemo(() => savedProfileAssistantContext(view), [view]);
   const baseline = (score: number) => validTaskScore(score) ? `${Math.round(score * 100)}%` : "Not recorded";
   const rating = (value: number) => Number.isInteger(value) && value >= 1 && value <= 5 ? `${value}/5` : "Not recorded";
   return <main className="cumulative-profile profile-latest" id="cumulative-profile-main" tabIndex={-1}>
-    <div className="profile-layout"><ProfileRail active={active} onSelect={setActive} /><div className="profile-content">
+    <ProfileAssistantLayout context={chat}><ProfileSectionSelector active={active} onSelect={setActive} />
       <header className="cumulative-hero"><div><p className="cumulative-eyebrow">YOUR LEARNING PROFILE</p><h1>Your Learning Profile</h1><p>Explore your results. Build a study toolkit that works for the task.</p></div>
         <Link className="profile-primary-action" to="/training/assessment">Try another assessment <ProfileIcon name="arrow" /></Link></header>
-      <div className="profile-scope-banner"><span className="profile-status-pill">{profile ? "Latest assessment & Training history" : "Saved Training history"}</span><p>{profile ? "This is your latest saved Test Me snapshot, not your complete Training history." : "Your saved Test Me and Test Method records are shown below. No latest Test Me summary has been recorded."} Cumulative publication is not enabled for genuine accounts. Individual practice does not replace your Test Me snapshot.</p>
-        {cumulativeAvailable && <Link to="/training/profile">View cumulative learning evidence →</Link>}</div>
 
       {strategy}
       <section id="learning-overview" aria-labelledby="latest-overview-title">
@@ -96,6 +97,6 @@ export default function LatestProfileDashboard({ profile, cumulativeAvailable, m
         <p>Correct answers on these tasks do not by themselves prove learning gains or that one method caused a change.</p>
         {view.coverage === "complete" && <p>{view.counts.observations} observations recorded</p>}
       </section>
-    </div></div>
+    </ProfileAssistantLayout>
   </main>;
 }

@@ -9,7 +9,10 @@ for (const key of ["TRAINING_JOURNAL_STAGE2", "TRAINING_AUTHORITY_STAGE4A", "TRA
 await import("./build-stage4g.mjs");
 const { createSyntheticPublicationApp } = await import("../dist-stage2/syntheticPublication.js");
 const service = createSyntheticPublicationApp({ enabled: true });
+const { attachLocalProfileChat } = await import("./local-profile-chat.mjs");
+const profileChat = attachLocalProfileChat(service.app);
+console.log(`Profile chat endpoints mounted; paid inference ${profileChat.enabled ? "explicitly enabled" : "disabled"}. Accepted chat reader remains disabled.`);
 const server = service.app.listen(18084, "127.0.0.1", () => console.log("Stage 4G synthetic Emulator pipeline on loopback port 18084. Production authority NOT VERIFIED; production publication disabled."));
 let stopping = false;
-async function stop() { if (stopping) return; stopping = true; server.close(); await service.close(); }
+async function stop() { if (stopping) return; stopping = true; server.close(); await profileChat.close(); await service.close(); }
 process.once("SIGINT", () => void stop()); process.once("SIGTERM", () => void stop());

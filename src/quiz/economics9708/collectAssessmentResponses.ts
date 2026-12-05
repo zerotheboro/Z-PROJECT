@@ -3,6 +3,8 @@ import { BASELINE_ANSWER_SLOTS, trainingAnswerBindings } from "../trainingDraftV
 import { readEconomicsActivityVersion, readEconomicsSelection } from "./selection";
 import { resolveEconomicsAssessment } from "./assessmentEvidence";
 import type { EconomicsResponses, EconomicsResponse } from "./assessmentEvidence";
+import { localLearningIntelligenceEnabled, localLearningClassificationVersion } from "../../services/learningIntelligenceConfig";
+import { localCompletionConfig } from "../../services/localTrainingCompletionConfig";
 
 /** Read only answers already captured by the existing activity. Neither an
  * allocated form nor a rendered note creates an assessed-objective claim. */
@@ -42,5 +44,9 @@ export function collectEconomicsResponses(draft: TrainingDraft): EconomicsRespon
     if (!method) throw new Error("Unknown completed verification identity.");
     collect(id, `match:${method}:${id}`, trainingAnswerBindings(method, "match"));
   }
-  return { schemaVersion: 1, activityVersion: "mapped-1", topicId: pack.topicId, sessionStartedAt: draft.createdAt, activities };
+  return { schemaVersion: 1, activityVersion: "mapped-1", topicId: pack.topicId, sessionStartedAt: draft.createdAt, activities,
+    // Advisory preview on normal localhost must not opt genuine-account writes
+    // into an academic draft classification. Preserve the existing demo-only
+    // completion boundary for emitting versioned local task metadata.
+    ...(localLearningIntelligenceEnabled() && localCompletionConfig() ? { taskClassificationVersion: localLearningClassificationVersion() } : {}) };
 }

@@ -45,6 +45,23 @@ const accessMocks = vi.hoisted(() => ({
   start: vi.fn()
 }));
 
+it("keeps first/last native method controls in the focusable scroll region and actions outside it", () => {
+  render(<MemoryRouter><ChooseMethods /></MemoryRouter>);
+  const list = screen.getByRole("region", { name: "Available training methods" });
+  expect(list.getAttribute("tabindex")).toBe("0");
+  const cards = within(list).getAllByRole("checkbox");
+  expect(cards).toHaveLength(methodDefinitions.length);
+  const first = cards[0], last = cards[cards.length - 1];
+  expect(last.tagName).toBe("BUTTON"); last.focus(); expect(document.activeElement).toBe(last);
+  fireEvent.click(last); expect(last.getAttribute("aria-checked")).toBe("true");
+  fireEvent.click(first); expect(first.getAttribute("aria-checked")).toBe("true");
+  expect(screen.getByText("2 / 3 selected")).toBeTruthy();
+  fireEvent.click(last); expect(last.getAttribute("aria-checked")).toBe("false");
+  expect(list.contains(screen.getByRole("button", { name: "Start training" }))).toBe(false);
+  expect(list.contains(screen.getByRole("button", { name: "Back to training" }))).toBe(false);
+  expect(list.contains(screen.getByRole("heading", { name: "Train your way" }))).toBe(false);
+});
+
 import {
   methodDefinitions
 } from "./methodRegistry";

@@ -213,6 +213,7 @@ function quotaResponse(
 }
 
 let AIRecommendation: ComponentType;
+let receipt: (owner: {kind:string;uid?:string}, body:string, day?:string, create?:boolean) => string | null;
 
 beforeAll(async () => {
   const values = new Map<string, string>();
@@ -228,14 +229,15 @@ beforeAll(async () => {
     }
   });
   vi.stubGlobal("React", React);
-  AIRecommendation = (
-    await import("./AIRecomendation.jsx")
-  ).default;
+  const imported = await import("./AIRecomendation.jsx");
+  AIRecommendation = imported.default;
+  receipt = imported.recommendationReceipt;
 });
 
 beforeEach(() => {
   vi.stubGlobal("React", React);
   window.localStorage.clear();
+  window.sessionStorage.clear();
 
   authMocks.currentUser = null;
   authMocks.listener = null;
@@ -263,6 +265,41 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+
+it("preserves Recommendation retry identity across refresh/day reset while separating accounts and changed inputs", () => {
+  const owner = {kind:"user",uid:"synthetic-a"}, body=JSON.stringify(inputValues);
+  const id=receipt(owner,body,"2026-12-04",true);
+  expect(id).toMatch(/^recommend-2026-12-04-/);
+  expect(receipt(owner,body,"2026-12-05",true)).toBe(id);
+  expect(receipt({kind:"user",uid:"synthetic-b"},body,"2026-12-04",true)).not.toBe(id);
+  expect(receipt(owner,body+" ","2026-12-05",true)).not.toBe(id);
+});
+
+it("reveals only fresh AI deliveries in Edulience Suggestion, preserves Apply Methods, and never replays on refresh", async () => {
+  vi.stubEnv("DEV", true); vi.stubEnv("PROD", false); vi.stubEnv("VITE_AI_SUGGESTION_GIFT", "local-only");
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+  vi.mocked(fetch).mockImplementation(async (_url, init) => init?.method === "POST" ? new Response(JSON.stringify(recommendation), { status: 200, headers: { "Content-Type": "application/json" } }) : quotaResponse("free", 3));
+  render(<AIRecommendation />); await emitAuth(user("gift-account-a")); await completeForm();
+  const gift = await screen.findByRole("button", { name: "Open your study suggestion" });
+  expect(screen.queryByRole("article")).toBeNull();
+  fireEvent.click(gift);
+  expect(screen.getAllByRole("article")).toHaveLength(recommendation.recommended_methods.length);
+  expect(screen.getByRole("button", { name: /Apply Methods/ })).toBeTruthy();
+  const receipt = JSON.parse(localStorage.getItem("edulience.aiSuggestionGift.v1.user:gift-account-a")!);
+  expect(receipt.state).toBe("revealed");
+  fireEvent.click(screen.getByRole("button", { name: "Start Again" }));
+  await completeForm(); await screen.findByRole("button", { name: "Open your study suggestion" });
+  const second = JSON.parse(localStorage.getItem("edulience.aiSuggestionGift.v1.user:gift-account-a")!);
+  expect(second.id).not.toBe(receipt.id);
+  fireEvent.click(screen.getByRole("button", { name: "Show suggestion now" }));
+  expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(2);
+  cleanup(); firestore.getDoc.mockResolvedValue(existingSnapshot(savedRecommendation(recommendation)));
+  render(<AIRecommendation />); await emitAuth(user("gift-account-a")); await screen.findByText(recommendation.user_problem);
+  expect(screen.queryByRole("button", { name: "Open your study suggestion" })).toBeNull();
+  expect(screen.getAllByRole("article")).toHaveLength(recommendation.recommended_methods.length);
+  expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(2);
 });
 
 describe("AIRecommendation persistence", () => {
@@ -371,7 +408,7 @@ describe("AIRecommendation persistence", () => {
       expect(within(list).getAllByRole("listitem").map(item => item.textContent)).toEqual(getReviewedHowTo(method.name));
       expect(scope.getByText(`Mock why for ${method.name}`)).toBeTruthy();
       expect(scope.getByText(`Mock caution for ${method.name}`)).toBeTruthy();
-      expect(scope.getByText("Reviewed method instructions")).toBeTruthy();
+      expect(scope.getByText(getReviewedHowTo(method.name)![0])).toBeTruthy();
     });
     expect(screen.queryByText("Untrusted saved instructions")).toBeNull();
     expect(firestore.setDoc).not.toHaveBeenCalled();

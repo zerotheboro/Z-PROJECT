@@ -1,5 +1,6 @@
 import path from "node:path";
 import process from "node:process";
+import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
@@ -28,6 +29,7 @@ import {
   AIRecommendationDeepQuotaExceededError,
   AIRecommendationQuotaExceededError,
   createFirebaseAIRecommendationQuotaManager,
+  createSharedProfileChatQuota,
   FREE_AI_DAILY_LIMIT,
   GUEST_AI_DAILY_LIMIT,
   PREMIUM_DEEP_AI_DAILY_LIMIT,
@@ -35,6 +37,8 @@ import {
 } from "./aiRecommendationQuota.js";
 import { METHOD_POOL } from "./methodPool.js";
 import { attachRecommendationHowTo, hasReviewedHowTo } from "./recommendationHowTo.js";
+import { createFirebaseProfileChatReader, createProfileChatService, localProfileChatEnabled } from "./profileChat.js";
+import { mountProfileChatQuotaBridge, readProfileChatQuotaBridgeConfig } from "./profileChatQuotaBridge.js";
 import {
   createFirebaseTrainingQuotaManager,
   TrainingQuotaExceededError,
@@ -423,7 +427,8 @@ function getBearerToken(req) {
 function createFirebaseAuthMiddleware({
   verifyToken,
   logger,
-  now
+  now,
+  includeProjectId = false
 }) {
   return async (req, res, next) => {
     req.auth = null;
@@ -449,6 +454,8 @@ function createFirebaseAuthMiddleware({
         status: "verified",
         verified: true,
         uid: decodedToken.uid,
+        anonymous: decodedToken.firebase?.sign_in_provider === "anonymous",
+        ...(includeProjectId && typeof decodedToken.aud === "string" ? { projectId: decodedToken.aud } : {}),
         email: typeof decodedToken.email === "string"
           ? decodedToken.email
           : null
@@ -728,6 +735,11 @@ function createOpenAIClient() {
 }
 
 export function createRecommendationApp({
+  profileChatEnabled = localProfileChatEnabled(),
+  profileChatReader,
+  profileChatConversationMode = "profile-only",
+  profileChatMessageQuota,
+  profileChatQuotaBridgeConfig = readProfileChatQuotaBridgeConfig(),
   openAIClient,
   verifyFirebaseToken = verifyFirebaseIdToken,
   aiRecommendationQuotaManager,
@@ -846,10 +858,13 @@ export function createRecommendationApp({
     }
   );
   app.use(createFirebaseAuthMiddleware({
+    includeProjectId: Boolean(profileChatMessageQuota || profileChatQuotaBridgeConfig),
     verifyToken: verifyFirebaseToken,
     logger,
     now
   }));
+  mountProfileChatQuotaBridge(app,{quota:aiRecommendationQuota,config:profileChatQuotaBridgeConfig,now,logger,
+    rateLimit:createTrainingRateLimitMiddleware({limit:30,windowMs:RECOMMEND_RATE_WINDOW_MS,now})});
   // Phase 2A is deliberately incapable of production writes. No frontend uses
   // this route. The explicit flag AND loopback/demo checks are server-owned.
   let completionServicePromise;
@@ -891,7 +906,20 @@ export function createRecommendationApp({
       }
     }
   );
-  app.use(express.json({ limit: "16kb" }));
+  app.use(express.json({ limit: profileChatConversationMode === "educational" ? "32kb" : "16kb" }));
+
+  const chatQuota = profileChatMessageQuota ?? createSharedProfileChatQuota({ manager: aiRecommendationQuota });
+  const profileChat = createProfileChatService({ client, model: AI_RECOMMENDATION_STANDARD_MODEL, enabled: profileChatEnabled,
+    readProfile: profileChatReader ?? createFirebaseProfileChatReader({ getFirestore: getFirebaseAdminFirestore }), now, conversationMode: profileChatConversationMode, messageQuota: chatQuota });
+  const registeredChat = (req, res, next) => req.auth?.anonymous ? res.status(403).json({ error: "Sign up or log in to use chat." }) : requireVerifiedTrainingAuth(req, res, next);
+  app.get("/api/profile-chat/access", registeredChat, async (req, res) => {
+    try { res.json({ ...profileChat.status(), ...(profileChatEnabled ? { [chatQuota.accounting === "shared-ai-credit" ? "sharedCredits" : "messageAllowance"]: await profileChat.allowance({ namespace: req.auth.projectId, uid: req.auth.uid }) } : {}) }); }
+    catch { res.status(503).json({ code: "chat_quota_unavailable", error: "Chat allowance unavailable" }); }
+  });
+  app.post("/api/profile-chat", registeredChat, async (req, res) => {
+    const result = await profileChat.answer(req.auth.uid, req.body, { namespace: req.auth.projectId, requestId: req.headers["x-edulience-chat-request-id"] });
+    res.status(result.status).json(result.body);
+  });
 
   const trainingRateLimit =
     createTrainingRateLimitMiddleware({
@@ -1192,10 +1220,11 @@ export function createRecommendationApp({
       const modelSelected = selectRecommendationModel(mode);
       const logContext = createRequestLogContext(req, modelSelected);
       const quotaIdentity = getAIQuotaIdentity(req);
+      const durableRecommendation = typeof aiRecommendationQuota.runRecommendation === "function";
       let reservation;
 
       try {
-        reservation =
+        if (!durableRecommendation) reservation =
           await aiRecommendationQuota.reserve(
             quotaIdentity,
             { mode }
@@ -1243,6 +1272,7 @@ export function createRecommendationApp({
       }
 
       try {
+        const generateRecommendation = async () => {
         const userPrompt = buildUserPrompt(input.value);
         const request = client.responses.create({
           model: modelSelected,
@@ -1310,6 +1340,16 @@ export function createRecommendationApp({
         if (!isRecommendationResult(result, true)) {
           throw new Error("Invalid reviewed recommendation instructions");
         }
+        return { status: 200, body: result };
+        };
+
+        if (durableRecommendation) {
+          const receipt = await aiRecommendationQuota.runRecommendation({ ...quotaIdentity, mode, request: input.value,
+            requestId: req.headers["x-edulience-recommendation-request-id"] ?? `recommend-${new Date(now()).toISOString().slice(0, 10)}-${randomUUID()}` }, generateRecommendation);
+          res.status(receipt.status).json(receipt.body);
+          return;
+        }
+        const { body: result } = await generateRecommendation();
 
         try {
           await aiRecommendationQuota.finalize(

@@ -1,3 +1,4 @@
+import { EconomicsInlineStudy } from "../economics9708/EconomicsStudyLayout";
 import {
   useTrainingState as useState
 } from "../trainingProgressState";
@@ -157,7 +158,7 @@ function InterleavingMatch({
             again.
           </p>
 
-          {
+          <EconomicsInlineStudy>{
             data
               .instructions
               .map((item) => (
@@ -184,7 +185,7 @@ function InterleavingMatch({
               ))
           }
 
-          <button
+          </EconomicsInlineStudy><button
             type="button"
             onClick={() =>
               setStage("practice")

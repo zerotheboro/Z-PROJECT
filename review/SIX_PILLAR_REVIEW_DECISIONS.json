@@ -1,0 +1,2754 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Human review worksheet proposals only; not runtime configuration or academic approval",
+  "sourceReport": "ECONOMICS_SIX_PILLAR_ACADEMIC_QA.json",
+  "sourceReportSha256": "728c2d9005e46f5737f1741348f5ad8c22f8c3eee3410dd74e7cd71d47128e49",
+  "sourceClassificationVersion": "ec9708-task-classification-2",
+  "questionBankSha256": "9a51db05abba373ec8482905c9e980d08c2809cc3649ba6d3c5350d1b77db7a2",
+  "objectiveLabelsSource": "LEARNING_INTELLIGENCE_COVERAGE.json",
+  "objectiveLabelsSourceSha256": "e3aba673852eac91e1e32b1223caf41d717f5118c7da46968916297b12c980b5",
+  "questionCount": 35,
+  "coverageGapCount": 15,
+  "priorityDefinition": {
+    "High": "Potentially attributes an untested objective or credits a cognitive operation that can be bypassed.",
+    "Medium": "Changes cognitive interpretation or limits coverage, while the existing key can remain usable.",
+    "Low": "Fine classification boundary with limited immediate impact; retain conservative claims."
+  },
+  "constraints": [
+    "All proposed decisions remain pending human review.",
+    "No question wording, options, answer keys, marks, scoring or live classifications are edited.",
+    "Retain version 1 and version 2 replay compatibility and all owner, acceptance and publication gates.",
+    "No repeated question or secondary task tag becomes an independent mark, improvement claim or mastery claim."
+  ],
+  "questionReviews": [
+    {
+      "questionId": "ec9708-1.3-lab-23-v1",
+      "topicId": "1.3",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.3.1",
+          "label": "Identify the factors of production"
+        },
+        {
+          "id": "ec9708-objective-1.3.2",
+          "label": "Distinguish human and physical capital"
+        }
+      ],
+      "question": "An architect uses a design tablet. Which pairing is correct?",
+      "options": [
+        "The architect supplies labour; the tablet is capital",
+        "The architect supplies land; the tablet is labour",
+        "Both inputs are natural resources",
+        "Both inputs are human capital"
+      ],
+      "correctAnswer": "The architect supplies labour; the tablet is capital",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "compare",
+        "operation": "distinguish-alternatives",
+        "comparisonSubskill": "compare"
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "classification",
+        "objective_association"
+      ],
+      "exactConcern": "The architect is labour and the tablet is capital; acquired expertise is not part of the keyed pairing. Selecting category labels is also weaker than an explicit comparison of characteristics.",
+      "proposedResolution": "Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.",
+      "educationalJustification": "The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.3.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 1
+    },
+    {
+      "questionId": "ec9708-1.3-lab-9-v1",
+      "topicId": "1.3",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.3.1",
+          "label": "Identify the factors of production"
+        },
+        {
+          "id": "ec9708-objective-1.3.2",
+          "label": "Distinguish human and physical capital"
+        }
+      ],
+      "question": "A nurse buys a laptop for hospital record-keeping. Which pairing is correct?",
+      "options": [
+        "The nurse supplies labour; the laptop is physical capital",
+        "The nurse is physical capital; the laptop supplies labour",
+        "The nurse supplies land; the laptop is enterprise",
+        "The nurse is enterprise; the laptop is human capital"
+      ],
+      "correctAnswer": "The nurse supplies labour; the laptop is physical capital",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "compare",
+        "operation": "distinguish-alternatives",
+        "comparisonSubskill": "compare"
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "classification",
+        "objective_association"
+      ],
+      "exactConcern": "The nurse is labour and the laptop is capital; the key does not identify the nurse's acquired skills or human capital. Selecting category labels is also weaker than an explicit comparison of characteristics.",
+      "proposedResolution": "Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.",
+      "educationalJustification": "The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.3.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 2
+    },
+    {
+      "questionId": "ec9708-1.3-verification-13-v1",
+      "topicId": "1.3",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.3.1",
+          "label": "Identify the factors of production"
+        },
+        {
+          "id": "ec9708-objective-1.3.2",
+          "label": "Distinguish human and physical capital"
+        }
+      ],
+      "question": "A vineyard uses a natural hillside and a purchased pressing machine. Which classification fits?",
+      "options": [
+        "The hillside is land; the machine is capital",
+        "Both resources are produced capital",
+        "Both resources are human capital",
+        "The hillside is labour; the machine is enterprise"
+      ],
+      "correctAnswer": "The hillside is land; the machine is capital",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "compare",
+        "operation": "distinguish-alternatives",
+        "comparisonSubskill": "compare"
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "classification",
+        "objective_association"
+      ],
+      "exactConcern": "The hillside is land and the pressing machine is capital. No human-capital element appears in the stem or key. Selecting category labels is also weaker than an explicit comparison of characteristics.",
+      "proposedResolution": "Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.",
+      "educationalJustification": "The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.3.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 3
+    },
+    {
+      "questionId": "ec9708-1.3-verification-6-v1",
+      "topicId": "1.3",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.3.1",
+          "label": "Identify the factors of production"
+        },
+        {
+          "id": "ec9708-objective-1.3.2",
+          "label": "Distinguish human and physical capital"
+        }
+      ],
+      "question": "Which resource is labour rather than physical capital?",
+      "options": [
+        "Hours worked by a technician",
+        "A diagnostic computer",
+        "A factory conveyor belt",
+        "A machine used by a technician"
+      ],
+      "correctAnswer": "Hours worked by a technician",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "compare",
+        "operation": "distinguish-alternatives",
+        "comparisonSubskill": "compare"
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "classification",
+        "objective_association"
+      ],
+      "exactConcern": "Hours of work are labour. Human capital is acquired capability, which this stem does not ask students to identify. Selecting category labels is also weaker than an explicit comparison of characteristics.",
+      "proposedResolution": "Prefer Understand with Remember secondary; ask the reviewer to remove objective 1.3.2 and retain 1.3.1 for this item. If comparison is retained, document the compared attribute in the rubric.",
+      "educationalJustification": "The answer demonstrates factor recognition. It cannot isolate knowledge of human versus physical capital without requiring an acquired-skill distinction.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.3.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 4
+    },
+    {
+      "questionId": "ec9708-1.6-verification-2-v1",
+      "topicId": "1.6",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.6.1",
+          "label": "Distinguish free and private goods"
+        },
+        {
+          "id": "ec9708-objective-1.6.2",
+          "label": "Explain public-good characteristics"
+        }
+      ],
+      "question": "A free museum ticket uses a scarce limited place. What can be inferred?",
+      "options": [
+        "A zero price does not by itself make it a free good",
+        "A zero price proves there is no opportunity cost",
+        "Public ownership proves non-rival consumption",
+        "Limited capacity proves non-excludability"
+      ],
+      "correctAnswer": "A zero price does not by itself make it a free good",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "evaluate",
+        "operation": "judge-claim-limits",
+        "comparisonSubskill": "evaluate"
+      },
+      "sourceFindings": [
+        {
+          "category": "joint-objective-scope",
+          "reason": "The correct key and the distractors address different concepts. Review whether every retained joint objective is actually assessed; no isolated objective marks may be inferred."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "objective_association",
+        "classification"
+      ],
+      "exactConcern": "The correct answer concerns scarcity and zero price under objective 1.6.1. Public-good claims occur only in distractors, so a correct choice need not establish objective 1.6.2.",
+      "proposedResolution": "Prefer retaining only objective 1.6.1 for assessed evidence. Keep Evaluate provisionally for rejecting the zero-price inference, subject to the reviewer's classification rubric.",
+      "educationalJustification": "Merely including a concept in a rejected alternative does not demonstrate that the student assessed that concept.",
+      "proposedClassification": {
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "comparisonSubskill": "evaluate"
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.6.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 5
+    },
+    {
+      "questionId": "ec9708-1.6-verification-5-v1",
+      "topicId": "1.6",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.6.1",
+          "label": "Distinguish free and private goods"
+        },
+        {
+          "id": "ec9708-objective-1.6.2",
+          "label": "Explain public-good characteristics"
+        }
+      ],
+      "question": "A password restricts access to a paid online service. Which feature does the password create?",
+      "options": [
+        "Excludability",
+        "Rivalry in every use",
+        "Non-excludability",
+        "A lack of opportunity cost"
+      ],
+      "correctAnswer": "Excludability",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "subskill": "concept-membership",
+        "operation": "classify-concept",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "joint-objective-scope",
+          "reason": "The correct key and the distractors address different concepts. Review whether every retained joint objective is actually assessed; no isolated objective marks may be inferred."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "objective_association",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The password directly demonstrates excludability. It establishes neither rivalry nor the full two-property definition of a public good.",
+      "proposedResolution": "Prefer objective 1.6.1 only for this item; retain Understand with Remember secondary. Retain 1.6.2 only if the reviewer documents a deliberately narrow excludability subclaim rather than complete public-good understanding.",
+      "educationalJustification": "An association with the whole public-good objective would be broader than the keyed evidence.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.6.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 6
+    },
+    {
+      "questionId": "ec9708-2.2-lab-2-v1",
+      "topicId": "2.2",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.2.2",
+          "label": "Calculate elasticity with consistent percentage bases"
+        },
+        {
+          "id": "ec9708-objective-2.2.3",
+          "label": "Interpret elasticity signs and magnitudes"
+        }
+      ],
+      "question": "Income rises 10% and demand for a product falls 4%. What does YED indicate?",
+      "options": [
+        "An inferior good with YED −0.4",
+        "A normal good with YED +0.4",
+        "A substitute with XED +2.5",
+        "A complement with XED −2.5"
+      ],
+      "correctAnswer": "An inferior good with YED −0.4",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "percentage-change-ratio",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "composite-answer-cueing",
+          "reason": "The intended answer combines arithmetic and interpretation. Some distractors permit elimination by sign/category before completing the arithmetic; a correct selection does not independently prove both operations."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "distractor_quality",
+        "assessment_coverage"
+      ],
+      "exactConcern": "A fall in demand after an income rise identifies an inferior good, and only the keyed option names an inferior good.",
+      "proposedResolution": "Retain Calculate primary and the current secondary tags as the intended composite task. Have an academic reviewer revise distractors so classification alone cannot select the answer, or propose separately scored calculation and interpretation in a future reviewed assessment. Do not split current marks.",
+      "educationalJustification": "YED = -4 / 10 = -0.4. The current selected response cannot independently verify each intended operation.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.2.2",
+        "ec9708-objective-2.2.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 7
+    },
+    {
+      "questionId": "ec9708-2.2-lab-8-v1",
+      "topicId": "2.2",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.2.3",
+          "label": "Interpret elasticity signs and magnitudes"
+        },
+        {
+          "id": "ec9708-objective-2.2.6",
+          "label": "Explain determinants of elasticity"
+        },
+        {
+          "id": "ec9708-objective-2.2.8",
+          "label": "Apply elasticity estimates with limitations"
+        }
+      ],
+      "question": "A large negative XED is most consistent with what?",
+      "options": [
+        "Strong complementarity between the products",
+        "Close substitutability between the products",
+        "An inferior classification for both products",
+        "No demand relationship between the products"
+      ],
+      "correctAnswer": "Strong complementarity between the products",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "INTERPRET",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "coefficient-or-value-meaning",
+        "operation": "interpret-quantity",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "joint-objective-scope",
+          "reason": "The correct key and the distractors address different concepts. Review whether every retained joint objective is actually assessed; no isolated objective marks may be inferred."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "objective_association",
+        "assessment_coverage"
+      ],
+      "exactConcern": "A large negative XED is interpreted as strong complementarity. The item asks neither what determines XED nor how an estimate should guide a decision, despite links to 2.2.6 and 2.2.8.",
+      "proposedResolution": "Prefer retaining only objective 2.2.3 as directly assessed. Keep Interpret with Understand secondary. Record determinants and decision-making as contextual links unless separately elicited.",
+      "educationalJustification": "Interpreting a coefficient must not become evidence of explaining its determinants or evaluating a business decision.",
+      "proposedClassification": {
+        "primary": "INTERPRET",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.2.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 8
+    },
+    {
+      "questionId": "ec9708-2.2-verification-10-v1",
+      "topicId": "2.2",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.2.2",
+          "label": "Calculate elasticity with consistent percentage bases"
+        },
+        {
+          "id": "ec9708-objective-2.2.3",
+          "label": "Interpret elasticity signs and magnitudes"
+        }
+      ],
+      "question": "Income increases 6% and demand falls 3%. Which classification follows?",
+      "options": [
+        "Inferior good; YED −0.5",
+        "Normal good; YED +0.5",
+        "Luxury good; YED +2",
+        "Substitute good; XED +2"
+      ],
+      "correctAnswer": "Inferior good; YED −0.5",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "percentage-change-ratio",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "composite-answer-cueing",
+          "reason": "The intended answer combines arithmetic and interpretation. Some distractors permit elimination by sign/category before completing the arithmetic; a correct selection does not independently prove both operations."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "distractor_quality",
+        "assessment_coverage"
+      ],
+      "exactConcern": "Only the keyed option names an inferior good. The negative quantity response to a positive income change permits selection without calculating -0.5.",
+      "proposedResolution": "Retain Calculate primary and the current secondary tags as the intended composite task. Have an academic reviewer revise distractors so classification alone cannot select the answer, or propose separately scored calculation and interpretation in a future reviewed assessment. Do not split current marks.",
+      "educationalJustification": "YED = -3 / 6 = -0.5; the negative value indicates an inferior good. The current selected response cannot independently verify each intended operation.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.2.2",
+        "ec9708-objective-2.2.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 9
+    },
+    {
+      "questionId": "ec9708-2.3-lab-12-v1",
+      "topicId": "2.3",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.3.2",
+          "label": "Calculate PES"
+        },
+        {
+          "id": "ec9708-objective-2.3.3",
+          "label": "Interpret PES coefficients"
+        }
+      ],
+      "question": "Quantity supplied rises 3% following a 12% price rise. Which statement fits?",
+      "options": [
+        "PES is 0.25 and supply is inelastic",
+        "PES is 4 and supply is elastic",
+        "PES is −0.25 and supply is inelastic",
+        "PES is 1 and supply is unit elastic"
+      ],
+      "correctAnswer": "PES is 0.25 and supply is inelastic",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "percentage-change-ratio",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "composite-answer-cueing",
+          "reason": "The intended answer combines arithmetic and interpretation. Some distractors permit elimination by sign/category before completing the arithmetic; a correct selection does not independently prove both operations."
+        }
+      ],
+      "priority": "High",
+      "affects": [
+        "distractor_quality",
+        "assessment_coverage"
+      ],
+      "exactConcern": "Inelasticity narrows the alternatives to magnitudes 0.25; the ordinary positive-supply response can eliminate the negative option without explicitly dividing 3 by 12.",
+      "proposedResolution": "Retain Calculate primary and the current secondary tags as the intended composite task. Have an academic reviewer revise distractors so classification alone cannot select the answer, or propose separately scored calculation and interpretation in a future reviewed assessment. Do not split current marks.",
+      "educationalJustification": "PES = 3 / 12 = 0.25; its magnitude below one indicates inelastic supply. The current selected response cannot independently verify each intended operation.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.3.2",
+        "ec9708-objective-2.3.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 10
+    },
+    {
+      "questionId": "ec9708-1.3-verification-9-v1",
+      "topicId": "1.3",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.3.2",
+          "label": "Distinguish human and physical capital"
+        }
+      ],
+      "question": "Which is human rather than physical capital at an airline?",
+      "options": [
+        "A pilot's acquired navigation skills",
+        "An aircraft engine",
+        "An airport's runway equipment",
+        "A baggage conveyor"
+      ],
+      "correctAnswer": "A pilot's acquired navigation skills",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "compare",
+        "operation": "distinguish-alternatives",
+        "comparisonSubskill": "compare"
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "Only one example of human capital must be selected; the words “rather than” do not require a developed comparison.",
+      "proposedResolution": "Prefer Understand with Remember secondary; retain objective 1.3.2. Reserve stronger Compare evidence for an explicit contrast task.",
+      "educationalJustification": "Recognising acquired navigation skills is concept classification and does not by itself demonstrate a reasoned comparison.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.3.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 11
+    },
+    {
+      "questionId": "ec9708-1.5-lab-11-v1",
+      "topicId": "1.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.5.1",
+          "label": "Define and interpret the PPC boundary"
+        },
+        {
+          "id": "ec9708-objective-1.5.2",
+          "label": "Explain opportunity cost and PPC shape"
+        }
+      ],
+      "question": "An efficient economy makes more medical equipment by sacrificing clothing. What describes the change?",
+      "options": [
+        "Movement along its PPC",
+        "An outward shift necessarily",
+        "An inward shift necessarily",
+        "A move beyond current possibilities"
+      ],
+      "correctAnswer": "Movement along its PPC",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "subskill": "concept-membership",
+        "operation": "classify-concept",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "The efficient-output trade-off is supplied and the key selects a movement label; the presence of medical equipment and clothing does not alone make this Apply.",
+      "proposedResolution": "Retain Understand with Remember secondary. Use a separately reviewed outcome/decision task if independent Apply coverage is needed.",
+      "educationalJustification": "Classifying a supplied movement distinguishes it from a frontier shift without requiring a new production decision.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.5.1",
+        "ec9708-objective-1.5.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 12
+    },
+    {
+      "questionId": "ec9708-1.5-understanding-1-v1",
+      "topicId": "1.5",
+      "phase": "understanding",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.5.1",
+          "label": "Define and interpret the PPC boundary"
+        },
+        {
+          "id": "ec9708-objective-1.5.4",
+          "label": "Distinguish utilisation from capacity"
+        }
+      ],
+      "question": "Output moves from an interior point to the same PPC. What has changed?",
+      "options": [
+        "Resource utilisation has improved",
+        "Productive capacity must have increased",
+        "Technology must have deteriorated",
+        "All opportunity costs have disappeared"
+      ],
+      "correctAnswer": "Resource utilisation has improved",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "APPLY",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "economic-scenario-prediction",
+        "operation": "predict-specified-outcome",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "The stem already gives the movement from inside to the same PPC; the answer names its meaning rather than forecasting an unprovided outcome.",
+      "proposedResolution": "Prefer Understand for recognition of utilisation versus capacity. Retain Apply only if a reviewed rubric explicitly treats translation of this model situation as application. Do not add diagram-reading evidence without a displayed figure.",
+      "educationalJustification": "A short contextual statement can test conceptual meaning without demonstrating transfer to a new decision.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.5.1",
+        "ec9708-objective-1.5.4"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 13
+    },
+    {
+      "questionId": "ec9708-1.6-lab-13-v1",
+      "topicId": "1.6",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.6.2",
+          "label": "Explain public-good characteristics"
+        }
+      ],
+      "question": "A pure public good serves another user without reducing others' use. Which property is this?",
+      "options": [
+        "Non-rivalry",
+        "Excludability",
+        "Rivalry",
+        "Private ownership"
+      ],
+      "correctAnswer": "Non-rivalry",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "subskill": "concept-membership",
+        "operation": "classify-concept",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "The stem gives the definition of non-rivalry and asks for its name, even though the current primary pillar is Understand.",
+      "proposedResolution": "Prefer Remember with no separate secondary pillar; keep the public-good objective. Use explanation evidence only when the student must explain the consequence of non-rivalry.",
+      "educationalJustification": "Matching a stated definition to a term is retrieval, not proof of causal understanding.",
+      "proposedClassification": {
+        "primary": "REMEMBER",
+        "secondary": [],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.6.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 14
+    },
+    {
+      "questionId": "ec9708-1.6-verification-1-v1",
+      "topicId": "1.6",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.6.2",
+          "label": "Explain public-good characteristics"
+        }
+      ],
+      "question": "A national defence system protects an extra resident without reducing others' protection. Which classification fits the simplified model?",
+      "options": [
+        "Pure public good",
+        "Private good",
+        "Free good",
+        "Demerit good by definition"
+      ],
+      "correctAnswer": "Pure public good",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "subskill": "concept-membership",
+        "operation": "classify-concept",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "public-good-assumptions",
+          "reason": "National defence is a standard pure-public-good example in the stated simplified model, but non-rivalry alone would not establish non-excludability."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "distractor_quality",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The stem explicitly establishes non-rivalry, but does not explicitly establish non-excludability. The key relies on the conventional simplified national-defence model.",
+      "proposedResolution": "Retain the key conditionally on that stated model; ask a reviewer whether to make non-excludability explicit in a future item revision. Do not accept non-rivalry alone as a complete public-good criterion.",
+      "educationalJustification": "A pure public good requires both properties. Familiarity with the example cannot isolate knowledge of each property.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.6.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 15
+    },
+    {
+      "questionId": "ec9708-1.6-verification-14-v1",
+      "topicId": "1.6",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.6.2",
+          "label": "Explain public-good characteristics"
+        }
+      ],
+      "question": "Why does non-rival consumption matter for a pure public good?",
+      "options": [
+        "An extra user does not reduce the amount available to others",
+        "It guarantees that no producer uses resources",
+        "It means non-payers can always be excluded",
+        "It means every user receives a private appointment"
+      ],
+      "correctAnswer": "An extra user does not reduce the amount available to others",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [],
+        "subskill": "causal-mechanism",
+        "operation": "explain-cause",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "Although the question begins with “Why”, its key restates the definition of non-rival consumption rather than explaining an economic consequence.",
+      "proposedResolution": "Prefer Remember for the present item. If causal understanding is intended, commission a separately reviewed item; do not infer it from the command word.",
+      "educationalJustification": "The required answer operation takes precedence over a surface command word.",
+      "proposedClassification": {
+        "primary": "REMEMBER",
+        "secondary": [],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.6.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 16
+    },
+    {
+      "questionId": "ec9708-2.2-verification-2-v1",
+      "topicId": "2.2",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.2.1",
+          "label": "Define PED, YED and XED"
+        },
+        {
+          "id": "ec9708-objective-2.2.2",
+          "label": "Calculate elasticity with consistent percentage bases"
+        },
+        {
+          "id": "ec9708-objective-2.2.3",
+          "label": "Interpret elasticity signs and magnitudes"
+        }
+      ],
+      "question": "Income rises 12% and demand rises 6%. What is the coefficient and classification?",
+      "options": [
+        "YED +0.5; normal good",
+        "YED −0.5; inferior good",
+        "YED +2; luxury good",
+        "XED +0.5; substitute good"
+      ],
+      "correctAnswer": "YED +0.5; normal good",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "percentage-change-ratio",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "composite-answer-cueing",
+          "reason": "The intended answer combines arithmetic and interpretation. Some distractors permit elimination by sign/category before completing the arithmetic; a correct selection does not independently prove both operations."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "distractor_quality",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The original report flags shortcut cueing. Sign and measure can eliminate two alternatives, but both YED +0.5 (normal) and YED +2 (luxury, also normal) remain plausible until the supplied ratio is considered. This item does not share the obvious category-only shortcut of the other flagged YED items.",
+      "proposedResolution": "Prefer retaining the current key, options and Calculate primary with its secondary tags. Ask the reviewer to close the shortcut flag if the reciprocal-ratio distractor is judged adequate. Continue treating this as one composite response, not two independently scored operations.",
+      "educationalJustification": "YED = 6 / 12 = +0.5. Choosing between +0.5 and +2 tests the orientation of the ratio; sign recognition alone does not select the key.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.2.1",
+        "ec9708-objective-2.2.2",
+        "ec9708-objective-2.2.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 17
+    },
+    {
+      "questionId": "ec9708-2.3-lab-15-v1",
+      "topicId": "2.3",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.3.2",
+          "label": "Calculate PES"
+        },
+        {
+          "id": "ec9708-objective-2.3.3",
+          "label": "Interpret PES coefficients"
+        }
+      ],
+      "question": "Which statement about unit-elastic supply is correct?",
+      "options": [
+        "Percentage quantity change equals percentage price change",
+        "Unit quantity change always equals unit price change",
+        "Quantity supplied never changes",
+        "Price can never change"
+      ],
+      "correctAnswer": "Percentage quantity change equals percentage price change",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [],
+        "subskill": "conceptual-relationship",
+        "operation": "explain-relationship",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "objective_association"
+      ],
+      "exactConcern": "The key states the unit-elastic definition and no ratio is executed. Objective 2.3.2 may be broader than the operation required.",
+      "proposedResolution": "Prefer Remember and objective 2.3.3. Retain 2.3.2 only as an explicitly limited formula-concept link if the reviewer confirms it; do not treat the answer as a completed PES calculation.",
+      "educationalJustification": "Stating equality of percentage changes differs from calculating a coefficient from data.",
+      "proposedClassification": {
+        "primary": "REMEMBER",
+        "secondary": [],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.3.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 18
+    },
+    {
+      "questionId": "ec9708-2.3-lab-3-v1",
+      "topicId": "2.3",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.3.3",
+          "label": "Interpret PES coefficients"
+        }
+      ],
+      "question": "What does a vertical supply curve mean?",
+      "options": [
+        "Quantity supplied does not change with price",
+        "Price is fixed for every quantity",
+        "Quantity changes by the same percentage as price",
+        "Quantity changes more proportionately than price"
+      ],
+      "correctAnswer": "Quantity supplied does not change with price",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [],
+        "subskill": "conceptual-relationship",
+        "operation": "explain-relationship",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "No curve is drawn; the student recognises the conventional meaning of a vertical supply curve. This may be retrieval of a definition rather than explanation.",
+      "proposedResolution": "Prefer Remember for the present wording; alternatively retain Understand if the rubric explicitly treats translating the geometric description as conceptual understanding. Do not label it direct visual interpretation.",
+      "educationalJustification": "A textual curve description and a displayed diagram do not provide the same observable assessment demand.",
+      "proposedClassification": {
+        "primary": "REMEMBER",
+        "secondary": [],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.3.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 19
+    },
+    {
+      "questionId": "ec9708-2.5-lab-13-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "A straight demand curve intercepts price at $16; price is $10 and quantity is 60. What is consumer surplus?",
+      "options": [
+        "$180",
+        "$360",
+        "$600",
+        "$960"
+      ],
+      "correctAnswer": "$180",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (16 - 10) × 60 = $180; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 6 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 20
+    },
+    {
+      "questionId": "ec9708-2.5-lab-14-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.2",
+          "label": "Define and interpret producer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "A straight supply curve intercepts price at $2; price is $8 and quantity is 50. What is producer surplus?",
+      "options": [
+        "$150",
+        "$300",
+        "$400",
+        "$100"
+      ],
+      "correctAnswer": "$150",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (8 - 2) × 50 = $150; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 6 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.2",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 21
+    },
+    {
+      "questionId": "ec9708-2.5-lab-2-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "A linear demand curve has price intercept $20; market price is $12 and quantity is 40. What is consumer surplus?",
+      "options": [
+        "$160",
+        "$320",
+        "$480",
+        "$800"
+      ],
+      "correctAnswer": "$160",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (20 - 12) × 40 = $160; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 22
+    },
+    {
+      "questionId": "ec9708-2.5-lab-25-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "Linear demand has price intercept $18; price is $10 and quantity is 25. What is consumer surplus?",
+      "options": [
+        "$100",
+        "$200",
+        "$250",
+        "$450"
+      ],
+      "correctAnswer": "$100",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (18 - 10) × 25 = $100; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 23
+    },
+    {
+      "questionId": "ec9708-2.5-lab-26-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.2",
+          "label": "Define and interpret producer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "Linear supply has price intercept $5; price is $13 and quantity is 30. What is producer surplus?",
+      "options": [
+        "$120",
+        "$240",
+        "$390",
+        "$150"
+      ],
+      "correctAnswer": "$120",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (13 - 5) × 30 = $120; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.2",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 24
+    },
+    {
+      "questionId": "ec9708-2.5-lab-3-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.2",
+          "label": "Define and interpret producer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "A linear supply curve starts at $4; price is $10 and quantity is 30. What is producer surplus?",
+      "options": [
+        "$90",
+        "$180",
+        "$300",
+        "$120"
+      ],
+      "correctAnswer": "$90",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (10 - 4) × 30 = $90; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 6 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.2",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 25
+    },
+    {
+      "questionId": "ec9708-2.5-verification-11-v1",
+      "topicId": "2.5",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "Linear demand has price intercept $24; the market price is $14 and quantity is 18. What is consumer surplus?",
+      "options": [
+        "$90",
+        "$180",
+        "$252",
+        "$432"
+      ],
+      "correctAnswer": "$90",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (24 - 14) × 18 = $90; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 10 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 26
+    },
+    {
+      "questionId": "ec9708-2.5-verification-12-v1",
+      "topicId": "2.5",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.2",
+          "label": "Define and interpret producer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "Linear supply starts at $3; the market price is $11 and quantity is 24. What is producer surplus?",
+      "options": [
+        "$96",
+        "$192",
+        "$264",
+        "$72"
+      ],
+      "correctAnswer": "$96",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (11 - 3) × 24 = $96; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.2",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 27
+    },
+    {
+      "questionId": "ec9708-2.5-verification-15-v1",
+      "topicId": "2.5",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "A linear demand intercept is $26; transaction price is $16 and quantity is 22. What is consumer surplus?",
+      "options": [
+        "$110",
+        "$220",
+        "$352",
+        "$572"
+      ],
+      "correctAnswer": "$110",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (26 - 16) × 22 = $110; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 10 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 28
+    },
+    {
+      "questionId": "ec9708-2.5-verification-2-v1",
+      "topicId": "2.5",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "Linear demand intercepts price at $30; price is $18 and quantity is 50. What is consumer surplus?",
+      "options": [
+        "$300",
+        "$600",
+        "$900",
+        "$1500"
+      ],
+      "correctAnswer": "$300",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The consumer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (30 - 18) × 50 = $300; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 12 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 29
+    },
+    {
+      "questionId": "ec9708-2.5-verification-3-v1",
+      "topicId": "2.5",
+      "phase": "verification",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.2",
+          "label": "Define and interpret producer surplus"
+        },
+        {
+          "id": "ec9708-objective-2.5.3",
+          "label": "Calculate and explain changes in surplus"
+        }
+      ],
+      "question": "Linear supply intercepts price at $6; price is $14 and quantity is 20. What is producer surplus?",
+      "options": [
+        "$80",
+        "$160",
+        "$280",
+        "$120"
+      ],
+      "correctAnswer": "$80",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "subskill": "triangle-area",
+        "operation": "calculate",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "geometry-secondary",
+          "reason": "Text supplies intercepts and quantity, not a displayed figure. Calculate is primary; review how much independent interpretation is demonstrated by the geometric setup. Do not call this a separate diagram-interpretation score."
+        }
+      ],
+      "priority": "Medium",
+      "affects": [
+        "classification",
+        "assessment_coverage"
+      ],
+      "exactConcern": "The producer-surplus item supplies intercept, price and quantity as prose, with no displayed figure. The keyed area can be obtained directly as 0.5 × (14 - 6) × 20 = $80; it does not separately demonstrate reading a diagram.",
+      "proposedResolution": "Retain Calculate primary and Remember secondary. Ask the reviewer to retain Interpret only as translation of the geometric information, with an explicit rubric; otherwise remove that secondary tag in a future version. Keep direct diagram-reading coverage separate.",
+      "educationalJustification": "Identifying the height of 8 and applying triangle area are compatible with the key. A secondary tag must not create an independent interpretation score.",
+      "proposedClassification": {
+        "primary": "CALCULATE",
+        "secondary": [
+          "REMEMBER",
+          "INTERPRET"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.2",
+        "ec9708-objective-2.5.3"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 30
+    },
+    {
+      "questionId": "ec9708-1.3-lab-19-v1",
+      "topicId": "1.3",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.3.2",
+          "label": "Distinguish human and physical capital"
+        }
+      ],
+      "question": "A company buys a training course rather than a new drill. Which comparison fits?",
+      "options": [
+        "The course builds human capital; the drill adds physical capital",
+        "Both purchases directly add natural resources",
+        "The drill builds human capital; the course adds physical capital",
+        "Neither purchase can support productive capacity"
+      ],
+      "correctAnswer": "The course builds human capital; the drill adds physical capital",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "compare",
+        "operation": "distinguish-alternatives",
+        "comparisonSubskill": "compare"
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Low",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "The key contrasts training and a drill, but both can be identified by category recognition without articulating a difference.",
+      "proposedResolution": "Retain Compare with Understand secondary provisionally if the rubric defines comparison as selecting an explicit contrast; otherwise use Understand. Record that no written comparison was elicited.",
+      "educationalJustification": "Unlike a single-category prompt, the keyed answer states both sides of the human versus physical capital distinction.",
+      "proposedClassification": {
+        "primary": "COMPARE_EVALUATE",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "comparisonSubskill": "compare"
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.3.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 31
+    },
+    {
+      "questionId": "ec9708-1.5-lab-20-v1",
+      "topicId": "1.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.5.2",
+          "label": "Explain opportunity cost and PPC shape"
+        }
+      ],
+      "question": "Which choice illustrates opportunity cost on a frontier?",
+      "options": [
+        "Foregoing one output to expand another",
+        "Receiving extra resources without a trade-off",
+        "Producing outside the feasible set with unchanged inputs",
+        "Leaving every input idle"
+      ],
+      "correctAnswer": "Foregoing one output to expand another",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "subskill": "concept-membership",
+        "operation": "classify-concept",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Low",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "The correct option closely paraphrases the opportunity-cost definition, so a student may retrieve the definition rather than classify a substantive example.",
+      "proposedResolution": "Retain Understand provisionally as example recognition, with Remember secondary. Ask the reviewer whether the wording is so definitional that Remember should instead be primary.",
+      "educationalJustification": "There is no numerical or novel decision demand; the rubric must specify the boundary between recall and conceptual recognition.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.5.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 32
+    },
+    {
+      "questionId": "ec9708-1.5-lab-7-v1",
+      "topicId": "1.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-1.5.2",
+          "label": "Explain opportunity cost and PPC shape"
+        }
+      ],
+      "question": "What is the opportunity cost of moving along a PPC toward more food?",
+      "options": [
+        "Equipment production forgone",
+        "Food production gained",
+        "Total output already produced",
+        "Only the money spent on food"
+      ],
+      "correctAnswer": "Equipment production forgone",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "REMEMBER",
+        "secondary": [],
+        "subskill": "concept-retrieval",
+        "operation": "retrieve",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "classification-boundary",
+          "reason": "Classifying a contextual example or contrasting two categories may be Understand, Apply or Compare; retain the current operation pending independent review."
+        }
+      ],
+      "priority": "Low",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "Naming the output forgone can be recall of the definition or use of that definition in the stated direction of movement; no quantities are supplied.",
+      "proposedResolution": "Retain Remember provisionally. Do not label this Calculate or use it to close the Apply gap. A reviewer may select Understand if the intended operation is recognising the specific trade-off.",
+      "educationalJustification": "The answer identifies the sacrificed good; it neither calculates an opportunity-cost ratio nor predicts a policy consequence.",
+      "proposedClassification": {
+        "primary": "REMEMBER",
+        "secondary": [],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-1.5.2"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 33
+    },
+    {
+      "questionId": "ec9708-2.5-lab-20-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        }
+      ],
+      "question": "Which result follows when a buyer pays exactly their maximum willingness for a unit?",
+      "options": [
+        "Consumer surplus on that unit is zero",
+        "Consumer surplus equals all expenditure",
+        "Producer surplus must equal zero as well",
+        "The unit has no resource cost"
+      ],
+      "correctAnswer": "Consumer surplus on that unit is zero",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "INTERPRET",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "coefficient-or-value-meaning",
+        "operation": "interpret-quantity",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "zero-surplus-operation",
+          "reason": "The equality of willingness and payment implies zero surplus. Understand, interpretation of equality, or trivial calculation are plausible; keep the current label pending rubric review."
+        }
+      ],
+      "priority": "Low",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "Willingness to pay is stated to equal payment. The answer zero follows from the definition; no numerical observations or displayed diagram must be read.",
+      "proposedResolution": "Prefer Understand with Remember secondary for recognising why equal values imply zero surplus. Retain Interpret only if its rubric explicitly includes reasoning from an equality relationship; do not claim observed calculation proficiency.",
+      "educationalJustification": "The same correct choice can follow from recalling the surplus definition and recognising equality, so it does not isolate a distinct quantitative skill.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 34
+    },
+    {
+      "questionId": "ec9708-2.5-lab-8-v1",
+      "topicId": "2.5",
+      "phase": "lab",
+      "objectives": [
+        {
+          "id": "ec9708-objective-2.5.1",
+          "label": "Define and interpret consumer surplus"
+        }
+      ],
+      "question": "What does a buyer with willingness to pay exactly equal to price receive on that unit?",
+      "options": [
+        "Zero consumer surplus",
+        "Consumer surplus equal to the whole price",
+        "Negative surplus equal to the price",
+        "Producer surplus equal to willingness to pay"
+      ],
+      "correctAnswer": "Zero consumer surplus",
+      "diagram": null,
+      "currentClassification": {
+        "version": "ec9708-task-classification-2",
+        "primary": "INTERPRET",
+        "secondary": [
+          "UNDERSTAND"
+        ],
+        "subskill": "coefficient-or-value-meaning",
+        "operation": "interpret-quantity",
+        "comparisonSubskill": null
+      },
+      "sourceFindings": [
+        {
+          "category": "zero-surplus-operation",
+          "reason": "The equality of willingness and payment implies zero surplus. Understand, interpretation of equality, or trivial calculation are plausible; keep the current label pending rubric review."
+        }
+      ],
+      "priority": "Low",
+      "affects": [
+        "classification"
+      ],
+      "exactConcern": "Willingness to pay is stated to equal payment. The answer zero follows from the definition; no numerical observations or displayed diagram must be read.",
+      "proposedResolution": "Prefer Understand with Remember secondary for recognising why equal values imply zero surplus. Retain Interpret only if its rubric explicitly includes reasoning from an equality relationship; do not claim observed calculation proficiency.",
+      "educationalJustification": "The same correct choice can follow from recalling the surplus definition and recognising equality, so it does not isolate a distinct quantitative skill.",
+      "proposedClassification": {
+        "primary": "UNDERSTAND",
+        "secondary": [
+          "REMEMBER"
+        ],
+        "comparisonSubskill": null
+      },
+      "proposedObjectiveIds": [
+        "ec9708-objective-2.5.1"
+      ],
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "disposition": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "approvedClassification": null,
+        "approvedObjectiveIds": null,
+        "notes": null
+      },
+      "applyAutomatically": false,
+      "releaseRequirement": "Any approved semantic change requires explicit versioning and compatibility tests; never overwrite accepted evidence.",
+      "reviewOrder": 35
+    }
+  ],
+  "coverageGapActions": [
+    {
+      "objectiveId": "ec9708-objective-2.2.3",
+      "objectiveLabel": "Interpret elasticity signs and magnitudes",
+      "missingPrimaryPillars": "Understand and Apply",
+      "actionClass": "mixed_partial_and_new",
+      "priority": "High",
+      "existingQuestionReferences": [
+        "ec9708-2.2-lab-8-v1",
+        "ec9708-2.2-lab-18-v1"
+      ],
+      "action": "Interpret questions embed Understand; corrected composite keys also retain Interpret secondary. Application to a new market outcome still needs material. Separate conceptual explanation is needed only for isolated Understand evidence.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.7",
+      "objectiveLabel": "Relate PED to expenditure",
+      "missingPrimaryPillars": "Remember Understand and Apply",
+      "actionClass": "mixed_partial_and_new",
+      "priority": "High",
+      "existingQuestionReferences": [
+        "ec9708-2.2-lab-4-v1",
+        "ec9708-2.2-lab-19-v1"
+      ],
+      "action": "Existing questions compute price times quantity; they do not directly connect a PED coefficient to expenditure direction. Recall is embedded in calculation, but conceptual and applied PED-revenue questions are genuinely missing.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-1.3.1",
+      "objectiveLabel": "Identify the factors of production",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-1.3-lab-1-v1"
+      ],
+      "action": "Existing examples classify resources. Add a reviewed resource-choice/consequence task if standalone Apply evidence is required.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-1.3.2",
+      "objectiveLabel": "Distinguish human and physical capital",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-1.3-lab-2-v1"
+      ],
+      "action": "Examples distinguish human/physical capital but do not test a resource-investment decision. New applied assessment needed.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-1.4.1",
+      "objectiveLabel": "Distinguish allocation decisions in economic systems",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-1.4-lab-3-v1"
+      ],
+      "action": "System recognition is not by itself a policy-outcome application. Add a reviewed decision/consequence scenario.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-1.5.2",
+      "objectiveLabel": "Explain opportunity cost and PPC shape",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-1.5-lab-2-v1",
+        "ec9708-1.5-lab-11-v1"
+      ],
+      "action": "Trade-off ratios and shape explanations do not independently assess an applied production decision. New applied material needed.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-1.6.1",
+      "objectiveLabel": "Distinguish free and private goods",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-1.6-lab-23-v1"
+      ],
+      "action": "Examples classify scarce/private goods or reject invalid claims. Add a decision/consequence task for standalone Apply evidence.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.1.6",
+      "objectiveLabel": "Interpret supply shifts",
+      "missingPrimaryPillars": "Interpret",
+      "actionClass": "partial_existing_evidence",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-2.1-verification-4-v1"
+      ],
+      "action": "ec9708-2.1-verification-4-v1 actually shows a supply shift and assesses its cause: Apply primary, Interpret secondary. Integrated interpretation already exists; add a direct diagram-reading item only for a separate primary Interpret observation.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.1",
+      "objectiveLabel": "Define PED, YED and XED",
+      "missingPrimaryPillars": "Understand",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-2.2-memory-1-v1",
+        "ec9708-2.2-lab-7-v1"
+      ],
+      "action": "Definitions/formula identification are recalled; no standalone explanation of the measures is assessed. Add a conceptual distinction/explanation item.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.2",
+      "objectiveLabel": "Calculate elasticity with consistent percentage bases",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-2.2-lab-1-v1"
+      ],
+      "action": "Contextual percentage-ratio arithmetic remains Calculate. Add a justified choice of estimate/procedure in a decision context for standalone Apply.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.2.4",
+      "objectiveLabel": "Classify responsiveness",
+      "missingPrimaryPillars": "Understand",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-2.2-lab-5-v1"
+      ],
+      "action": "Recall/classification of elasticity values does not directly explain responsiveness. Add a conceptual explanation item.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.3.2",
+      "objectiveLabel": "Calculate PES",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-2.3-lab-18-v1"
+      ],
+      "action": "PES calculations and rearrangements are not automatically Apply. New decision-oriented material needed for isolated Apply.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.4.3",
+      "objectiveLabel": "Distinguish linked markets",
+      "missingPrimaryPillars": "Apply",
+      "actionClass": "new_questions",
+      "priority": "Medium",
+      "existingQuestionReferences": [
+        "ec9708-2.4-lab-4-v1",
+        "ec9708-2.4-lab-15-v1"
+      ],
+      "action": "Existing linked-market examples ask students to name the relationship after its effect is given. A new task predicting the second-market consequence is needed for standalone Apply.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.1.2",
+      "objectiveLabel": "Aggregate individual quantities",
+      "missingPrimaryPillars": "Understand",
+      "actionClass": "partial_existing_evidence",
+      "priority": "Low",
+      "existingQuestionReferences": [
+        "ec9708-2.1-memory-2-v1",
+        "ec9708-2.1-lab-13-v1"
+      ],
+      "action": "Common-price aggregation is calculated and the rule recalled. Conceptual understanding is embedded in market-entry examples, not separately scored. Add an explanatory item only if isolated Understand evidence is needed.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    },
+    {
+      "objectiveId": "ec9708-objective-2.3.1",
+      "objectiveLabel": "Define PES",
+      "missingPrimaryPillars": "Understand",
+      "actionClass": "partial_existing_evidence",
+      "priority": "Low",
+      "existingQuestionReferences": [
+        "ec9708-2.3-lab-8-v1",
+        "ec9708-2.3-lab-19-v1"
+      ],
+      "action": "PES definition is recalled and coefficient meaning interpreted, with Understand secondary. Add a conceptual explanation/distinction item for standalone Understand evidence.",
+      "acceptanceCriterion": "Independent academic approval of alignment, answer key and distractors; each scored task must elicit the intended operation. Secondary tags add no separate marks.",
+      "decision": {
+        "status": "PENDING_HUMAN_REVIEW",
+        "reviewer": null,
+        "approvedAction": null,
+        "notes": null
+      },
+      "applyAutomatically": false
+    }
+  ]
+}

@@ -13,6 +13,8 @@ import {
 import './AISTYLE.scss';
 import { getReviewedHowTo, getReviewedMethodPresentation } from "../../recommendationHowTo.js";
 import { resolveRecommendationApiBase } from "../services/recommendationApi";
+import StudyStrategyGift from "../components/StudyStrategyGift";
+import { beginAISuggestionGift, revealAISuggestionGift } from "../services/aiSuggestionGift";
 
 import {
   NavLink,
@@ -29,6 +31,23 @@ function MethodHowTo({ name }) {
   </div>;
 }
 
+// A retry uses the original daily receipt, even after refresh or UTC rollover.
+// Store only this owner's existing questionnaire, never Profile records.
+export function recommendationReceipt(owner, body, dayKey, create = false) {
+  try {
+    const key = `edulience-ai-request-v1:${auth.app?.options.projectId ?? "configured"}:${resolveRecommendationApiBase()}:${owner?.kind === "user" ? owner.uid : "guest"}`;
+    const previous = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    if (create === "discard") { if (previous?.body === body) sessionStorage.removeItem(key); return null; }
+    if (previous?.body === body && /^recommend-\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_-]{16,80}$/.test(previous.id)) return previous.id;
+    if (!create) return null;
+    const id = `recommend-${dayKey ?? new Date().toISOString().slice(0, 10)}-${crypto.randomUUID()}`;
+    sessionStorage.setItem(key, JSON.stringify({ id, body }));
+    return id;
+  } catch {
+    if (create === true) throw new Error("Could not safely save the recommendation request. Please check API configuration and local browser storage.");
+    return null;
+  }
+}
 
 export default function AIRecommendation() {
   const navigate = useNavigate();
@@ -39,6 +58,7 @@ export default function AIRecommendation() {
   const [extraContext, setExtraContext] = useState("");
 
   const [result, setResult] = useState(null);
+  const [giftDelivery, setGiftDelivery] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [quotaAccess, setQuotaAccess] = useState(null);
@@ -48,6 +68,20 @@ export default function AIRecommendation() {
   const userRef = useRef(null);
   const identityVersionRef = useRef(0);
   const restoreVersionRef = useRef(0);
+  const retryingSavedRequest = Boolean(ownerRef.current && recommendationReceipt(ownerRef.current, JSON.stringify({ biggestProblem, methodQuestion, extraContext, mode })));
+  useEffect(() => {
+    let mounted = true, pending = false;
+    const refresh = async event => {
+      const user = userRef.current, version = identityVersionRef.current;
+      if (pending || event.type !== "focus" && event.detail?.uid !== user?.uid) return;
+      pending = true;
+      try { const access = await loadAIRecommendationAccess(user); if (mounted && userRef.current === user && identityVersionRef.current === version) setQuotaAccess(access); }
+      catch { /* Keep the last confirmed balance; normal request handling reports errors. */ }
+      finally { pending = false; }
+    };
+    window.addEventListener("edulience-ai-credits-changed", refresh); window.addEventListener("focus", refresh);
+    return () => { mounted = false; window.removeEventListener("edulience-ai-credits-changed", refresh); window.removeEventListener("focus", refresh); };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -70,6 +104,7 @@ export default function AIRecommendation() {
       setMethodQuestion("");
       setExtraContext("");
       setResult(null);
+      setGiftDelivery(null);
       setError("");
       setLoading(false);
       setQuotaAccess(null);
@@ -124,6 +159,7 @@ export default function AIRecommendation() {
           );
           setMode(saved.mode);
           setResult(saved.result);
+          setGiftDelivery(null); // Restoration is never a first AI delivery.
           setStep(4);
         })
         .catch((loadError) => {
@@ -173,6 +209,8 @@ export default function AIRecommendation() {
     try {
       setLoading(true);
       setError("");
+      const body = JSON.stringify({ biggestProblem, methodQuestion, extraContext, mode });
+      const requestId = recommendationReceipt(owner, body, quotaAccess?.dayKey, true);
 
       const authenticatedUser =
         owner.kind === "user"
@@ -189,16 +227,12 @@ export default function AIRecommendation() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "X-Edulience-Recommendation-Request-Id": requestId,
             ...(idToken
               ? { Authorization: `Bearer ${idToken}` }
               : {}),
           },
-          body: JSON.stringify({
-            biggestProblem,
-            methodQuestion,
-            extraContext,
-            mode,
-          }),
+          body,
         }
       );
 
@@ -214,6 +248,7 @@ export default function AIRecommendation() {
           isAccessRejection
             ? validateAIRecommendationAccess(data)
             : null;
+        if (isAccessRejection) recommendationReceipt(owner, body, undefined, "discard");
 
         if (
           rejectedAccess
@@ -255,6 +290,9 @@ export default function AIRecommendation() {
       }
 
       setResult(validatedResult);
+      window.dispatchEvent(new CustomEvent("edulience-ai-credits-changed", { detail: { uid: userRef.current?.uid } }));
+      const giftId = beginAISuggestionGift(owner);
+      setGiftDelivery(giftId ? { owner, id: giftId } : null);
       setStep(4);
 
       void loadAIRecommendationAccess(userRef.current)
@@ -316,6 +354,7 @@ export default function AIRecommendation() {
     setMethodQuestion("");
     setExtraContext("");
     setResult(null);
+    setGiftDelivery(null);
     setError("");
     setMode("standard");
     setStep(0);
@@ -567,10 +606,10 @@ export default function AIRecommendation() {
                   onClick={handleAskAI}
                   disabled={
                     loading
-                    || quotaAccess?.remaining === 0
+                    || quotaAccess?.remaining === 0 && !retryingSavedRequest
                     || (
                       mode === "deep"
-                      && quotaAccess?.deep.available === false
+                      && quotaAccess?.deep.available === false && !retryingSavedRequest
                     )
                   }
                 >
@@ -597,6 +636,15 @@ export default function AIRecommendation() {
           {/* AI RESULT */}
 
           {step === 4 && result && (
+            <StudyStrategyGift owner={ownerRef.current} identity={giftDelivery?.id ?? "restored"}
+              active={Boolean(giftDelivery && giftDelivery.owner === ownerRef.current)}
+              methodName={result.recommended_methods.map(method => method.name).join(", ")}
+              onReveal={() => {
+                if (!giftDelivery || giftDelivery.owner !== ownerRef.current ||
+                  (giftDelivery.owner.kind === "user" ? auth.currentUser?.uid !== giftDelivery.owner.uid : auth.currentUser !== null)) return false;
+                revealAISuggestionGift(giftDelivery.owner, giftDelivery.id);
+                return true;
+              }}>
             <div className="ai-results">
 
               <span className="result-label">
@@ -679,6 +727,7 @@ export default function AIRecommendation() {
               </button>
 
             </div>
+            </StudyStrategyGift>
           )}
 
         </div>

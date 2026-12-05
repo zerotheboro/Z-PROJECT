@@ -1,0 +1,20 @@
+.assessment.assessment-v2 .economics-memory-palace {
+  min-width: 0;
+  .palace-choices { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+  .palace-choices button { margin: 0; }
+  .palace-choices button[aria-pressed="true"] { outline: 3px solid var(--lightblue); outline-offset: 3px; }
+  .palace-objective { margin-block: 1.5rem; min-width: 0; }
+  .palace-objective h3 { font-family: var(--font-heading); font-size: clamp(1.25rem, 2vw, 1.65rem); color: var(--energetic--yellow); }
+  .palace-stations { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; list-style: none; padding: 0; margin-block: .75rem 1.25rem; }
+  .palace-station { min-width: 0; padding: clamp(.75rem, 2vw, 1.25rem); border: 2px solid var(--lightblue); border-radius: var(--radius);
+    background: var(--darker-black); box-shadow: 4px 4px 0 #000; overflow-wrap: anywhere; }
+  .palace-station h4 { margin: 0 0 .75rem; font: 600 clamp(1rem, 1.5vw, 1.15rem)/1.4 var(--font-body); }
+  .palace-stop-number { display: inline-block; min-width: 1.8em; margin-right: .35em; padding: .15em .4em;
+    text-align: center; border-radius: .4em; background: var(--energetic--yellow); color: var(--darker-black); }
+  .palace-station p { max-width: none; font-size: clamp(1rem, 1.4vw, 1.1rem); line-height: 1.55; margin: 0 0 .65rem; }
+  .palace-station p:last-child { margin-bottom: 0; }
+  .palace-station label, .palace-setting { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; margin-block: .75rem; }
+  .palace-station input, .palace-station textarea, .palace-setting input { display: block; width: 100%; min-width: 0; max-width: none;
+    padding: .65rem; font: inherit; color: var(--font-color); background: var(--complement-of-yellow); border: 2px solid var(--lightblue); border-radius: .5rem; }
+  .palace-station textarea { min-height: 6rem; resize: vertical; }
+}

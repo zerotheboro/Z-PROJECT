@@ -26,9 +26,11 @@ import LearningProfilePage from "./LearningProfilePage";
 import "../components/YourStudyStrategy";
 
 function Location() { const location = useLocation(); return <output data-testid="location">{JSON.stringify({ pathname: location.pathname, search: location.search, state: location.state })}</output>; }
-function App({ latest = false }: { latest?: boolean }) {
-  return <MemoryRouter initialEntries={[`/training/profile${latest ? "?view=latest" : ""}`]}><Routes>
+function App({ latest = false, topic = "1.5" }: { latest?: boolean; topic?: string }) {
+  const query = new URLSearchParams(latest ? { view: "latest" } : {}); if (topic) query.set("economics", topic);
+  return <MemoryRouter initialEntries={[`/training/profile?${query}`]}><Routes>
     <Route path="/training/profile" element={<LearningProfilePage />} /><Route path="/training" element={<p>Normal Training entry</p>} />
+    <Route path="/training/choose" element={<p>Individual Training setup</p>} />
   </Routes><Location /></MemoryRouter>;
 }
 const section = () => within(screen.getByRole("region", { name: "Your Study Strategy" }));
@@ -39,160 +41,177 @@ beforeEach(() => { vi.stubEnv("DEV", true); mocks.read.mockReset(); mocks.refres
   signIn(); mocks.snapshot = economicsStrategyFixture().snapshot; mocks.read.mockResolvedValue(mocks.snapshot); });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 
+const ready = () => screen.findByRole("article", { name: "Suggested study method" });
+const focus = () => section().getByLabelText("Learning focus");
+const personal = () => section().getByText("Personal evidence").nextElementSibling!;
+function details() { const summary = section().getByText("View assessment details"), node = summary.closest("details")!; if (!node.open) fireEvent.click(summary); return within(node); }
+
 describe("actual Learning Profile study strategy integration", () => {
-  it("renders PPC advice above existing sections, hides IDs/Reflection, and preserves history and original scores", async () => {
-    render(<App />); await screen.findByRole("region", { name: "Your Study Strategy" });
-    const s = section(); expect(s.getByRole("heading", { name: "Distinguish utilisation from capacity" })).toBeTruthy();
+  it("waits for a whole-topic choice on the actual student-facing profile", async () => {
+    render(<App topic="" />); await screen.findByRole("region", { name: "Your Study Strategy" });
+    expect(section().getByLabelText("Economics topic")).toHaveProperty("value", "");
+    expect(section().queryByRole("article")).toBeNull();
+    fireEvent.change(section().getByLabelText("Economics topic"), { target: { value: "1.5" } }); await ready();
+    expect(focus().textContent).toContain("Distinguish utilisation from capacity");
+  });
+  it("renders one prominent method above the unchanged profile sections and preserves original scores", async () => {
+    render(<App />); await ready();
+    expect(focus().textContent).toContain("Distinguish utilisation from capacity");
     expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("ready");
-    expect(s.getByText("Feynman Technique", { exact: true })).toBeTruthy();
-    expect(s.getByText("Limited recorded answer evidence")).toBeTruthy();
-    expect(s.getByText(/spare capacity/)).toBeTruthy();
+    expect(section().getByRole("heading", { name: "Feynman Technique" })).toBeTruthy();
+    expect(section().getAllByRole("article")).toHaveLength(1);
     for (const name of ["Learning Overview", "Study Method Evidence", "Learning History", "Progress Over Time"]) expect(screen.getByRole("region", { name })).toBeTruthy();
-    const panels = [...document.querySelectorAll(".profile-content > section")]; expect(panels[0].id).toBe("your-study-strategy");
+    expect([...document.querySelectorAll(".profile-content > section")][0].id).toBe("your-study-strategy");
     expect(screen.queryByText("PRIVATE SYNTHETIC REFLECTION")).toBeNull();
-    expect(s.queryByText(/ec9708-objective|session-|acceptedRevision|profileRevision/)).toBeNull();
+    expect(section().queryByText(/ec9708-objective|session-|acceptedRevision|profileRevision/)).toBeNull();
     expect(mocks.snapshot!.history[0].evidence.observations.find(o => o.phase === "lab")!.performance.score).toBe(.8);
-    const disclosure = s.getByText("Evidence and things to keep in mind"); expect(disclosure.closest("details")!.open).toBe(false);
-    fireEvent.click(disclosure);
-    expect(s.getByText(/Recorded incorrect answer/)).toBeTruthy();
-    expect(s.getAllByText(/Repeated attempts do not prove independent improvement/).length).toBeGreaterThan(0);
+    expect(section().getByText("View assessment details").closest("details")!.open).toBe(false);
+    expect(details().getByText(/Recorded incorrect answer/)).toBeTruthy();
+    expect(section().getByText(/Repeated attempts do not prove independent improvement/)).toBeTruthy();
   });
-  it("changes whole topics from PPC to Elasticity and uses the correct method/concept without an objective picker", async () => {
+  it("changes whole topics and retains the engine's method/concept without an objective picker", async () => {
     mocks.snapshot = economicsStrategyFixture("strategy-student-a", "2.2").snapshot;
-    render(<App />); await screen.findByRole("region", { name: "Your Study Strategy" });
+    render(<App />); await ready();
     fireEvent.change(section().getByLabelText("Economics topic"), { target: { value: "2.2" } });
-    expect(section().getByRole("heading", { name: "Relate PED to expenditure" })).toBeTruthy();
-    expect(section().getByText(/^divide steps$/i)).toBeTruthy();
+    expect(focus().textContent).toContain("Relate PED to expenditure");
+    expect(section().getByRole("heading", { name: "divide steps" })).toBeTruthy();
     expect(section().queryByRole("combobox", { name: /objective/i })).toBeNull();
+    expect(section().queryByRole("heading", { name: "Feynman Technique" })).toBeNull();
   });
-  it("shows a task-based starting point for confirmed no-history accounts, including the latest page's empty state", async () => {
+  it("honestly supports no-history accounts without inventing scores", async () => {
     mocks.legacyProfile = false;
     mocks.snapshot = { ...mocks.snapshot!, strategyEvidence: { ownerUid: "strategy-student-a", rows: [], scope: "accepted-history", pendingAcceptedSessions: 0, legacyReportsExcluded: true } };
     mocks.read.mockResolvedValue(mocks.snapshot);
-    render(<App latest />); await screen.findByText("Task-based suggestion · not personalised performance evidence");
-    expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("no-objective-evidence");
-    expect(section().getByText(/No accepted objective answers are available for this topic yet/)).toBeTruthy();
-    expect(section().getByText(/Older saved reports do not contain accepted answer evidence/)).toBeTruthy();
-    expect(section().getByText(/No scored answer evidence supports a personal conclusion/)).toBeTruthy();
+    render(<App latest />); await ready();
+    expect(personal().textContent).toBe("No qualified personal assessment evidence is available for this focus.");
     expect(screen.getByRole("heading", { name: "You don't have a learning profile yet." })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "AI chat" })).toBeTruthy();
+    expect(screen.queryByText(/65%/)).toBeNull();
+    expect(section().queryByText(/\d+ correct/)).toBeNull();
+    expect(section().queryByRole("region", { name: "Recorded concept answers" })).toBeNull();
   });
-  it("does not turn legacy-only ordinary local profiles into accepted evidence or make database requests", async () => {
-    mocks.local = false; render(<App latest />);
-    await screen.findByText(/accepted-evidence reader is not configured/);
-    expect(mocks.read).not.toHaveBeenCalled(); expect(section().queryByText("Feynman Technique", { exact: true })).toBeNull();
+  it("keeps recorded evidence distinct, deduplicated and free from mastery claims", async () => {
+    const page = render(<App />); await ready();
+    expect(personal().textContent).toContain("recorded assessment answers suggest reviewing");
+    const before = details().getAllByRole("list")[0].textContent;
+    const source = mocks.snapshot!.strategyEvidence!;
+    mocks.snapshot = { ...mocks.snapshot!, strategyEvidence: { ...source, rows: [...source.rows, ...source.rows] } };
+    page.rerender(<App />);
+    expect(details().getAllByRole("list")[0].textContent).toBe(before);
+    expect(section().queryByText(/you have mastered|this is your best method/i)).toBeNull();
+    expect(section().getByText(/It cannot prove mastery, improvement, a method's effect or your best method/)).toBeTruthy();
+    expect(mocks.snapshot!.history[0].evidence.observations.find(o => o.phase === "lab")!.performance.score).toBe(.8);
+  });
+  it("consolidates source/date/result traceability into one optional assessment disclosure", async () => {
+    render(<App />); await ready();
+    const s = section(), summary = s.getByText("View assessment details"), detail = summary.closest("details")!;
+    expect(detail.open).toBe(false); fireEvent.click(summary); expect(detail.open).toBe(true); fireEvent.click(summary); expect(detail.open).toBe(false);
+    const evidence = details();
+    expect(evidence.getByText(/Accepted local demo records/)).toBeTruthy();
+    expect(evidence.getByText(/Method Lab.*Memory Palace.*2026 UTC.*Recorded incorrect answer/)).toBeTruthy();
+    expect(s.queryByText(/ec9708-objective|objective-session|acceptedRevision|profileRevision/)).toBeNull();
+    expect(evidence.getByText(/Missing evidence does not mean you have never studied/)).toBeTruthy();
+    for (const removed of [/Why was this suggested/, /Evidence and important limitations/, /How to use/, /Explore this part/]) expect(s.queryByText(removed)).toBeNull();
+  });
+  it("does not treat legacy browser results as accepted evidence or make database requests", async () => {
+    const diagnostic = vi.spyOn(console, "info").mockImplementation(() => {});
+    mocks.local = false; render(<App latest />); await ready();
+    expect(mocks.read).not.toHaveBeenCalled();
+    expect(personal().textContent).toContain("No qualified personal assessment evidence");
     expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("unconfigured");
-    expect(section().getByText(/General starting suggestion from reviewed topic/)).toBeTruthy();
-    expect(section().getByText("Task-based suggestion · not personalised performance evidence")).toBeTruthy();
+    expect(diagnostic).toHaveBeenCalledWith("Study strategy diagnostic: accepted_reader_unconfigured");
     expect(section().queryByRole("complementary", { name: "Recommendation follow-through" })).toBeNull();
     expect(screen.getByRole("region", { name: "Learning History" })).toBeTruthy();
+    expect(details().getByText(/Legacy practice is not treated as verified V2 evidence/)).toBeTruthy();
   });
-  it("treats accepted historical records without objective details as unknown rather than inventing personal evidence", async () => {
+  it("treats historical records missing objective details as unknown personal evidence", async () => {
     mocks.snapshot = economicsStrategyFixture("strategy-student-a", "1.5", false).snapshot;
-    render(<App />); await screen.findByText("Task-based suggestion · not personalised performance evidence");
-    expect(section().getByText(/Some saved sessions have less answer detail/)).toBeTruthy();
-    expect(section().getByText(/No scored answer evidence supports a personal conclusion/)).toBeTruthy();
+    render(<App />); await ready();
+    expect(personal().textContent).toContain("No qualified personal assessment evidence");
+    expect(details().getByText(/Some saved sessions have less answer detail/)).toBeTruthy();
   });
-  it("uses labelled native topic and disclosure controls with keyboard activation semantics", async () => {
-    render(<App />); await screen.findByRole("region", { name: "Your Study Strategy" });
+  it("retains labelled native controls and keyboard disclosure activation", async () => {
+    render(<App />); await ready();
     const selector = section().getByLabelText("Economics topic"); selector.focus(); expect(document.activeElement).toBe(selector);
-    const disclosure = section().getByText("How to use Feynman Technique");
-    expect(disclosure.tagName).toBe("SUMMARY"); disclosure.focus(); expect(document.activeElement).toBe(disclosure);
-    fireEvent.keyDown(disclosure, { key: "Enter" }); fireEvent.click(disclosure, { detail: 0 });
-    expect(disclosure.closest("details")!.open).toBe(true);
-    expect(within(disclosure.closest("details")!).getByRole("list")).toBeTruthy();
+    const summary = section().getByText("View assessment details");
+    expect(summary.tagName).toBe("SUMMARY"); summary.focus(); expect(document.activeElement).toBe(summary);
+    fireEvent.keyDown(summary, { key: "Enter" }); fireEvent.click(summary, { detail: 0 });
+    expect(summary.closest("details")!.open).toBe(true);
   });
-  it("withholds advice for malformed/unsupported source metadata while leaving historical results available", async () => {
+  it("withholds malformed source advice while keeping history available", async () => {
     const source = mocks.snapshot!.strategyEvidence!;
     const row = source.rows[0].data as { objectiveEvidence: { activities: { contentSetId: string }[] } };
     row.objectiveEvidence.activities[0].contentSetId = row.objectiveEvidence.activities[0].contentSetId.replace("memory-palace", "derive-basics");
     render(<App />); await screen.findByText(/available evidence cannot support a safe recommendation/);
-    expect(section().queryByText("Feynman Technique", { exact: true })).toBeNull();
-    expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("insufficient");
-    expect(section().queryByText(/The method is a suggestion/)).toBeNull();
+    expect(section().queryByRole("article")).toBeNull();
     expect(screen.getByRole("region", { name: "Learning History" })).toBeTruthy();
   });
-  it("distinguishes published advice from pending acceptance and labels the pending-only starting point as curriculum-based", async () => {
-    mocks.snapshot!.strategyEvidence!.scope = "published-generation";
-    mocks.snapshot!.strategyEvidence!.pendingAcceptedSessions = 2;
-    const page = render(<App />); await screen.findByText(/Based on the displayed local synthetic profile generation/);
-    expect(section().getByText(/Newer accepted sessions are still awaiting profile preparation/)).toBeTruthy();
-    const next = { ...mocks.snapshot!, strategyEvidence: undefined, publication: { kind: "synthetic-emulator-publication" as const, authority: "NOT VERIFIED" as const,
-      publication: "not-published" as const, acceptedSessions: 2, publishedSessions: 0, pendingSessions: 2, generationId: null, publishedAt: null } };
-    mocks.snapshot = next; page.rerender(<App />);
-    await screen.findByText(/accepted sessions are waiting for profile preparation or publication/);
+  it("distinguishes synthetic publication and newer pending acceptance without overstating personal evidence", async () => {
+    mocks.snapshot!.strategyEvidence!.scope = "published-generation"; mocks.snapshot!.strategyEvidence!.pendingAcceptedSessions = 2;
+    const page = render(<App />); await ready();
+    expect(personal().textContent).toBe("Synthetic preview only — not verified personal evidence.");
+    expect(details().getByText(/not a verified real-student publication/)).toBeTruthy();
+    expect(details().getByText(/Newer accepted sessions awaiting profile preparation/)).toBeTruthy();
+    mocks.snapshot = { ...mocks.snapshot!, strategyEvidence: undefined, publication: { kind: "synthetic-emulator-publication", authority: "NOT VERIFIED", publication: "not-published", acceptedSessions: 2, publishedSessions: 0, pendingSessions: 2, generationId: null, publishedAt: null } };
+    page.rerender(<App />); await ready();
+    expect(personal().textContent).toContain("No qualified personal assessment evidence");
     expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("pending");
-    expect(section().getByText(/General starting suggestion from reviewed topic/)).toBeTruthy();
-    expect(section().getByText(/No scored answer evidence supports a personal conclusion/)).toBeTruthy();
-    expect(section().queryByText("Feynman Technique", { exact: true })).toBeNull();
   });
-  it("navigates normally without passing a forced method/topic allocation or modifying the frozen session", async () => {
+  it("preserves Training handoff parameters and the frozen session", async () => {
     const f = economicsStrategyFixture(); mocks.snapshot = f.snapshot; const frozen = JSON.stringify(f.request);
-    render(<App />); await screen.findByRole("region", { name: "Your Study Strategy" });
-    expect(section().getByText(/method allocation and normal access checks stay unchanged/)).toBeTruthy();
-    fireEvent.click(section().getByRole("link", { name: "Open Training" }));
-    expect(screen.getByText("Normal Training entry")).toBeTruthy();
-    expect(screen.getByTestId("location").textContent).toBe('{"pathname":"/training","search":"","state":null}');
+    render(<App />); await ready();
+    fireEvent.click(section().getByRole("link", { name: "Practise with Feynman Technique" }));
+    expect(screen.getByText("Individual Training setup")).toBeTruthy();
+    const location = JSON.parse(screen.getByTestId("location").textContent!);
+    expect(location.pathname).toBe("/training/choose"); expect(location.state).toBeNull();
+    expect(new URLSearchParams(location.search).get("economics")).toBe("1.5"); expect(new URLSearchParams(location.search).get("studyMethod")).toBe("feynman");
     expect(JSON.stringify(f.request)).toBe(frozen);
   });
-  it("retries redacted loading errors without exposing the failure payload", async () => {
+  it("retries safe loading errors without exposing private payloads", async () => {
     mocks.read.mockRejectedValueOnce({ private: "PRIVATE FAILURE", code: "permission-denied" }).mockResolvedValue(mocks.snapshot);
     render(<App latest />); await screen.findByText(/Your study strategy could not be loaded safely/);
-    expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("failed");
-    expect(section().queryByText(/The method is a suggestion/)).toBeNull();
-    expect(screen.queryByText(/PRIVATE FAILURE/)).toBeNull();
-    fireEvent.click(section().getByRole("button", { name: "Retry study strategy" }));
-    await screen.findByRole("heading", { name: "Distinguish utilisation from capacity" });
+    expect(section().queryByRole("article")).toBeNull(); expect(screen.queryByText(/PRIVATE FAILURE/)).toBeNull();
+    fireEvent.click(section().getByRole("button", { name: "Retry study strategy" })); await ready();
+    expect(focus().textContent).toContain("Distinguish utilisation from capacity");
   });
-  it("refreshes the same owner's source snapshot and invalidates the previous recommendation", async () => {
+  it("refreshes recommendations from the same owner's new source snapshot", async () => {
     mocks.read.mockResolvedValueOnce(mocks.snapshot).mockResolvedValueOnce(economicsStrategyFixture("strategy-student-a", "1.5", false).snapshot);
-    render(<App latest />); await screen.findByRole("heading", { name: "Distinguish utilisation from capacity" });
+    render(<App latest />); await ready(); expect(focus().textContent).toContain("Distinguish utilisation from capacity");
     fireEvent.click(section().getByRole("button", { name: "Refresh study strategy" }));
-    await screen.findByText("Task-based suggestion · not personalised performance evidence");
-    expect(section().queryByRole("heading", { name: "Distinguish utilisation from capacity" })).toBeNull();
-    expect(section().getByRole("heading", { name: "Define and interpret the PPC boundary" })).toBeTruthy();
+    await waitFor(() => expect(focus().textContent).toContain("Define and interpret the PPC boundary"));
+    expect(personal().textContent).toContain("No qualified personal assessment evidence");
   });
-  it("fences late account A reads after B loads, including source/Reflection disclosures", async () => {
+  it("fences late account A reads after account B loads", async () => {
     const a = deferred(), b = deferred(); mocks.read.mockReturnValueOnce(a.promise).mockReturnValueOnce(b.promise);
     const page = render(<App latest />); await screen.findByText(/Loading accepted learning evidence/);
     signIn("strategy-student-b"); page.rerender(<App latest />);
     await act(async () => b.resolve(economicsStrategyFixture("strategy-student-b", "2.2").snapshot));
     fireEvent.change(section().getByLabelText("Economics topic"), { target: { value: "2.2" } });
-    expect(section().getByRole("heading", { name: "Relate PED to expenditure" })).toBeTruthy();
-    await act(async () => a.resolve(economicsStrategyFixture().snapshot));
-    expect(section().getByRole("heading", { name: "Relate PED to expenditure" })).toBeTruthy();
-    expect(section().queryByRole("heading", { name: "Distinguish utilisation from capacity" })).toBeNull();
+    expect(focus().textContent).toContain("Relate PED to expenditure");
+    await act(async () => a.resolve(economicsStrategyFixture().snapshot)); expect(focus().textContent).toContain("Relate PED to expenditure");
     expect(screen.queryByText("PRIVATE SYNTHETIC REFLECTION")).toBeNull();
   });
-  it("rejects stale reads during rapid A → B → A switching", async () => {
-    const oldA = deferred(), b = deferred(), newA = deferred();
-    mocks.read.mockReturnValueOnce(oldA.promise).mockReturnValueOnce(b.promise).mockReturnValueOnce(newA.promise);
-    const page = render(<App latest />); await screen.findByText(/Loading accepted learning evidence/);
-    await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(1));
-    signIn("strategy-student-b"); page.rerender(<App latest />);
-    await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(2));
-    signIn(); page.rerender(<App latest />);
-    await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(3));
-    await act(async () => newA.resolve(economicsStrategyFixture().snapshot));
-    fireEvent.click(section().getByText("Evidence and things to keep in mind"));
+  it("rejects stale reads through rapid A to B to A switching", async () => {
+    const oldA = deferred(), b = deferred(), newA = deferred(); mocks.read.mockReturnValueOnce(oldA.promise).mockReturnValueOnce(b.promise).mockReturnValueOnce(newA.promise);
+    const page = render(<App latest />); await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(1));
+    signIn("strategy-student-b"); page.rerender(<App latest />); await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(2));
+    signIn(); page.rerender(<App latest />); await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(3));
+    await act(async () => newA.resolve(economicsStrategyFixture().snapshot)); details();
     await act(async () => { oldA.resolve(economicsStrategyFixture("strategy-student-a", "2.2").snapshot); b.resolve(economicsStrategyFixture("strategy-student-b", "2.2").snapshot); });
-    expect(section().getByRole("heading", { name: "Distinguish utilisation from capacity" })).toBeTruthy();
+    expect(focus().textContent).toContain("Distinguish utilisation from capacity");
   });
-  it("does not expose a provided source snapshot belonging to another account", async () => {
+  it("rejects provided snapshots for another owner", async () => {
     mocks.snapshot!.strategyEvidence = economicsStrategyFixture("another-student", "2.2").snapshot.strategyEvidence;
-    render(<App />); await screen.findByText(/available evidence cannot support a safe recommendation/);
-    expect(section().queryByText(/Relate PED|Feynman Technique|divide steps/)).toBeNull();
+    render(<App />); await screen.findByText(/available evidence cannot support a safe recommendation/); expect(section().queryByRole("article")).toBeNull();
   });
-  it("clears recommendations on logout and ignores late failures after unmount", async () => {
+  it("clears the component on logout and ignores late failures", async () => {
     const pending = deferred(); mocks.read.mockReturnValueOnce(pending.promise);
     const page = render(<App latest />); await screen.findByText(/Loading accepted learning evidence/);
-    mocks.auth.currentUser = null; page.rerender(<App latest />);
-    expect(screen.queryByRole("region", { name: "Your Study Strategy" })).toBeNull();
-    await act(async () => pending.reject({ private: "PRIVATE LATE FAILURE" }));
-    expect(screen.queryByText(/PRIVATE LATE FAILURE/)).toBeNull();
+    mocks.auth.currentUser = null; page.rerender(<App latest />); expect(screen.queryByRole("region", { name: "Your Study Strategy" })).toBeNull();
+    await act(async () => pending.reject({ private: "PRIVATE LATE FAILURE" })); expect(screen.queryByText(/PRIVATE LATE FAILURE/)).toBeNull();
   });
-  it("keeps curriculum-only suggestions and the entire strategy panel out of production mode", async () => {
-    vi.stubEnv("DEV", false); mocks.local = false;
-    render(<App latest />); await act(async () => {});
-    expect(screen.queryByRole("region", { name: "Your Study Strategy" })).toBeNull(); expect(mocks.read).not.toHaveBeenCalled();
+  it("keeps the entire local strategy panel out of production", async () => {
+    vi.stubEnv("DEV", false); mocks.local = false; render(<App latest />); await act(async () => {});
+    expect(screen.queryByRole("region", { name: "Your Study Strategy" })).toBeNull();
   });
 });

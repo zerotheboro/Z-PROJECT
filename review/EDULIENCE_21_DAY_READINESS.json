@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-11-22",
+  "timezone": "Asia/Bangkok",
+  "status": "PROTOCOL_PREPARED_NOT_AUTHORIZED_TO_ENROLL",
+  "runtimeChanges": [],
+  "participantRecordsCreated": 0,
+  "researchActivated": false,
+  "paidRequestsMade": 0,
+  "artifacts": [
+    "review/EDULIENCE_21_DAY_EXPERIMENT_PROTOCOL.html",
+    "review/EDULIENCE_21_DAY_READINESS.json",
+    "review/AI_RECOMMENDATION_GIFT_INTEGRATION.html"
+  ],
+  "design": {
+    "durationDays": 21,
+    "targetParticipants": { "minimum": 20, "preferred": 24 },
+    "unitOfRandomization": "student",
+    "allocation": "1:1 concealed variable blocks within one baseline-score banding factor, after locked pre-instruction baseline",
+    "armA": "offer of frozen deterministic method/focus guidance; student retains choice",
+    "armB": "same Edulience materials and eligible methods, self-selection without recommendation exposure",
+    "primaryPilotOutcome": "valid Day 21 research-assessment completion among all randomized students",
+    "primaryExploratoryEducationalEndpoint": "Day 21 total research score adjusted for Day 1 score and baseline randomization band",
+    "effectivenessHypothesisTesting": "not confirmatory; pilot is not powered to establish effectiveness or equivalence",
+    "learningVisits": { "days": [2, 4, 6, 8, 10, 12], "minutesEach": 30, "scheduledMinutes": 180 },
+    "researchAssessmentDays": [1, 13, 21],
+    "proposedWholeTopics": ["1.5", "2.2", "2.5"],
+    "topicAndMethodMenuApproval": "PENDING",
+    "baseline": "new research-only unassisted check before instructional exposure; never existing post-study Training Baseline",
+    "forms": "three independent reserved and reviewed research forms, counterbalanced sequences; not implemented",
+    "guidanceScopeDecision": "OWNER_REQUIRED: curriculum-only versus separately authorized accepted-evidence adaptive guidance",
+    "giftDuringExperiment": "disabled in both arms to avoid an uncontrolled co-intervention",
+    "compensation": "fixed/time-based and independent of score, improvement or adherence"
+  },
+  "preservedBoundaries": {
+    "localClassification": "ec9708-task-classification-3-local-draft",
+    "productionClassification": "ec9708-task-classification-2",
+    "inactiveQuestionDrafts": 5,
+    "historicalEvidenceReinterpreted": false,
+    "scoringChanged": false,
+    "quotasChanged": false,
+    "evidenceRulesChanged": false,
+    "genuineAdmission": "NOT VERIFIED",
+    "productionPublication": "DISABLED",
+    "productionDeploymentAuthorized": false
+  },
+  "readinessGates": [
+    { "id": "ethics-consent", "status": "OWNER_AND_INSTITUTION_REVIEW_REQUIRED", "requirement": "School/sponsor, jurisdiction, consent/assent, safeguarding, reimbursement and withdrawal plan" },
+    { "id": "assessment-validity", "status": "BLOCKED", "requirement": "Independent subject/assessment review, reserved forms, exposure audit, timing/accessibility checks; no assumed equivalence" },
+    { "id": "genuine-evidence-authority", "status": "BLOCKED_FOR_ADAPTIVE_OPTION", "requirement": "Separate approved genuine accepted-evidence access or explicit curriculum-only research scope; never relabel real students synthetic" },
+    { "id": "durable-research-capture", "status": "SEPARATE_AUTHORIZATION_REQUIRED", "requirement": "Approved encrypted file workflow or reviewed authenticated research persistence/roles; no new collection created" },
+    { "id": "concealed-assignment-control-masking", "status": "NOT_IMPLEMENTED", "requirement": "Authorized assignment and consistent control-arm masking across recommendation surfaces without changing normal scoring" },
+    { "id": "frozen-policy-and-materials", "status": "HELPER_EXISTS_CONFIGURATION_NOT_APPROVED", "requirement": "Pin exact algorithm/taxonomy/similarity/no-transfer policy, content inventory, app revision and menu before allocation" },
+    { "id": "synthetic-rehearsal", "status": "NOT_PERFORMED_FOR_THIS_EXPERIMENT", "requirement": "All visits/forms, owner changes, retry/duplicates, withdrawal and masked export/analysis" },
+    { "id": "browser-acceptance", "status": "NOT_VERIFIED", "requirement": "Actual supervised desktop/mobile workflow; no jsdom substitution" }
+  ],
+  "gift": {
+    "status": "BLOCKED_EXISTING_PROTOTYPE_NOT_LOCATED",
+    "runtimeIntegrated": false,
+    "replacementInvented": false,
+    "audioCandidates": [
+      { "path": "C:/Users/Admin/Downloads/SFX for Edulience.mp3", "bytes": 166336, "openingSoundConfirmed": false },
+      { "path": "C:/Users/Admin/Downloads/SFX for Edulience.m4a", "bytes": 936296, "openingSoundConfirmed": false }
+    ],
+    "profileSource": "deterministic curriculum/evidence-qualified recommendation, not AI-origin",
+    "actualAISource": "Standard/Deep AIRecomendation result; existing Apply Methods route opens Test Me, not Individual Training",
+    "remainingRequirement": "Locate original prototype and confirm audio; integrate at a truthfully labelled host while preserving its existing handoff",
+    "profileUrl": "http://localhost:5173/#/training/profile",
+    "giftPreviewUrl": null
+  },
+  "verification": {
+    "frontendTypecheck": { "status": "PASS", "errors": 0 },
+    "backendTypecheck": { "status": "PASS", "errors": 0 },
+    "focusedTests": {
+      "status": "PASS",
+      "passed": 45,
+      "failed": 0,
+      "files": [
+        { "path": "src/components/YourStudyStrategy.pillars.test.tsx", "passed": 13 },
+        { "path": "src/quiz/__tests__/learningIntelligence.test.ts", "passed": 14 },
+        { "path": "src/quiz/__tests__/academicCandidate.test.ts", "passed": 14 },
+        { "path": "src/services/learningIntelligenceLocal.test.ts", "passed": 4 }
+      ],
+      "environment": "offline sanitized Node/Vitest/jsdom; not actual browser acceptance",
+      "startupIssue": "Initial esbuild startup hit sandbox ancestor-directory access denial; same focused run passed with approved filesystem escalation. No product change required."
+    },
+    "productionBuild": "NOT_RERUN: documentation-only changes, no application code or configuration changed",
+    "artifactValidation": "PASS: both HTML documents parsed; internal anchors and local artifact links resolved; JSON, schedule, test totals, no activation and trailing whitespace checked",
+    "localhostHttp": "PASS: normal localhost:5173 and protocol preview returned HTTP 200; existing frontend started without configuration changes",
+    "realBrowser": "NOT_VERIFIED",
+    "emulatorExperiment": "NOT_RUN_NO_EXPERIMENT_IMPLEMENTED"
+  },
+  "sources": [
+    { "title": "SPIRIT/CONSORT 2025 official statements", "url": "https://www.consort-spirit.org/published-statements" },
+    { "title": "CONSORT pilot and feasibility extension", "url": "https://doi.org/10.1136/bmj.i5239" },
+    { "title": "Baseline-adjusted controlled-trial analysis", "url": "https://doi.org/10.1136/bmj.323.7321.1123" },
+    { "title": "UNICEF ethics guidance", "url": "https://www.unicef.org/documents/policy-ethics-evidence-activities-involving-people-as-participants-subjects" },
+    { "title": "Standards for Educational and Psychological Testing", "url": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf" }
+  ]
+}

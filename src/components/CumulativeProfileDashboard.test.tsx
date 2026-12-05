@@ -26,7 +26,7 @@ it("keeps private Reflection out of the DOM until explicit reveal", () => {
     methodIntroduction: { correct: 1, total: 1, score: 1 }, reflection: { reflectionText: "VERY PRIVATE SYNTHETIC REFLECTION", surprisedByResults: true } })], []);
   mount({ ...view, pending: [], browserStorageVerified: true });
   expect(screen.queryByText("VERY PRIVATE SYNTHETIC REFLECTION")).toBeNull();
-  const sessionDetails = screen.getByText("View session observations and details").parentElement!;
+  const sessionDetails = screen.getByText("View session observations and details").closest("details")!;
   sessionDetails.setAttribute("open", "");
   fireEvent.click(within(sessionDetails).getByRole("button", { name: "Show private reflection" }));
   expect(screen.getByText("VERY PRIVATE SYNTHETIC REFLECTION")).toBeTruthy();

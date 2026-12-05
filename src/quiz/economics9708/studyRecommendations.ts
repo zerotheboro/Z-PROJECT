@@ -8,6 +8,15 @@ import { economicsFormats } from "./formats";
 import { compileMappedEconomics, supportedEconomicsMethods } from "./runtime";
 import { mapMethodLearningContent } from "./methodContentMapping";
 import type { TopicPack } from "./types";
+import { assertLearningDecisionContext, LEARNING_INTELLIGENCE_POLICY, PILLAR_METHODS } from "./learningIntelligencePolicy";
+import type { LearningDecisionContext } from "./learningIntelligencePolicy";
+import { classifyEconomicsQuestion, assessedQuestionObjectives } from "./questionTasks";
+import { buildQualifiedPillarProgress } from "./pillarProgress";
+import type { QualifiedPillarProgress } from "./pillarProgress";
+import { chooseTaskGuidance } from "./taskGuidance";
+import type { LearningIntelligenceAdvice } from "./taskGuidance";
+import { CONTENT_PILLAR_BRIDGE, LOCAL_ACADEMIC_TAXONOMY_VERSION } from "./learningPillars";
+import type { LearningPillar } from "./learningPillars";
 
 export type AcceptedObjectiveSource = { readonly id: string; readonly data: unknown };
 export type StudyPurpose = "review-recorded-error" | "cover-unassessed-content" | "consolidate" | "future-retention-check";
@@ -33,9 +42,10 @@ export type StudyRecommendation = {
     readonly status: "planned-suggestion-not-session-allocation-or-observed-evidence";
   };
   readonly limitations: readonly string[];
+  readonly intelligence?: LearningIntelligenceAdvice;
 };
 export type StudyRecommendationResult = {
-  readonly schemaVersion: 1; readonly policyVersion: "ec9708-study-actions-1";
+  readonly schemaVersion: 1; readonly policyVersion: "ec9708-study-actions-1" | typeof LEARNING_INTELLIGENCE_POLICY;
   readonly ownerUid: string; readonly topicId: string;
 } & ({ readonly status: "recommended"; readonly recommendation: StudyRecommendation } |
   { readonly status: "insufficient-evidence"; readonly reason: "invalid-owner-or-evidence" | "unsupported-topic" | "no-compatible-content" });
@@ -43,7 +53,7 @@ export type StudyRecommendationResult = {
 type History = ReturnType<typeof buildEconomicsObjectiveHistory>;
 type Response = StudyEvidenceReference & { readonly hasDiagram: boolean; readonly priorObjectiveExposure: boolean };
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
-const key = (r: StudyEvidenceReference) => canonicalEvidence([r.sessionId, r.sequence, r.questionId, r.role]);
+const key = (r: Pick<StudyEvidenceReference, "sessionId" | "sequence" | "questionId" | "role">) => canonicalEvidence([r.sessionId, r.sequence, r.questionId, r.role]);
 const commonLimitations = ["client-reported-answers-not-proctored", "client-reported-timing", "available-history-partial-or-unknown",
   "outside-study-unknown", "no-topic-mastery-claim", "no-pre-study-knowledge-inference", "no-learning-gain-or-causal-method-claim",
   "personal-method-effectiveness-not-established", "advisory-does-not-change-training-selection"];
@@ -107,21 +117,39 @@ function focusType(objective: LearningObjective, errors: readonly Response[]): L
   return (["calculation", "recall", "application", "causal-explanation", "relationship", "conceptual-explanation", "formula", "diagram-interpretation"] as const)
     .find(type => objective.contentTypes.includes(type))!;
 }
-function compatibleAction(pack: TopicPack, objective: LearningObjective, facet: LearningContentType, answers: readonly Response[], errors: readonly Response[]) {
+function compatibleAction(pack: TopicPack, objective: LearningObjective, facet: LearningContentType, answers: readonly Response[], errors: readonly Response[],
+  decision?: LearningDecisionContext, progress?: QualifiedPillarProgress) {
   const supported = new Set(supportedEconomicsMethods()), seenQuestions = new Set(answers.map(a => a.questionId));
   const used = new Set(answers.filter(a => a.objectiveIds.includes(objective.id)).map(a => a.methodId));
   // Alternate equally task-suitable procedures only to broaden practice, never
   // because sequential scores establish a personal winner or loser.
-  const methods = [...(methodChoices[facet] ?? [])].sort((a, b) => Number(used.has(a)) - Number(used.has(b)));
+  let methods = [...(methodChoices[facet] ?? [])].sort((a, b) => Number(used.has(a)) - Number(used.has(b)));
   const errorsByQuestion = new Set(errors.map(a => a.questionId));
-  const items = pack.lab.map((q, index) => ({ q, index })).filter(({ q }) => q.coverage.includes(objective.syllabusPointId) &&
-    (facet !== "diagram-interpretation" || q.diagram)).sort((a, b) =>
+  const candidateVersion = decision?.policy.taxonomy === LOCAL_ACADEMIC_TAXONOMY_VERSION;
+  const items = pack.lab.map((q, index) => ({ q, index })).filter(({ q }) => (candidateVersion
+    ? assessedQuestionObjectives(q, LOCAL_ACADEMIC_TAXONOMY_VERSION).includes(objective.id) &&
+      !classifyEconomicsQuestion(q.id, pack.version, LOCAL_ACADEMIC_TAXONOMY_VERSION).evidenceScope
+    : q.coverage.includes(objective.syllabusPointId)) &&
+    (decision || facet !== "diagram-interpretation" || q.diagram)).sort((a, b) =>
       Number(errorsByQuestion.has(b.q.id)) - Number(errorsByQuestion.has(a.q.id)) ||
       Number(seenQuestions.has(a.q.id)) - Number(seenQuestions.has(b.q.id)) || a.index - b.index);
+  const availablePillars = new Set(items.map(({ q }) => classifyEconomicsQuestion(q.id, pack.version, decision?.policy.taxonomy).primary));
+  const requirements = new Set(objective.contentTypes.flatMap(type => CONTENT_PILLAR_BRIDGE[type]));
+  // Versioned curriculum priority for the chosen objective. Actual recorded
+  // question errors take precedence. A requested pillar must have a real Lab
+  // question; no label or generic formula tag can fabricate that coverage.
+  const defaultPillar = (["CALCULATE", "INTERPRET", "REMEMBER", "UNDERSTAND", "APPLY", "COMPARE_EVALUATE"] as LearningPillar[])
+    .find(p => requirements.has(p) && availablePillars.has(p)) ?? (items[0] ? classifyEconomicsQuestion(items[0].q.id, pack.version, decision?.policy.taxonomy).primary : null);
+  const primary = decision ? decision.taskPillar ?? (errors[0] ? classifyEconomicsQuestion(errors[0].questionId, pack.version, decision?.policy.taxonomy).primary : defaultPillar) : null;
+  if (decision && primary) methods = [...PILLAR_METHODS[primary]].filter(id => !decision.eligibleMethods || decision.eligibleMethods.includes(id));
+  type Candidate = { method: TrainingMethodId; plan: ReturnType<typeof mapMethodLearningContent>; id: string; q: TopicPack["lab"][number];
+    material: ReturnType<typeof compileMappedEconomics>["runtime"]["materials"][number]; previouslyUsed: boolean };
+  const candidates: Candidate[] = [];
   for (const method of methods) {
     if (!supported.has(method)) continue;
     const [ordinary, practice, test] = economicsFormats[method].lab, width = ordinary + practice + test;
     for (const { q, index } of items) {
+      if (primary && classifyEconomicsQuestion(q.id, pack.version, decision?.policy.taxonomy).primary !== primary) continue;
       const offset = Math.min(Math.max(0, index - practice), pack.lab.length - width);
       if (offset < 0 || index < offset + practice || index >= offset + practice + (ordinary || test)) continue;
       const form = { questions: ordinary ? pack.lab.slice(offset, offset + ordinary) : [],
@@ -132,24 +160,39 @@ function compatibleAction(pack: TopicPack, objective: LearningObjective, facet: 
       const runtime = compileMappedEconomics({ title: "" }, pack, method, "lab", form, id).runtime;
       const material = runtime.materials.find(m => m.objectiveIds.includes(objective.id) && m.id.endsWith(":note"));
       if (!material) continue;
-      return { method, plan, id, q, material, previouslyUsed: used.has(method) };
+      const candidate = { method, plan, id, q, material, previouslyUsed: used.has(method) };
+      if (!decision) return { ...candidate, intelligence: undefined as LearningIntelligenceAdvice | undefined };
+      candidates.push(candidate); break;
     }
   }
-  return null;
+  const selected = decision && progress ? chooseTaskGuidance(candidates, objective.id, pack.topicId, decision, progress) : null;
+  return selected ? { ...selected.choice, intelligence: selected.advice } : null;
 }
 
 /** Pure advisory policy. The caller must obtain active, reconciled immutable
  * rows through an authenticated owner repository. This validates consistency,
  * not independent IAM/origin authority. No writes, UI or Training selection. */
-export function recommendEconomicsStudy(ownerUid: string, topicId: string, rows: readonly AcceptedObjectiveSource[]): StudyRecommendationResult {
-  const base = { schemaVersion: 1 as const, policyVersion: "ec9708-study-actions-1" as const, ownerUid, topicId };
+export function recommendEconomicsStudy(ownerUid: string, topicId: string, rows: readonly AcceptedObjectiveSource[], decision?: LearningDecisionContext): StudyRecommendationResult {
+  const base = { schemaVersion: 1 as const, policyVersion: decision ? LEARNING_INTELLIGENCE_POLICY : "ec9708-study-actions-1" as const, ownerUid, topicId };
   let pack: TopicPack;
   try { pack = requireEconomicsPack(topicId); } catch { return { ...base, status: "insufficient-evidence", reason: "unsupported-topic" }; }
   let history: History, answers: Response[];
+  let progress: QualifiedPillarProgress | undefined;
   try {
+    if (decision) {
+      assertLearningDecisionContext(decision);
+      if (decision.source === "curriculum-only" && rows.length || decision.objectiveId && !mapTopicLearningContent(pack).objectives.some(o => o.id === decision.objectiveId)) throw new Error("Invalid advisory evidence scope.");
+      progress = buildQualifiedPillarProgress(ownerUid, rows, decision.policy.taxonomy);
+    }
     if (typeof ownerUid !== "string" || !ownerUid.trim() || !Array.isArray(rows)) throw new Error("Owner-scoped history required.");
     history = buildEconomicsObjectiveHistory(ownerUid, rows);
     answers = responses(history, rows, pack);
+    if (decision?.policy.taxonomy === LOCAL_ACADEMIC_TAXONOMY_VERSION && progress) {
+      // Preserve original scores/history, but do not turn restricted new-v3
+      // item success into an independently assessed objective or pillar claim.
+      const limited = new Set(progress.observations.filter(o => o.task.evidenceScope).map(key));
+      answers = answers.filter(a => !limited.has(key(a)));
+    }
   } catch { return { ...base, status: "insufficient-evidence", reason: "invalid-owner-or-evidence" }; }
   const topic = mapTopicLearningContent(pack), errors = unresolvedErrors(answers);
   const topicActivities = history.activities.filter(a => a.contentSetId.startsWith(`ec9708-${pack.topicId.replace(".", "_")}-`));
@@ -163,9 +206,10 @@ export function recommendEconomicsStudy(ownerUid: string, topicId: string, rows:
     new Set(forObjective(a.id).filter(r => r.role === "scored").map(r => r.questionId)).size -
     new Set(forObjective(b.id).filter(r => r.role === "scored").map(r => r.questionId)).size || a.noteIndex - b.noteIndex);
   for (const objective of [...errorObjectives, ...unassessed, ...other]) {
+    if (decision?.objectiveId && objective.id !== decision.objectiveId) continue;
     const refs = forObjective(objective.id), mistakes = errors.filter(a => a.objectiveIds.includes(objective.id));
     const mistakeKeys = new Set(mistakes.map(key));
-    const facet = focusType(objective, mistakes), choice = compatibleAction(pack, objective, facet, answers, mistakes);
+    const facet = focusType(objective, mistakes), choice = compatibleAction(pack, objective, facet, answers, mistakes, decision, progress);
     if (!choice) continue;
     const purpose: StudyPurpose = mistakes.length ? "review-recorded-error" : !assessed.has(objective.id) ? "cover-unassessed-content"
       : refs.some(a => a.role === "scored" && !a.correct) ? "consolidate" : "future-retention-check";
@@ -191,14 +235,16 @@ export function recommendEconomicsStudy(ownerUid: string, topicId: string, rows:
     return { ...base, status: "recommended", recommendation: { topicId, objectiveId: objective.id, objectiveLabel: objective.label,
       methodId: choice.method, purpose,
       action: `${purpose === "future-retention-check" ? "At a later study session, focus" : "Focus"} on “${objective.label}”. Use ${choice.plan.procedure.trainingName} with the reviewed topic note, following its canonical steps. Then attempt “${choice.q.question}” and check the reviewed answer.`,
-      explanation: `${explanation} ${choice.plan.procedure.trainingName} is suggested for ${facet.replaceAll("-", " ")} by task suitability.${!choice.previouslyUsed && refs.some(a => a.methodId) ? " It offers another way to practise, not a proven better method for you." : " This is not a personal method-effectiveness ranking."}`,
+      explanation: choice.intelligence ? `${explanation} ${choice.intelligence.explanation}` : `${explanation} ${choice.plan.procedure.trainingName} is suggested for ${facet.replaceAll("-", " ")} by task suitability.${!choice.previouslyUsed && refs.some(a => a.methodId) ? " It offers another way to practise, not a proven better method for you." : " This is not a personal method-effectiveness ranking."}`,
       evidenceStrength: distinctErrors >= 2 ? "repeated-recorded-errors" : refs.some(a => a.role === "scored") ? "limited-recorded-answers" : "task-suitability-only",
       methodBasis: "reviewed-task-suitability-not-personal-effectiveness", evidenceReferenceCount: refs.length, referencesTruncated: refs.length > 16,
       evidenceReferences: [...refs].sort((a, b) => Number(mistakeKeys.has(key(b))) - Number(mistakeKeys.has(key(a))) || compare(key(a), key(b)))
         .slice(0, 16).map(({ hasDiagram: _diagram, priorObjectiveExposure: _exposure, ...ref }) => ref),
       contentSuggestion: { contentVersion: pack.version, mappingVersion: topic.mappingVersion, activityVersion: "mapped-1", contentSetId: choice.id,
-        questionId: choice.q.id, materialId: choice.material.id, contentType: facet, canonicalHow: [...how], status: "planned-suggestion-not-session-allocation-or-observed-evidence" },
-      limitations: limits } };
+        questionId: choice.q.id, materialId: choice.material.id,
+        contentType: choice.intelligence ? ({ REMEMBER: "recall", UNDERSTAND: "conceptual-explanation", CALCULATE: "calculation", INTERPRET: "diagram-interpretation", APPLY: "application", COMPARE_EVALUATE: "conceptual-explanation" } as const)[choice.intelligence.task.primary] : facet,
+        canonicalHow: [...how], status: "planned-suggestion-not-session-allocation-or-observed-evidence" },
+      limitations: limits, ...(choice.intelligence ? { intelligence: choice.intelligence } : {}) } };
   }
   return { ...base, status: "insufficient-evidence", reason: "no-compatible-content" };
 }

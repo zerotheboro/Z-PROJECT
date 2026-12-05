@@ -47,7 +47,7 @@ it("restores the original dark Training surfaces, card proportions and typograph
     background: "rgba(32, 62, 95, 0.72)", "border-radius": "var(--radius)", "box-shadow": "var(--shadow)"
   });
   expect(styleFor(".training-page .method-picker .method-picker-grid .method-picker-card")).toMatchObject({
-    background: "var(--darker-black)", color: "var(--font-color)", "min-height": "190px", padding: "var(--space-2)"
+    background: "var(--energetic--yellow)", color: "var(--font-color)", "min-height": "190px", padding: "var(--space-2)"
   });
   expect(styleFor(".training-page .method-picker-card strong")).toMatchObject({
     color: "var(--lightblue)", "font-family": "var(--font-heading)", "font-size": "1.7rem", "font-weight": "400"
@@ -76,12 +76,14 @@ it("retains functional labels with the original picker palette and selected/disa
 it("retains the original two/three-column desktop grids and single-column mobile layout", () => {
   expect(styleFor(".training-page .training-entry-options")["grid-template-columns"]).toBe("repeat(2, minmax(0, 1fr))");
   expect(styleFor(".training-page .method-picker-grid")["grid-template-columns"]).toBe("repeat(3, minmax(0, 1fr))");
-  expect(styleFor(".training-page", "(max-width: 720px)").padding).toBe("1rem 10px 5rem");
+  expect(styleFor(".training-page", "(max-width: 720px)").padding).toBe("calc(5.5rem + var(--training-mobile-gap)) var(--training-mobile-gutter) calc(5rem + env(safe-area-inset-bottom, 0px))");
   for (const selector of [".training-page .training-entry-options", ".training-page .method-picker-grid"])
-    expect(styleFor(selector, "(max-width: 720px)")["grid-template-columns"]).toBe("1fr");
+    expect(styleFor(selector, "(max-width: 720px)")["grid-template-columns"]).toBe("minmax(0, 1fr)");
 });
-it("lets picker cards grow with readable content and uses page scrolling instead of a clipped nested viewport", () => {
-  expect(styleFor(".training-page .method-picker-groups")).toMatchObject({ "max-height": "none", overflow: "visible" });
+it("preserves readable cards in the owner-required slim internal scroll region, outside the action buttons", () => {
+  expect(styleFor(".training-page .method-picker")).toMatchObject({ display: "flex", "flex-direction": "column", "max-height": "calc(100svh - 7rem)" });
+  expect(styleFor(".training-page .method-picker-groups")).toMatchObject({ "max-height": "420px", "min-height": "0", "overflow-y": "auto", "overflow-x": "hidden", "scrollbar-width": "thin", "scrollbar-color": "var(--lightblue) var(--complement-of-yellow)" });
+  expect(styleFor(".training-page .method-picker-groups::-webkit-scrollbar").width).toBe("6px");
   expect(styleFor(".training-page .method-picker .method-picker-grid .method-picker-card")).toMatchObject({
     height: "auto", "max-height": "none", "min-width": "0", width: "100%", "white-space": "normal", "overflow-wrap": "anywhere", margin: "0", "box-shadow": "var(--shadow)"
   });
@@ -91,21 +93,30 @@ it("lets picker cards grow with readable content and uses page scrolling instead
   expect(styleFor(".training-page .method-picker-actions").position).toBe("static");
   expect(styleFor(".training-page .method-picker .method-picker-grid .method-picker-card:disabled").opacity).toBe("1");
 });
+it("uses real floating figures and unboxed paragraphs, with image-first mobile flow", () => {
+  expect(styleFor(".economics-study-layout").display).toBe("flow-root");
+  expect(styleFor(".economics-study-layout .economics-study-passage").display).toBe("contents");
+  expect(styleFor(".economics-study-layout .economics-study-illustration").display).toBe("contents");
+  expect(styleFor(".economics-study-layout .economics-topic-image")).toMatchObject({ float: "right", clear: "right", width: "34%" });
+  expect(styleFor(".economics-study-layout--left .economics-topic-image")).toMatchObject({ float: "left", clear: "left" });
+  expect(styleFor(".economics-study-layout .economics-topic-image", "(max-width: 720px)")).toMatchObject({ float: "none", width: "auto", "max-inline-size": "100%" });
+  expect(styleFor(".economics-study-layout .economics-study-passage p")["max-width"]).toBe("none");
+});
 it("keeps the normal video and passage in the study panel with a single mobile column", () => {
   expect(styleFor(".two-x-economics-study")["grid-template-columns"]).toBe("minmax(0, 1.15fr) minmax(0, 1fr)");
   expect(styleFor(".two-x-economics-study", "(max-width: 720px)")["grid-template-columns"]).toBe("minmax(0, 1fr)");
   expect(styleFor(".economics-video-player iframe")).toMatchObject({ width: "100%", height: "auto", "aspect-ratio": "16/9" });
 });
-it("restores original dark Baseline, Lab, Match, Reflection and dialog surfaces", () => {
+it("preserves current dark Baseline, Lab, Match, Reflection and dialog surfaces", () => {
   expect(styleFor(".assessment.assessment-v2").background).toContain("var(--darker-black)");
   expect(styleFor(".assessment.assessment-v2").color).toBe("var(--font-color)");
   for (const stage of ["learning-situation", "baseline-challenge", "method-introduction", "method-lab", "method-match", "reflection"]) {
     expect(styleFor(`.assessment.assessment-v2 .${stage}`)).toMatchObject({
-      width: "min(920px, 96vw)", padding: "clamp(1.8rem, 5vw, 4rem)",
+      width: "min(1200px, 96vw)", padding: "clamp(1.8rem, 2vw, 4rem)",
       background: "var(--complement-of-yellow)", border: "2px solid var(--lightblue)", "box-shadow": "var(--shadow)"
     });
     expect(styleFor(`.assessment.assessment-v2 .${stage}`, "(max-width: 720px)")).toMatchObject({
-      width: "100%", padding: "1.5rem 1rem"
+      width: "100%", padding: "var(--training-mobile-inset)"
     });
   }
   expect(styleFor(".assessment.assessment-v2 button")).toMatchObject({
@@ -114,7 +125,7 @@ it("restores original dark Baseline, Lab, Match, Reflection and dialog surfaces"
   expect(styleFor(".assessment.assessment-v2 .assessment-option.selected")).toMatchObject({
     background: "var(--energetic--yellow)", color: "var(--darker-black)"
   });
-  expect(styleFor(".assessment.assessment-v2 .option-grid", "(max-width: 720px)")["grid-template-columns"]).toBe("1fr");
+  expect(styleFor(".assessment.assessment-v2 .option-grid", "(max-width: 720px)")["grid-template-columns"]).toBe("minmax(0, 1fr)");
   expect(styleFor(".training-dialog")).toMatchObject({ background: "var(--darkblue, #111827)", color: "var(--font-color)" });
 });
 it("restores the recorded Profile hero, yellow actions, original workspace and spacing", () => {

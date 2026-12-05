@@ -15,6 +15,7 @@ import { TrainingProgressStateProvider, TrainingStateScope } from "../trainingPr
 import BaselineChallenge from "../sections/BaselineChallenge";
 import MultipleChoiceRunner from "../engines/shared/MultipleChoiceRunner";
 import MappedActivity from "../economics9708/MappedActivity";
+import StudyPanel from "../engines/shared/StudyPanel";
 
 import EconomicsTopicImages from "../economics9708/EconomicsTopicImages";
 
@@ -104,7 +105,7 @@ it.each(["lab", "match"] as const)("keeps images in mapped %s study/source revie
   const runtime = getTrainingContentSet<EconomicsTemplate>(sets, id).data.runtime!;
   const scope = `${phase}:feynman:${id}`;
   const activity = (stage: string) => <TrainingProgressStateProvider state={{ [scope]: { slots: [stage], named: {} } }} onChange={() => {}}>
-    <TrainingStateScope name={scope}><MappedActivity runtime={runtime}><p>{runtime.materials[0].text}</p></MappedActivity></TrainingStateScope>
+    <TrainingStateScope name={scope}><MappedActivity runtime={runtime}><StudyPanel><p>{runtime.materials[0].text}</p></StudyPanel></MappedActivity></TrainingStateScope>
   </TrainingProgressStateProvider>;
   const page = render(activity("study")); expect(document.querySelector("img")).not.toBeNull();
   page.rerender(activity("explain")); expect(document.querySelector("img")).toBeNull();

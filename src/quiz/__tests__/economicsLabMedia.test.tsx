@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readingText } from "./readingText";
 import React from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -13,6 +14,9 @@ import type { TrainingInternalState } from "../trainingProgress";
 import { economicsAssignments } from "../economics9708/allocation";
 import { getTrainingContentSet } from "../economics9708/adapter";
 import { trainingLabContentSets } from "../trainingContent";
+import { renderedMaterialText } from "../economics9708/MappedActivity";
+import { economicsLearningPassages } from "../economics9708/learningPassages";
+import { EconomicsPassageLayout } from "../economics9708/EconomicsStudyLayout";
 vi.mock("../../firebase", () => ({ auth: { currentUser: null }, db: {} }));
 
 const original = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, "getContext")!;
@@ -75,8 +79,9 @@ it("keeps mapped Economics scribbling beside the complete source and never asks 
   expect(row.firstElementChild?.classList.contains("study-content")).toBe(true);
   expect(row.firstElementChild?.querySelector("img")).toBeTruthy(); expect(row.lastElementChild?.querySelector("canvas")).toBeTruthy();
   const source = getTrainingContentSet(trainingLabContentSets["doodle-effect"], id).data;
-  const paragraphs = [...row.querySelectorAll(".economics-study-passage > p")].map(p => p.textContent);
-  expect(paragraphs).toEqual(source.material.split(/\n\s*\n/));
+  const sourceText = renderedMaterialText(row.querySelector<HTMLElement>(".economics-study-passage")!);
+  const original = source.material.split(/\n\s*\n/);
+  for (const note of original) expect(sourceText.split(note)).toHaveLength(2);
   expect(row.querySelectorAll(".economics-study-illustration")).toHaveLength(1);
   const canvas = screen.getByLabelText("Freehand doodling canvas");
   fireEvent.pointerDown(canvas, { pointerId: 1, clientX: 10, clientY: 10, button: 0 }); fireEvent.pointerUp(canvas, { pointerId: 1 });
@@ -97,7 +102,9 @@ it.each(economicsCoverageManifest.filter(t => t.status === "playable"))("retains
   render(<Activity />); fireEvent.click(screen.getByRole("button", { name: "Start experiment" }));
   const image = document.querySelector(".economics-study-illustration")!, passage = document.querySelector(".economics-study-passage")!, pad = document.querySelector("canvas")!;
   const data = getTrainingContentSet(trainingLabContentSets["doodle-effect"], id).data;
-  expect([...passage.querySelectorAll(":scope > p")].map(p => p.textContent)).toEqual(data.material.split(/\n\s*\n/));
+  const sourceText = renderedMaterialText(passage as HTMLElement);
+  const original = data.material.split(/\n\s*\n/);
+  for (const note of original) expect(sourceText.split(note)).toHaveLength(2);
   expect(image.compareDocumentPosition(passage) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(passage.compareDocumentPosition(pad) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(pad.compareDocumentPosition(screen.getByRole("button", { name: "Continue to test" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -115,7 +122,10 @@ it.each(economicsCoverageManifest.filter(t => t.status === "playable"))("places 
   const layout = document.querySelector(".economics-study-layout")!;
   expect(layout.closest(".study-content")).toBeTruthy();
   expect(layout.firstElementChild?.classList.contains("economics-study-illustration")).toBe(true);
-  expect(layout.querySelectorAll("img")).toHaveLength(topic.id === "2.2" ? 2 : 1);
+  const runtime = getTrainingContentSet<import("../economics9708/adapter").EconomicsTemplate>(trainingLabContentSets.feynman, `${id}-mapped1`).data.runtime!;
+  const passages = economicsLearningPassages(topic.id, runtime.materials.filter(m => m.id.endsWith(":note")).flatMap(m => m.objectiveIds));
+  expect(layout.querySelectorAll("img")).toHaveLength(new Set(passages.flatMap(p => p.diagram ? [p.diagram] : [])).size);
+  for (const passage of passages) expect(readingText(layout)).toContain(passage.text);
   expect(document.querySelectorAll("img").length).toBe(layout.querySelectorAll("img").length);
   const action = screen.getByRole("button", { name: "I'm ready" });
   expect(layout.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -128,15 +138,28 @@ it.each(["active-recall", "two-x-video-speed"] as const)("does not add a doodle 
   fireEvent.click(screen.getByRole("button", { name: method === "active-recall" ? "Start experiment" : "Start 2x playback" }));
   expect(document.querySelector("canvas")).toBeNull(); expect(screen.queryByRole("region", { name: "Doodling workspace" })).toBeNull();
 });
-it("scopes responsive order and touch-scroll prevention without changing the brand palette", () => {
+it("uses article floats while preserving the separate responsive Doodling workspace", () => {
   const css = compile("src/quiz/TrainingExperience.scss").css;
-  expect(css).toContain('grid-template-areas: "passage illustration"');
-  expect(css).toContain('grid-template-areas: "illustration" "passage"');
+  expect(css).not.toContain('grid-template-areas: "passage illustration"');
+  expect(css).toContain("display: flow-root"); expect(css).toContain("float: right"); expect(css).toContain("float: left");
+  expect(css).toContain(".economics-study-layout--left .economics-topic-image");
   expect(css).toContain("touch-action: none"); expect(css).toContain(".doodle-study-layout");
   expect(css).toContain("grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)");
   expect(css).toContain("width: min(32%, 13rem)");
   expect(css).toContain("max-height: 10rem");
   expect(css).toContain("clear: both");
+});
+it.each(["left", "right"] as const)("keeps the %s-floating figure, caption and complete paragraph flow in one article", figureSide => {
+  const paragraphs = ["Opening economic explanation.", "Further explanation can continue below the figure.", "The final paragraph remains complete."];
+  render(<EconomicsPassageLayout figureSide={figureSide} image={<div className="economics-topic-images"><figure className="economics-topic-image"><img src="/ppc.png" alt="PPC axes and curve" /><figcaption>Existing PPC caption</figcaption></figure></div>}>
+    {paragraphs.map(text => <p key={text}>{text}</p>)}
+  </EconomicsPassageLayout>);
+  const article = document.querySelector(".economics-study-layout")!;
+  expect(article.querySelectorAll("figure")).toHaveLength(1); expect(article.querySelectorAll("img")).toHaveLength(1);
+  expect(article.querySelector("figure")?.contains(screen.getByText("Existing PPC caption"))).toBe(true);
+  expect([...article.querySelectorAll("p")].map(p => p.textContent)).toEqual(paragraphs);
+  expect(article.querySelector("img")!.compareDocumentPosition(article.querySelector("p")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(article.classList.contains("economics-study-layout--left")).toBe(figureSide === "left");
 });
 
 it("draws desktop cursor movements without mouse pressure, stops at the pad edge, and can pause", () => {

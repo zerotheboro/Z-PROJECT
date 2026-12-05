@@ -20,10 +20,10 @@ html, body {
 
   /* Responsive type */
   --fs-display: clamp(2.8rem, 7vw, 6rem);
-  --fs-h1: clamp(2.5rem, 4.5vw, 5rem);
+  --fs-h1: clamp(2.2rem, 4.5vw, 5rem);
   --fs-h2: clamp(2rem, 3vw, 4rem);
-  --fs-body: clamp(1rem, 0.2vw + 1.5rem, 2.5rem);
-  --fs-body-mobile : clamp(1rem, 0.3vw + 0.7rem, 2.5rem);
+  --fs-body: clamp(0.7rem, 0.2vw + 1.5rem, 2.5rem);
+  --fs-body-mobile : clamp(0.7rem, 0.3vw + 0.4rem, 2.5rem);
   --fs-body-lg: clamp(0.3rem, 0.4vw + 1.4rem, 1.5rem);
   --fs-nav: clamp(0.07rem, 0.3vw + 0.7rem, 3rem);
   --fs-button: clamp(1rem, 0.4vw + 1rem, 1.2rem);

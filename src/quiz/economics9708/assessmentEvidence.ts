@@ -10,11 +10,15 @@ import type { EconomicsQuestion } from "./types";
 import { economicsMetadata } from "./selection";
 import { assertMaterialPresentations } from "./presentationRecords";
 import type { MaterialPresentations } from "./presentationRecords";
+import { isPillarClassificationVersion } from "./learningPillars";
+import type { PillarClassificationVersion } from "./learningPillars";
+import { classifyEconomicsQuestion, assessedQuestionObjectives } from "./questionTasks";
 
 export type EconomicsResponse = { questionId: string; answerOptionId: string;
   offeredOptionIds: string[] | null; role: "scored" | "practice" | "retest" };
 export type EconomicsResponses = { schemaVersion: 1; activityVersion: "mapped-1"; topicId: string;
-  sessionStartedAt: string | null; activities: { contentSetId: string; responses: EconomicsResponse[] }[] };
+  sessionStartedAt: string | null; taskClassificationVersion?: PillarClassificationVersion;
+  activities: { contentSetId: string; responses: EconomicsResponse[] }[] };
 type Counts = { score: number | null; correct: number | null; total: number | null };
 export type ObjectiveCompletionInput = { mode: "auto" | "manual"; selectedMethods: readonly TrainingMethodId[];
   methodLab: { experiments: readonly ({ method: string } & Counts)[] };
@@ -46,7 +50,9 @@ const contentId = (topic: string, suffix: string) => `ec9708-${topic.replace("."
 export function deriveEconomicsObjectiveEvidence(input: ObjectiveCompletionInput) {
   const raw = input.economicsResponses;
   if (raw === undefined) return undefined;
-  requireValue(exact(raw, ["schemaVersion", "activityVersion", "topicId", "sessionStartedAt", "activities"]));
+  requireValue(exact(raw, ["schemaVersion", "activityVersion", "topicId", "sessionStartedAt", "activities",
+    ...(raw.taskClassificationVersion === undefined ? [] : ["taskClassificationVersion"])]));
+  requireValue(raw.taskClassificationVersion === undefined || isPillarClassificationVersion(raw.taskClassificationVersion));
   requireValue(raw.schemaVersion === 1 && raw.activityVersion === "mapped-1" && typeof raw.topicId === "string");
   const pack = requireEconomicsPack(raw.topicId);
   requireEconomicsMethods(input.selectedMethods, pack.topicId);
@@ -119,9 +125,10 @@ export function deriveEconomicsObjectiveEvidence(input: ObjectiveCompletionInput
       requireValue(options.includes(response.answerOptionId));
       requireValue(response.offeredOptionIds === null || Array.isArray(response.offeredOptionIds) && response.offeredOptionIds.length === 4 &&
         new Set(response.offeredOptionIds).size === 4 && options.every(id => response.offeredOptionIds!.includes(id)));
-      return { questionId: q!.id, objectiveIds: q!.coverage.map(learningObjectiveId), role: response.role,
+      return { questionId: q!.id, objectiveIds: raw.taskClassificationVersion ? assessedQuestionObjectives(q!, raw.taskClassificationVersion) : q!.coverage.map(learningObjectiveId), role: response.role,
         answerOptionId: response.answerOptionId, offeredOptionIds: response.offeredOptionIds === null ? null : [...response.offeredOptionIds],
-        correct: q!.options[options.indexOf(response.answerOptionId)] === q!.correct };
+        correct: q!.options[options.indexOf(response.answerOptionId)] === q!.correct,
+        ...(raw.taskClassificationVersion ? { task: classifyEconomicsQuestion(q!.id, pack.version, raw.taskClassificationVersion) } : {}) };
     });
     const scored = answers.filter(a => a.role === "scored"), correct = scored.filter(a => a.correct).length;
     const complete = scored.length === form.scored.length;
@@ -137,6 +144,7 @@ export function deriveEconomicsObjectiveEvidence(input: ObjectiveCompletionInput
       answers, limitations: ["client-reported-answers", "no-causal-method-attribution", ...(!complete ? ["missing-answer-details"] : [])] };
   });
   return { schemaVersion: 1 as const, provenance: "server-validated-canonical-questions-and-client-answers" as const,
+    ...(raw.taskClassificationVersion ? { taskClassificationVersion: raw.taskClassificationVersion } : {}),
     topicId: pack.topicId, contentVersion: pack.version, mappingVersion: OBJECTIVE_MAPPING_VERSION, activityVersion: "mapped-1" as const,
     sessionStartedAt: start, timingAuthority: "client-reported" as const, sequenceAuthority: "validated-client-session-order" as const,
     baselineMeaning: "post-study-not-prior-knowledge" as const, outsideStudy: "unknown" as const, activities };

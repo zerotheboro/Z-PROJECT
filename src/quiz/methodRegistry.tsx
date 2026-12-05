@@ -903,7 +903,7 @@ export const methodRegistry = {
     {kind:"difficulty",value:"starting",weight:5,selectionOrder:60,reasonOrder:0,reason:"You reported difficulty starting your learning task."},
     {kind:"difficulty",value:"inefficiency",weight:2,selectionOrder:61,reasonOrder:1,reason:"A clear task-before-reward pairing may reduce delay."}
   ],labEngine:PremackPrincipleExperiment,labContentSets:methodLabContentSets["premack-principle"],matchEngine:PremackPrincipleMatch,matchContentSets:methodMatchContentSets["premack-principle"]}),
-  "ten-minute-wall-stare": defineMethod({id:"ten-minute-wall-stare",name:"10 min wall stare",category:"focus",introduction:methodIntroductionData["ten-minute-wall-stare"],defaultSelectionWeight:0,defaultSelectionOrder:37,selectionSignals:[
+  "ten-minute-wall-stare": defineMethod({id:"ten-minute-wall-stare",name:"5 MIN WALL STARE",category:"focus",introduction:methodIntroductionData["ten-minute-wall-stare"],defaultSelectionWeight:0,defaultSelectionOrder:37,selectionSignals:[
     {kind:"difficulty",value:"focus",weight:4,selectionOrder:62,reasonOrder:0,reason:"You reported difficulty sustaining focus."},
     {kind:"difficulty",value:"inefficiency",weight:2,selectionOrder:63,reasonOrder:1,reason:"A low-stimulation reset is worth testing before another learning attempt."}
   ],labEngine:TenMinuteWallStareExperiment,labContentSets:methodLabContentSets["ten-minute-wall-stare"],matchEngine:TenMinuteWallStareMatch,matchContentSets:methodMatchContentSets["ten-minute-wall-stare"]}),
@@ -916,7 +916,7 @@ export const methodRegistry = {
     {kind:"content-type",value:"reading",weight:2,selectionOrder:67,reasonOrder:1,reason:"Accelerated instructional presentation is worth comparing with your usual information intake."}
   ],labEngine:TwoXVideoSpeedExperiment,labContentSets:methodLabContentSets["two-x-video-speed"],matchEngine:TwoXVideoSpeedMatch,matchContentSets:methodMatchContentSets["two-x-video-speed"]
   }),
-  "hundred-second-delay": defineMethod({ id: "hundred-second-delay", name: "100-SECOND DELAY", category: "memory",
+  "hundred-second-delay": defineMethod({ id: "hundred-second-delay", name: "5-MINUTE DELAY", category: "memory",
     introduction: methodIntroductionData["hundred-second-delay"], defaultSelectionWeight: 0, defaultSelectionOrder: 100, selectionSignals: [],
     labEngine: HundredSecondDelayExperiment, labContentSets: methodLabContentSets["hundred-second-delay"],
     matchEngine: HundredSecondDelayMatch, matchContentSets: methodMatchContentSets["hundred-second-delay"] })

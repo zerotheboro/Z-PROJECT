@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-04",
+  "status": "IMPLEMENTATION PREPARED AND LOCALLY VERIFIED; LIVE CONNECTION BLOCKED BY DEPLOYMENT AND SERVICE AUTHORIZATION",
+  "genuineChatReadyAgainstCurrentDeployment": false,
+  "architecture": {
+    "preferredAuthority": "Existing Edulience Suggestion backend at https://z-project-ba3t.onrender.com; retain its existing Firebase Admin credentials and aiRecommendationDailyUsage ledger",
+    "newDatabaseCredentials": false,
+    "newQuotaBalanceOrCollection": false,
+    "bridgeProtocol": "edulience-owner-chat-quota-1",
+    "capabilityRoute": "GET /api/internal/profile-chat/credits/capabilities",
+    "transactionRoute": "POST /api/internal/profile-chat/credits/transaction",
+    "scope": "One explicitly configured existing owner UID and Firebase project. Firebase bearer verification AND a fresh signed server-to-server request are required. Anonymous users, other accounts/projects, unsigned requests and forged leases are rejected.",
+    "serviceAuthentication": "HMAC-SHA256 binds timestamp, HTTP method/path, body digest and bearer-token digest. Maximum clock skew is 60 seconds. The service secret is separate from Firebase and OpenAI credentials and never enters the frontend.",
+    "default": "Disabled. Missing flags/secret retain the existing read-only credit adapter. A configured client still verifies the deployed signed capability contract before model dispatch.",
+    "localModelAuthority": "Existing owner-only provider authorization, spending reservations, attempt limits, no-retry behavior and explicit external-sharing consent remain independent requirements. The quota bridge cannot activate or renew inference."
+  },
+  "transactionLifecycle": [
+    "The local gateway submits only the existing owner-scoped request identity and digest to begin. Prompts and full Profile context are not sent in the reservation request.",
+    "The existing quota manager reserves transactionally in the same daily document used by Suggestion. Only the first successful begin grants an opaque execution lease.",
+    "The existing local Profile Chat service validates authorized evidence and calls its existing guarded model adapter once.",
+    "The signed complete request submits the bounded validated reply or failure under that lease. The authoritative backend durably stores the receipt before invoking the existing finalizer.",
+    "A usable reply increments the shared daily count once. Failed, empty, malformed or unusable replies produce a terminal failure receipt and release the held quota without incrementing usage.",
+    "Retries replay terminal receipts or finalize already durable ready receipts, including after authority/client restart and UTC rollover. Existing quota limits and daily reset calculations are unchanged."
+  ],
+  "confirmedIntegrationFix": "Profile Chat previously dropped the server-verified Firebase token when handing work to messageQuota.run. The token is now passed as internal quota-adapter metadata so the authoritative backend can verify the same owner. It is not placed in the model input, request digest, persisted receipt or client response.",
+  "ambiguousOutcomes": "If an execution grant or completion never reaches durable storage, the existing pending-outcome policy remains fail-closed: no automatic re-inference or quota reset. Unknown reservations may require operator investigation. A lost completion HTTP reply recovers automatically when its durable receipt exists.",
+  "actualDeploymentEvidence": {
+    "url": "https://z-project-ba3t.onrender.com/api/internal/profile-chat/credits/capabilities",
+    "method": "GET",
+    "authenticated": false,
+    "HTTP": 404,
+    "meaning": "The bridge route is not currently available. This probe does not establish broader deployed-source parity.",
+    "tokensOrProfileDataSent": false,
+    "productionQuotaWrites": 0
+  },
+  "exactActivationRequirements": [
+    "Separate owner approval to deploy the prepared backend change to the EXISTING authorized Suggestion service. No deployment was performed.",
+    "Release the tested aiRecommendationQuota.js lifecycle changes, profileChatQuotaBridge.js and server.js wiring with their existing runtime dependency closure. Some Profile Chat dependencies are uncommitted local work; deploying server.js alone is insufficient.",
+    "Set PROFILE_CHAT_QUOTA_BRIDGE_MODE=owner-only on that backend and in local .env only after approval.",
+    "Set PROFILE_CHAT_QUOTA_PROJECT_ID=edulience-920ba and PROFILE_CHAT_QUOTA_OWNER_UID to the UID already bound by the existing owner authorization, identically on both services.",
+    "Securely configure the same fresh cryptographically random 32-byte base64url PROFILE_CHAT_QUOTA_BRIDGE_SECRET on both services. Do not paste it into chat or prefix it with VITE_. No secret was generated or configured in this task.",
+    "Ensure the existing authorized backend has FIREBASE_PROJECT_ID=edulience-920ba and retains its current Firebase Admin quota permissions. Do not introduce database credentials into the local Chat process or change Firestore rules.",
+    "Keep remote model/chat inference disabled unless separately authorized; the bridge serves quota transactions only. Restart local npm run dev after configuration.",
+    "Verify a signed authenticated capability/access read before any paid request. Opening Chat does not invoke the model. Sending still requires the existing provider grant, remaining budget and explicit external-sharing consent. No new paid test is authorized by this handoff."
+  ],
+  "configurationTemplate": ".env.profile-chat-quota-bridge.example",
+  "verification": {
+    "relevantRegression": {"passed":328,"failed":0,"files":24,"receipt":".local-experiment-state/transaction-authority-final-regressions.json"},
+    "finalSecurityAndAccountingSubset": {"passed":44,"failed":0,"receipt":".local-experiment-state/bridge-final-security.json"},
+    "actualLoopbackHTTP": "PASS: existing consented local Chat endpoint -> signed bridge -> Suggestion quota ledger -> reply and updated shared balance. Provider responses and Firebase identities were synthetic/mocked. Context retrieval and response retry did not invoke the provider.",
+    "firestoreEmulator": "PASS: eight checks, including signed bridge replay and concurrent Chat/Suggestion transactions against the actual demo-edulience-phase2a Firestore Emulator. Auth was a synthetic verifier; real Auth Emulator acceptance is not claimed.",
+    "frontendTypecheck": "PASS, zero errors",
+    "backendTypecheckAndBuild": "PASS, zero errors",
+    "productionFrontendBuild": "PASS; existing large-chunk warning",
+    "productionExperimentAndBridgeSecretMarkerMatches": 0,
+    "actualSignedInBrowserBalance": "NOT VERIFIED: no safe authenticated browser result or bearer extraction was available/performed. Synthetic authenticated HTTP balance equality was verified.",
+    "experimentSourceHashes": "Seven source files unchanged",
+    "ownerSpendingGuardHashes": "Eleven existing guard files unchanged; no attempt, allowance or budget reset",
+    "modelCalls": 0,
+    "productionQuotaMutations": 0
+  },
+  "localServices": {
+    "profileURL": "http://localhost:5173/#/training/profile",
+    "frontendHTTP": 200,
+    "chatPort": 18086,
+    "chatHealthHTTP": 200,
+    "chatUnauthenticatedAccessHTTP": 401,
+    "trainingPort": 18084,
+    "trainingUnauthenticatedStatusHTTP": 401,
+    "liveBridgeConfigured": false,
+    "note": "Normal development services were restarted and left running. Local UI and automatic Profile retrieval are unchanged. Genuine inference remains gated until the remote bridge and its owner-only service authorization exist."
+  },
+  "filesChanged": [
+    "aiRecommendationQuota.js",
+    "profileChatQuotaBridge.js",
+    "server.js",
+    "profileChat.js",
+    "scripts/profile-chat-shared-authority.mjs",
+    "scripts/local-profile-chat.mjs",
+    "scripts/run-owner-profile-chat.mjs",
+    "src/services/profileChat.ts",
+    "backend/profileChatQuotaBridge.test.js",
+    "test-support/sharedAICredits.emulator.mjs",
+    ".env.profile-chat-quota-bridge.example",
+    "review/PROFILE_CHAT_QUOTA_TRANSACTION_HANDOFF.json"
+  ],
+  "narrowTransportChange": "Frontend transport timeout includes auth and bridge round trips (30s reads, 60s send); the existing provider's 15s timeout and zero retries are unchanged. No UI redesign or recommendation behavior change.",
+  "notPerformed": ["experiment modification", "production balance mutation", "credit reset", "paid inference", "authorization renewal", "new local Firebase Admin credentials", "commit", "push", "deployment"]
+}

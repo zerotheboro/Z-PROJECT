@@ -12,6 +12,8 @@ import { economicsAssignments } from "./economics9708/allocation";
 import { getTrainingContentSet } from "./economics9708/adapter";
 import type { EconomicsTemplate } from "./economics9708/adapter";
 import { assertMaterialPresentations } from "./economics9708/presentationRecords";
+import { palaceForRuntime } from "./economics9708/memoryPalaceContent";
+import { isPalaceRouteDraft } from "./economics9708/memoryPalaceDraft";
 import {
   getMethodDefinition
 } from "./methodRegistry";
@@ -1042,7 +1044,12 @@ function validateMethodScope(
     return false;
   }
 
-  const { ["material-presentations"]: presentations, ...orders } = named;
+  const { ["material-presentations"]: presentations, ["memory-palace-route"]: palaceRoute, ...orders } = named;
+  if (palaceRoute !== undefined) {
+    const groups = palaceForRuntime(contentSet.data.runtime);
+    if (method !== "memory-palace" || !groups.length || !isRecord(palaceRoute) || !hasOnlyKeys(palaceRoute, ["route"]) ||
+      !isPalaceRouteDraft(palaceRoute.route, groups.flatMap(g => g.concepts.map(c => c.id)))) return false;
+  }
   if (presentations !== undefined) {
     const runtime = contentSet.data.runtime;
     if (!runtime || !isRecord(presentations)) return false;

@@ -57,6 +57,7 @@ vi.mock("./quiz/timedActivities/PostSleepPage", () => ({
 
 import AppRouter, {
   AppRoutes,
+  normalizeLegacyProfileURL,
   ScrollToTop
 } from "./AppRouter.jsx";
 
@@ -77,6 +78,26 @@ afterEach(() => {
 });
 
 describe("application routing", () => {
+  it("opens the owner's legacy local Profile URL through HashRouter without losing query or history state", () => {
+    vi.stubEnv("DEV", true); vi.stubEnv("PROD", false);
+    window.history.replaceState({ preserved: true }, "", "/learning-profile?view=latest");
+    expect(normalizeLegacyProfileURL()).toBe(true);
+    render(<AppRouter />);
+    expect(screen.getByText("Profile page")).toBeTruthy(); expect(screen.queryByText("Home page")).toBeNull();
+    expect(window.location.pathname).toBe("/"); expect(window.location.hash).toBe("#/training/profile?view=latest");
+    expect(window.history.state.preserved).toBe(true); expect(normalizeLegacyProfileURL()).toBe(false);
+  });
+  it("preserves existing hash navigation and unrelated local routes", () => {
+    vi.stubEnv("DEV", true); vi.stubEnv("PROD", false);
+    window.history.replaceState({}, "", "/learning-profile#/training/choose");
+    expect(normalizeLegacyProfileURL()).toBe(false); expect(window.location.hash).toBe("#/training/choose");
+    window.history.replaceState({}, "", "/library"); expect(normalizeLegacyProfileURL()).toBe(false);
+  });
+  it("does not rewrite production paths or activate Profile chat", () => {
+    vi.stubEnv("DEV", false); vi.stubEnv("PROD", true);
+    window.history.replaceState({}, "", "/learning-profile?view=latest");
+    expect(normalizeLegacyProfileURL()).toBe(false); expect(window.location.pathname).toBe("/learning-profile");
+  });
   it.each([
     ["/training/post-sleep?economics=1.5", "Choose page"],
     ["/training/post-sleep/preview?economics=2.2", "Owner Post-Sleep preview route"]

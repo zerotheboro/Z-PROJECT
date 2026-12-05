@@ -3,18 +3,9 @@ import { connectAuthEmulator, getAuth } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions } from "firebase/functions";
 import { localCompletionConfig } from "./services/localTrainingCompletionConfig";
+import { firebaseClientConfig as firebaseConfig } from "../firebaseClientConfig.js";
 
 const localCompletion = localCompletionConfig();
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBmzLOSBtGmblLeFCFluMXvr5JiuppXb60",
-  authDomain: "edulience-920ba.firebaseapp.com",
-  projectId: "edulience-920ba",
-  storageBucket: "edulience-920ba.firebasestorage.app",
-  messagingSenderId: "185334169456",
-  appId: "1:185334169456:web:ac8c7897d1ae60c00259b5",
-  measurementId: "G-03QZT9QZC7"
-};
 
 const app = localCompletion
   ? initializeApp({ projectId: localCompletion.projectId, apiKey: "demo-local-only", authDomain: "localhost" }, "edulience-local-phase2b")

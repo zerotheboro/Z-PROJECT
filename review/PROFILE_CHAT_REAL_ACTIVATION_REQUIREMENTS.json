@@ -1,0 +1,60 @@
+{
+  "status": "NOT_AN_AUTHORIZATION__LIVE_ACTIVATION_BLOCKED",
+  "preparedOn": "2026-11-29",
+  "normalChatUrl": "http://localhost:5173/#/training/profile",
+  "chatBackend": "http://127.0.0.1:18086",
+  "currentTransport": "mock",
+  "paidRequestsThisTask": 0,
+  "actualOwnerRecordVerification": "USER VERIFIED: owner reports that the opt-in chat accessed the actual signed-in Profile. Exact live observation count and comparison were not supplied. Automated count fixtures pass; browser automation remains unavailable.",
+  "recordPath": {
+    "normalProfile": "useUserProfile + useManualTrainingHistory -> users/{verified uid}, manualTrainingSessions, assessments",
+    "chat": "verified Firebase ID token + explicit local context opt-in -> the same fixed owner paths via end-user Firestore REST reads",
+    "normalProject": "edulience-920ba",
+    "normalFirestore": "https://firestore.googleapis.com; account-scoped, read-only, no Admin credential or production export",
+    "demoFirestore": "http://127.0.0.1:18787, only for demo-edulience-phase2a identities; never a substitute for normal-account history",
+    "historyCount": "Derived from re-read validated IDs of the Profile's loaded history; latest snapshots and repeated first scores excluded; unavailable is not zero",
+    "qualifiedPillars": "NOT AUTHORIZED in this reader",
+    "acceptedPublishedEvidence": "NOT ENABLED; existing accepted-reader/publication gates unchanged",
+    "recommendations": "Saved owner-editable advice stays distinct from evidence. Explicit whole-topic questions can use the existing deterministic v3 curriculum engine; no personal weakness or effectiveness inferred from legacy ratios."
+  },
+  "providerPrepared": {
+    "provider": "OpenAI",
+    "model": "gpt-6-luna",
+    "api": "Responses API",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "outputTokens": 800,
+    "store": false,
+    "timeoutMs": 15000,
+    "automaticRetries": 0,
+    "fallbackModels": false,
+    "context": "At most 12 relevant server-read facts, bounded unverified conversation, limitations and canonical curriculum guidance. No browser-provided scores or owner ID in the request body.",
+    "offlineVerification": "PASS: mocked provider inspects the genuine request shape; cited count answers match synthetic source facts; unsupported numerical claims fail closed",
+    "liveNormalAccountRoute": "NOT ACTIVE. Existing live launchers and durable authorizations are restricted to earlier synthetic contexts. PROFILE_CHAT_MODE alone cannot authorize a normal-account record-bearing request."
+  },
+  "freshOwnerDecisionsRequired": [
+    "Authorize the specific signed-in owner account and normal Firebase namespace for the controlled provider session.",
+    "Explicitly authorize sharing minimized permitted learning facts and bounded conversation with OpenAI gpt-6-luna. The current checkbox authorizes LOCAL preview reads only, not provider transmission.",
+    "Approve a fresh session manifest with expiry, maximum attempts and reservation ceiling; old one-shot and interactive authorizations must remain consumed/expired.",
+    "Approve and verify a narrow durable-guard extension for the exact record-context policy and normal-account route. The existing frozen synthetic-context guards must not be relaxed or reused.",
+    "Confirm privacy/provider retention terms before external record sharing; store:false is not a guarantee of zero provider retention."
+  ],
+  "proposedControlledLimitNotApproved": {
+    "maximumNewReservationUSDPreTax": 0.05,
+    "maximumAttempts": 10,
+    "maximumMinutes": 60,
+    "maximumInputTokensPerAttempt": 4096,
+    "maximumOutputTokensPerAttempt": 800,
+    "reservationPerAttemptUSDPreTax": 0.005,
+    "requiredEnforcement": "Durable issuance anchor, serialized requests, fail-closed spending/attempt ledger, exact approved context policy, no retries/renewal/fallback; reserve before dispatch and retain uncertain attempts",
+    "pricingStatus": "A proposed hard reservation policy, not a current price quotation or permission to spend"
+  },
+  "preserved": {
+    "messageAllowance": 10,
+    "balancesReset": false,
+    "sharedSuggestionQuotaActivated": false,
+    "accountIsolation": true,
+    "sameOwnerConversationContinuity": true,
+    "realRecordsSentToModel": false,
+    "productionActivated": false
+  }
+}

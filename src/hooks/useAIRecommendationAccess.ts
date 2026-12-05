@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState
 } from "react";
 
@@ -34,6 +35,17 @@ export function useAIRecommendationAccess(): State & {
     user: null,
     access: null
   });
+  const queuedCredits = useRef(false);
+  useEffect(() => {
+    if (!state.loading && queuedCredits.current) { queuedCredits.current = false; setReloadKey(value => value + 1); }
+    const refresh = (event: Event) => {
+      if (event.type !== "focus" && (event as CustomEvent).detail?.uid !== state.user?.uid) return;
+      if (state.loading) { if (event.type !== "focus") queuedCredits.current = true; return; }
+      setReloadKey(value => value + 1);
+    };
+    window.addEventListener("edulience-ai-credits-changed", refresh); window.addEventListener("focus", refresh);
+    return () => { window.removeEventListener("edulience-ai-credits-changed", refresh); window.removeEventListener("focus", refresh); };
+  }, [state.user, state.loading]);
 
   useEffect(() => {
     let active = true;

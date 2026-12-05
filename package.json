@@ -7,7 +7,7 @@
     "node": ">=22.0.0 <25.0.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "build:backend": "node scripts/build-backend.mjs",
     "typecheck:backend": "tsc -p tsconfig.backend.json --noEmit",

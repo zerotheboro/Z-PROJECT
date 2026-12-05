@@ -1,0 +1,94 @@
+﻿{
+    "status":  "activated-awaiting-explicit-owner-message",
+    "checkedAt":  "2026-12-02T12:32:06Z",
+    "frontend":  "http://localhost:5173/#/training/profile",
+    "chatBackend":  "http://127.0.0.1:18086",
+    "trainingBackend":  {
+                            "port":  18084,
+                            "modifiedOrRestarted":  false
+                        },
+    "provider":  {
+                     "name":  "OpenAI",
+                     "model":  "gpt-6-luna",
+                     "endpoint":  "https://api.openai.com/v1",
+                     "metadataVerified":  true,
+                     "automaticRetries":  0,
+                     "fallbackModels":  false
+                 },
+    "authorization":  {
+                          "id":  "owner-record-chat-2026-12-02-01",
+                          "ownerUidBoundPrivately":  true,
+                          "project":  "edulience-920ba",
+                          "activatedAt":  "2026-12-02T12:25:51.283Z",
+                          "expiresAt":  "2026-12-02T13:25:51.283Z",
+                          "expiresAtBangkok":  "2026-12-02 20:25:51 +07:00",
+                          "maximumAttempts":  10,
+                          "reservationPerAttemptUSD":  0.005,
+                          "maximumReservationUSD":  0.05,
+                          "maximumInputTokens":  4096,
+                          "maximumOutputTokens":  800,
+                          "automaticRenewal":  false,
+                          "durableGuard":  "exclusive immutable issuance anchor, fixed expiry, exclusive in-flight lock, attempt reservation before token preflight/provider dispatch, sanitized terminal receipts; missing or inconsistent state fails closed",
+                          "existingAuthorizationsReset":  false
+                      },
+    "observedStatusAtCheck":  {
+                                  "paidAttempts":  0,
+                                  "reservedUSD":  0,
+                                  "actualInferenceUsage":  null,
+                                  "existingMessageAllowance":  {
+                                                                   "limit":  10,
+                                                                   "used":  4,
+                                                                   "remaining":  6,
+                                                                   "reset":  "none"
+                                                               },
+                                  "frontendHTTP":  200,
+                                  "chatHealthHTTP":  200,
+                                  "unauthenticatedAccessHTTP":  401
+                              },
+    "recordSharing":  {
+                          "default":  "none",
+                          "explicitCheckbox":  "Share selected Profile context with OpenAI for this trial",
+                          "oldPreviewConsentPromoted":  false,
+                          "source":  "existing server-side read-only authenticated owner reader",
+                          "projection":  "at most 12 question-relevant facts with scope/source limitations, conversation and deterministic curriculum guidance when a single supported topic is explicit",
+                          "clientSuppliedFactsTrusted":  false,
+                          "acceptedEvidence":  "not-enabled",
+                          "qualifiedSixPillarEvidence":  "not-authorized",
+                          "qualifiedEvidenceBlocker":  "Existing accepted/published readers are protected emulator/synthetic development contracts; no authorized genuine-account reader established. Legacy observations remain historical, not verified V2 or personal method effectiveness.",
+                          "recommendationEngine":  "Existing deterministic Economics engine, curriculum-only v3 local projection; saved owner-editable advice remains labelled separately."
+                      },
+    "verification":  {
+                         "focusedUniqueTestsPassed":  141,
+                         "lastFocusedRun":  "37 passed across 5 files, offline/mocked only",
+                         "frontendTypecheck":  "PASS",
+                         "backendTypecheckAndBuild":  "PASS",
+                         "frontendProductionBuild":  "PASS (existing chunk-size warning)",
+                         "changedTrackedFileWhitespace":  "PASS",
+                         "authenticatedHTTPIntegration":  "PASS with synthetic token-verifier/provider fixtures; exact owner/project/consent/expiry checked",
+                         "normalOwnerRecordReader":  "Previously confirmed working by owner; reused unchanged",
+                         "normalOwnerLiveBrowserResponse":  "NOT VERIFIED: awaiting owner submission with fresh provider consent; assistant did not extract browser credentials or send a paid question",
+                         "realInferenceThisTrial":  "NOT YET EXECUTED at this snapshot",
+                         "sandboxTestStartupFailure":  "Initial restricted esbuild directory access failed before tests; same offline runner completed under approved filesystem escalation"
+                     },
+    "filesChangedThisTask":  [
+                                 "scripts/profile-chat-owner-trial.mjs",
+                                 "scripts/run-owner-profile-chat.mjs",
+                                 "scripts/run-local-profile-chat.mjs",
+                                 "scripts/local-profile-chat.mjs",
+                                 "scripts/dev.mjs",
+                                 "profileChat.js",
+                                 "src/services/profileChat.ts",
+                                 "src/components/ProfileAssistantLayout.tsx",
+                                 "backend/profileChatOwnerTrial.test.js",
+                                 "backend/profileChatOwnerTrialRoutes.test.js",
+                                 "src/components/ProfileChatDevelopment.test.tsx",
+                                 "review/PROFILE_CHAT_OWNER_TRIAL_ACTIVATION.json"
+                             ],
+    "preserved":  [
+                      "Existing owner-scoped record reader, conversation continuity, numeric/evidence validation and message allowance",
+                      "Training scoring, quotas, method allocations and backend process",
+                      "Production publication and admission gates",
+                      "No commits, pushes, deployment or automatic paid renewal"
+                  ],
+    "ownerAction":  "Open frontend, sign in with the approved normal account, explicitly enable the OpenAI record-sharing checkbox, then submit a question before the fixed expiry. No further blanket approval is needed for this already-authorized bounded trial."
+}

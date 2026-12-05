@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "status": "BALANCE READ AND UI FIX IMPLEMENTED; GENUINE CHAT BLOCKED BY MISSING SAME-LEDGER COMMIT AUTHORITY",
+  "rootCause": {
+    "suggestion": "Normal Firebase account credits are loaded through the configured Recommendation access endpoint (default https://z-project-ba3t.onrender.com/api/recommend/access).",
+    "chatBefore": "The separate local process authenticated the normal Firebase account but selected demo-edulience-phase2a Emulator quota authority. Its HTTP 200 access body contained sharedCredits:null and available:false. The frontend correctly did not invent a balance.",
+    "authenticationProject": "edulience-920ba",
+    "quotaProjectBefore": "demo-edulience-phase2a",
+    "confirmedCredentialAvailability": "No FIREBASE_SERVICE_ACCOUNT_JSON or GOOGLE_APPLICATION_CREDENTIALS setting was found in the existing local environment files. The sanitized chat launcher intentionally has no normal-project privileged Firestore credential.",
+    "normalAccountBrowserPayload": "Updated normal-account browser response not observed in this task; user confirmation requested without tokens or private records. Synthetic authenticated HTTP responses are verified by tests."
+  },
+  "changes": {
+    "balance": "The local adapter reads the existing authenticated Recommendation access endpoint with the same server-verified owner's Firebase token, reusing its canonical base URL and balance validator. Wrong projects, guest fallback balances, malformed results and redirects fail closed. No separate balance, quota reset or legacy-ledger fallback.",
+    "remainingCommitBlocker": "Reading the normal balance does not authorize reserving/finalizing it. The read-only adapter returns shared_ai_credit_commit_unavailable before any model operation. Access returns the real sharedCredits plus available:false and localSession.reason=credits-read-only while this authority is missing.",
+    "requiredToEnableGenuineChat": "An explicitly authorized, transaction-backed quota adapter for the same normal Firebase project/store as Recommendation, with read access to existing entitlements and read/write access to the existing aiRecommendationDailyUsage ledger and durable receipts. Alternatively the existing trusted backend would need an authorized transactional integration. This cannot be replaced by client writes, demo balances or an unverified deployed endpoint. No deployment, rule change or production test mutation was performed.",
+    "context": "Opening Chat automatically reads the authenticated owner's existing permitted Profile context locally. Local retrieval uses own-records; live POST requires owner-provider-records-1 and fresh account-bound external-sharing consent. GET retrieval does not imply provider consent or trigger inference. Existing Individual Training, Test Me, Suggestions and eligible context readers remain unchanged.",
+    "ui": "Removed snapshot, saved Suggestion previews, raw data dump, manual context refresh and repetitive sharing checkbox. Kept title, shared balance, history, suggested questions, input/Send, session-specific sources and concise privacy disclosure. An explicit external-sharing action remains only when live sending requires it.",
+    "errorControls": "Error/retry and consent controls now have explicit navy backgrounds, off-white text, turquoise borders, existing shadows and 44px minimum height. They no longer inherit the global white-button background with light text.",
+    "network": "Removed ten-second polling and per-second expiry ticks. Access scope is stable across incidental same-owner object changes. Opening, manual retry, connectivity return, focus and credit-change events perform appropriate reads. In-flight access checks coalesce credit events and ignore redundant focus checks. Actual loaded-history changes refresh local context.",
+    "crossInterfaceUpdates": "Existing Chat and Suggestion credit-change events are retained; the shared Recommendation access hook now refreshes its displayed balance on the same owner-scoped event. Unknown authority, exhausted credits, authentication errors and provider/session restrictions remain distinct."
+  },
+  "verification": {
+    "relevantRegression": {"passed":314,"failed":0,"files":23,"receipt":".local-experiment-state/shared-profile-cleanup-final.json"},
+    "finalChangedBehaviorSubset": {"passed":52,"failed":0,"receipt":".local-experiment-state/profile-chat-cleanup-final-assertions.json"},
+    "firestoreEmulator": "PASS: shared cross-feature balance, duplicate recovery, concurrency, free previews, failed/empty replies, durable-ready recovery, UTC reset/original-day replay. Random synthetic IDs in demo-edulience-phase2a only. Zero model calls and zero production balances touched.",
+    "frontendTypecheck": "PASS; zero errors",
+    "backendTypecheckAndBuild": "PASS; zero errors",
+    "productionFrontendBuild": "PASS; existing large-chunk warning remains",
+    "productionPrivateExperimentMarkerMatches": 0,
+    "changedFileWhitespace": "PASS",
+    "experimentSourceHashChanges": 0,
+    "ownerSpendingGuardHashChanges": 0,
+    "actualBrowserVisualQA": "NOT VERIFIED; no screenshot or actual signed-in browser result claimed",
+    "actualServices": [
+      {"url":"http://localhost:5173/","http":200},
+      {"url":"http://127.0.0.1:18086/api/profile-chat/health","http":200,"cors":"http://localhost:5173"},
+      {"url":"http://127.0.0.1:18086/api/profile-chat/access","unauthenticatedHTTP":401}
+    ],
+    "servicesRestarted": ["Normal frontend 5173 and its Chat child 18086", "Existing Training backend 18084"],
+    "ownerProviderGuard": "Existing four consumed attempts and US$0.02 reservations remain unchanged. Startup dispatched zero inference requests and shared zero records. This is separate from the daily product-credit balance."
+  },
+  "preview": "http://localhost:5173/#/training/profile",
+  "filesChanged": [
+    "scripts/build-profile-chat-history.mjs",
+    "scripts/profile-chat-shared-authority.mjs",
+    "scripts/local-profile-chat.mjs",
+    "scripts/run-owner-profile-chat.mjs",
+    "scripts/run-local-profile-chat.mjs",
+    "src/components/ProfileAssistantLayout.tsx",
+    "src/components/ProfileExperience.scss",
+    "src/components/ProfileChatConnection.test.tsx",
+    "src/components/ProfileChatDevelopment.test.tsx",
+    "src/components/ProfileAssistantControls.test.tsx",
+    "src/services/profileChat.ts",
+    "src/hooks/useAIRecommendationAccess.ts",
+    "src/hooks/useAIRecommendationAccess.test.tsx",
+    "backend/profileChatSharedAuthority.test.js",
+    "review/PROFILE_CHAT_SHARED_CONNECTION_FIX.json"
+  ],
+  "preserved": ["Existing durable receipts and shared credit manager", "Provider model/authorization/spending caps", "Account and source isolation", "Scoring, quotas, evidence gates and classifications", "Private experiment code and records", "Unrelated working-tree changes"],
+  "notPerformed": ["paid model test", "production quota mutation", "quota reset", "Firestore rules change", "experiment change", "commit", "push", "deployment"]
+}
