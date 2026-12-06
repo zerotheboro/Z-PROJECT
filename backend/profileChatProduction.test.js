@@ -2,7 +2,7 @@ import {it,expect,vi,afterEach} from "vitest";
 import {once} from "node:events";
 import {randomUUID} from "node:crypto";
 import {createRecommendationApp} from "../server.js";
-import {createFirebaseAIRecommendationQuotaManager,AI_DAILY_USAGE_COLLECTION} from "../aiRecommendationQuota.js";
+import {createFirebaseAIRecommendationQuotaManager,AI_DAILY_USAGE_COLLECTION,PROFILE_CHAT_PROVIDER_LIMITS} from "../aiRecommendationQuota.js";
 import {profileChatProductionConfig} from "../profileChatProduction.js";
 import {acceptanceHash,ownerAcceptanceDocument} from "../profileChatAcceptance.js";
 class DB {
@@ -12,7 +12,7 @@ class DB {
   runTransaction(fn){const work=this.tail.then(async()=>{const writes=[];const value=await fn({get:r=>r.get(),set:(r,v,o)=>writes.push([r,v,o])});for(const[r,v,o]of writes)this.documents.set(r.path,o?.merge?{...this.documents.get(r.path),...v}:v);return value;});this.tail=work.catch(()=>{});return work;}
 }
 const initial=Date.UTC(2026,11,5,12),project="normal-project";
-const settings={FIREBASE_PROJECT_ID:project,PROFILE_CHAT_TURN_RESERVATION_MICROUSD:"5000",PROFILE_CHAT_USER_DAILY_MICROUSD:"100000",PROFILE_CHAT_GLOBAL_DAILY_MICROUSD:"1000000",PROFILE_CHAT_USER_DAILY_ATTEMPTS:"20",PROFILE_CHAT_INPUT_MICROUSD_PER_TOKEN:"0.25",PROFILE_CHAT_OUTPUT_MICROUSD_PER_TOKEN:"0.5",PROFILE_CHAT_PRICING_VERIFIED_UNTIL:new Date(initial+86400000).toISOString()};
+const settings={FIREBASE_PROJECT_ID:project};
 const fact=uid=>({id:`lab-${uid}`,checkpoint:`manual:${uid}-session`,label:"Active Recall Lab",value:.65,unit:"ratio",correct:13,total:20,date:"2026-11-02T12:00:00Z",source:"individual practice; legacy, not verified V2",definition:"Recorded accuracy",provenance:{kind:"individual-training",recordId:`${uid}-session`,sessionId:`${uid}-session`,methodId:"active-recall",methodName:"Active Recall",phase:"Lab"}});
 const servers=[];afterEach(async()=>{vi.unstubAllEnvs();for(const s of servers.splice(0)){s.closeAllConnections();await new Promise(done=>s.close(done));}});
 async function setup({db=new DB(),config=profileChatProductionConfig(settings),clock={value:initial},empty=false,bad=false,pricing}={}){
@@ -27,17 +27,18 @@ async function setup({db=new DB(),config=profileChatProductionConfig(settings),c
   const server=app.listen(0,"127.0.0.1");servers.push(server);await once(server,"listening");const base=`http://127.0.0.1:${server.address().port}`;
   async function request(tail="/api/profile-chat/access",{uid="free",body,consent=false,id=`chat-${new Date(clock.value).toISOString().slice(0,10)}-${randomUUID()}`}={}){const r=await fetch(base+tail,{method:body===undefined?"GET":"POST",headers:{...(uid?{Authorization:`Bearer ${uid}`}:{ }),"Content-Type":"application/json","X-Edulience-Chat-Request-Id":id,...(consent?{"X-Edulience-Profile-Sharing":"allow"}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});return{status:r.status,body:await r.json().catch(()=>null)};}
   const ask=(options={})=>request("/api/profile-chat",{body:{question:"Explain my latest Individual Training",messages:[]},consent:true,...options});
-  return{db,q,clock,count,create,reader,request,ask,config};
+  return{db,q,clock,count,create,reader,request,ask,config,client};
 }
-it("requires verified provider budgets and a matching non-emulator realm, without a Chat release switch",async()=>{
-  expect(profileChatProductionConfig({}).policy).toBe(null);expect(profileChatProductionConfig({...settings,FIREBASE_AUTH_EMULATOR_HOST:"127.0.0.1:9099"}).realmSafe).toBe(false);
+it("initializes centrally bounded spending without Chat-specific environment variables",async()=>{
+  expect(profileChatProductionConfig({}).policy).toEqual(PROFILE_CHAT_PROVIDER_LIMITS);expect(Object.isFrozen(PROFILE_CHAT_PROVIDER_LIMITS)).toBe(true);
   const s=await setup({config:profileChatProductionConfig({FIREBASE_PROJECT_ID:project})});
-  expect((await s.request()).body).toMatchObject({available:false,reason:"provider-unavailable",sharedCredits:{limit:3,remaining:3}});
-  expect((await s.request("/api/profile-chat/context")).status).toBe(200);expect((await s.ask()).status).toBe(503);expect(s.count).not.toHaveBeenCalled();expect(s.create).not.toHaveBeenCalled();
+  expect((await s.request(undefined,{uid:"premium"})).body).toMatchObject({available:true,reason:"active",sharedCredits:{limit:10,remaining:10}});
+  expect((await s.request("/api/profile-chat/context")).status).toBe(200);expect(s.count).not.toHaveBeenCalled();expect(s.create).not.toHaveBeenCalled();
+  expect((await s.ask()).status).toBe(200);expect(s.count).toHaveBeenCalledOnce();expect(s.create).toHaveBeenCalledOnce();
 });
 it("mounts the native route without legacy environment activation or a separate local backend",async()=>{
   vi.stubEnv("NODE_ENV","production");vi.stubEnv("FIREBASE_PROJECT_ID",project);vi.stubEnv("PROFILE_CHAT_PUBLIC_RELEASE","");
-  const s=await setup({config:null});expect((await s.request()).body).toMatchObject({protocol:"edulience-profile-chat-production-1",available:false,reason:"provider-unavailable"});expect((await s.ask()).status).toBe(503);expect(s.create).not.toHaveBeenCalled();
+  const s=await setup({config:null});expect((await s.request()).body).toMatchObject({protocol:"edulience-profile-chat-production-1",available:true,reason:"active"});expect((await s.ask()).status).toBe(200);expect(s.create).toHaveBeenCalledOnce();
 });
 it("uses normal Free/Premium eligibility and the existing shared allowances without an owner UID or service secret",async()=>{
   const s=await setup();expect((await s.request()).body).toMatchObject({available:true,sharedCredits:{plan:"free",limit:3,remaining:3}});
@@ -58,11 +59,21 @@ it("keeps unusable numerical claims free while retaining durable provider reserv
   expect((await s.ask({id})).status).toBe(503);expect(s.create).toHaveBeenCalledOnce();const owner=[...s.db.documents.values()].find(v=>v.profileChatProviderSpend);expect(owner.profileChatProviderSpend).toEqual({attempts:1,reservedMicrousd:5000});
 });
 it("enforces a cross-user global provider reservation cap atomically without consuming failed product credits",async()=>{
-  const config=profileChatProductionConfig({...settings,PROFILE_CHAT_GLOBAL_DAILY_MICROUSD:"5000"}),s=await setup({config});const results=await Promise.all([s.ask({uid:"free"}),s.ask({uid:"second-free"})]);
+  const config={...profileChatProductionConfig(settings),policy:{...PROFILE_CHAT_PROVIDER_LIMITS,globalDailyMicrousd:5000}},s=await setup({config});const results=await Promise.all([s.ask({uid:"free"}),s.ask({uid:"second-free"})]);
   expect(results.filter(r=>r.status===200)).toHaveLength(1);expect(s.create).toHaveBeenCalledOnce();expect(s.count).toHaveBeenCalledOnce();expect((await s.request()).body.reason).toBe("provider-limit");
 });
 it("enforces persistent per-user attempts/budget after provider failure and restart, without limiting another eligible account",async()=>{
-  const config=profileChatProductionConfig({...settings,PROFILE_CHAT_USER_DAILY_ATTEMPTS:"1"}),s=await setup({config,bad:true});await s.ask();const restarted=await setup({db:s.db,config});expect((await restarted.request()).body.reason).toBe("provider-limit");expect((await restarted.ask()).status).toBe(503);expect(restarted.create).not.toHaveBeenCalled();expect((await restarted.request(undefined,{uid:"second-free"})).body.available).toBe(true);
+  const config={...profileChatProductionConfig(settings),policy:{...PROFILE_CHAT_PROVIDER_LIMITS,userDailyAttempts:1}},s=await setup({config,bad:true});await s.ask();const restarted=await setup({db:s.db,config});expect((await restarted.request()).body.reason).toBe("provider-limit");expect((await restarted.ask()).status).toBe(503);expect(restarted.create).not.toHaveBeenCalled();expect((await restarted.request(undefined,{uid:"second-free"})).body.available).toBe(true);
+});
+it("enforces the proposed default ceiling across restart and accounts, including failed provider attempts",async()=>{
+  const s=await setup({bad:true});for(let i=0;i<10;i++){expect((await s.ask({uid:"premium"})).status).toBe(503);s.clock.value+=61000;}
+  expect(s.create).toHaveBeenCalledTimes(10);expect((await s.request(undefined,{uid:"premium"})).body).toMatchObject({reason:"provider-limit",sharedCredits:{used:0,remaining:10}});
+  const restarted=await setup({db:s.db});expect((await restarted.request(undefined,{uid:"second-free"})).body.reason).toBe("provider-limit");expect((await restarted.ask({uid:"premium"})).status).toBe(503);expect(restarted.count).not.toHaveBeenCalled();expect(restarted.create).not.toHaveBeenCalled();
+  expect([...s.db.documents.values()].some(v=>v.feature==="profile-chat-provider"&&v.reservedMicrousd===50000&&v.attempts===10)).toBe(true);
+});
+it.each(["endpoint","retries","token-counter"])("keeps the real %s readiness check fail-closed",async field=>{
+  const s=await setup();if(field==="endpoint")s.client.baseURL="https://unapproved.example/v1";else if(field==="retries")s.client.maxRetries=1;else s.client.responses.inputTokens.count=undefined;
+  expect((await s.request()).body).toMatchObject({available:false,reason:"provider-unavailable"});expect((await s.ask()).status).toBe(503);expect(s.create).not.toHaveBeenCalled();
 });
 it("treats high or unconfirmed token counts and expired pricing as unavailable without inference",async()=>{
   const s=await setup();s.count.mockResolvedValue({object:"response.input_tokens",input_tokens:4097});expect((await s.ask()).status).toBe(503);expect(s.create).not.toHaveBeenCalled();expect((await s.q.getAccess({uid:"free"})).used).toBe(0);
@@ -99,6 +110,10 @@ it("ignores stale release, owner, bridge and pricing-expiry variables for every 
  const s=await setup({config});expect(config).not.toHaveProperty("acceptance");expect(config).not.toHaveProperty("released");
  for(const uid of ["free","premium","second-free"]){expect((await s.request(undefined,{uid})).body.available).toBe(true);expect((await s.ask({uid})).status).toBe(200);}
  expect(s.create).toHaveBeenCalledTimes(3);
+});
+it("does not require legacy Chat spending variables or let them expand centrally bounded limits",()=>{
+  const config=profileChatProductionConfig({...settings,PROFILE_CHAT_TURN_RESERVATION_MICROUSD:"999999",PROFILE_CHAT_USER_DAILY_MICROUSD:"999999999",PROFILE_CHAT_GLOBAL_DAILY_MICROUSD:"999999999",PROFILE_CHAT_USER_DAILY_ATTEMPTS:"999999"});
+  expect(config.policy).toEqual({reservationMicrousd:5000,userDailyMicrousd:50000,globalDailyMicrousd:50000,userDailyAttempts:10});
 });
 it("never rewrites historical lifetime counters, unresolved reservations or original attempts",async()=>{
  const s=await setup(),grant={grantId:"historic"},key=`${AI_DAILY_USAGE_COLLECTION}/${ownerAcceptanceDocument(grant)}`;

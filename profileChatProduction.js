@@ -3,17 +3,14 @@
 // Uses the same Suggestion ledger, never an owner UID allowlist or service key.
 import {AsyncLocalStorage} from "node:async_hooks";
 import {createProfileChatService} from "./profileChat.js";
-import {createSharedProfileChatQuota} from "./aiRecommendationQuota.js";
+import {createSharedProfileChatQuota,PROFILE_CHAT_PROVIDER_LIMITS} from "./aiRecommendationQuota.js";
 import {profileChatWireRequest,profileChatTokenCountRequest} from "./profileChatProviderRequest.js";
 import {createVerifiedAIPricing} from "./aiProviderPricing.js";
 export const PROFILE_CHAT_PRODUCTION_PROTOCOL="edulience-profile-chat-production-1";
 export function profileChatProductionConfig(env=process.env) {
   const projectId=env.FIREBASE_PROJECT_ID||"edulience-920ba",realmSafe=/^[a-z][a-z0-9-]{4,62}$/.test(projectId)&&!projectId.startsWith("demo-")&&!env.FIRESTORE_EMULATOR_HOST&&!env.FIREBASE_AUTH_EMULATOR_HOST;
   // Legacy release/trial/bridge variables cannot grant or withhold eligibility.
-  const config={realmSafe,projectId,model:"gpt-6-luna",policy:null};
-  const values={reservationMicrousd:Number(env.PROFILE_CHAT_TURN_RESERVATION_MICROUSD),userDailyMicrousd:Number(env.PROFILE_CHAT_USER_DAILY_MICROUSD),globalDailyMicrousd:Number(env.PROFILE_CHAT_GLOBAL_DAILY_MICROUSD),userDailyAttempts:Number(env.PROFILE_CHAT_USER_DAILY_ATTEMPTS)};
-  if(!config.projectId.startsWith("demo-")&&Object.values(values).every(v=>Number.isSafeInteger(v)&&v>0)&&values.userDailyMicrousd>=values.reservationMicrousd&&values.globalDailyMicrousd>=values.reservationMicrousd)config.policy=values;
-  return config;
+  return {realmSafe,projectId,model:"gpt-6-luna",policy:PROFILE_CHAT_PROVIDER_LIMITS};
 }
 function loadedHistory(req) {
   const value=req.headers["x-edulience-loaded-history"];if(value===undefined)return undefined;

@@ -17,6 +17,15 @@ export const FREE_AI_DAILY_LIMIT = 3;
 export const PREMIUM_AI_DAILY_LIMIT = 10;
 export const PREMIUM_DEEP_AI_DAILY_LIMIT = 1;
 export const AI_QUOTA_TIMEZONE = "UTC";
+// Local candidate for owner approval before deployment or genuine inference.
+// These replace required Chat environment settings, not product credits or
+// historical trial balances. The same durable transactions enforce the caps.
+export const PROFILE_CHAT_PROVIDER_LIMITS = Object.freeze({
+  reservationMicrousd: 5000,
+  userDailyMicrousd: 50000,
+  globalDailyMicrousd: 50000,
+  userDailyAttempts: 10
+});
 export const AI_DAILY_USAGE_COLLECTION =
   "aiRecommendationDailyUsage";
 export const AI_RECOMMENDATION_RESERVATION_TTL_MS =

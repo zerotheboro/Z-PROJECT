@@ -16,14 +16,14 @@ MINIMUM SERVER CONFIGURATION
 Reuse the existing Suggestion OPENAI_API_KEY and FIREBASE_PROJECT_ID. Reuse its
 FIREBASE_SERVICE_ACCOUNT_JSON or existing GOOGLE_APPLICATION_CREDENTIALS.
 Render uses NODE_ENV=production and its existing PORT configuration.
-Four existing durable spending controls remain necessary, without defaults:
-PROFILE_CHAT_TURN_RESERVATION_MICROUSD - worst-case reserved cost per attempt
-PROFILE_CHAT_USER_DAILY_MICROUSD - per-user UTC daily cost ceiling
-PROFILE_CHAT_GLOBAL_DAILY_MICROUSD - cross-account Chat daily cost ceiling
-PROFILE_CHAT_USER_DAILY_ATTEMPTS - per-user attempts, including failures
-Reuse only approved values; do not infer approval from product-credit counts.
-No amount has been increased or activated by this change. These dollar caps
-currently cover Chat; they are not a combined Suggestion+Chat dollar ceiling.
+No mandatory Chat spending environment variables. The local candidate now uses
+PROFILE_CHAT_PROVIDER_LIMITS in the existing aiRecommendationQuota.js authority:
+USD0.005 reserved per attempt; 10 attempts per user per UTC day; USD0.05 reserved
+per user/day and USD0.05 across all Chat/day. Failures still retain reservation
+spend, but consume zero successful-response credits. These proposed defaults
+require owner approval before deployment or genuine inference. No paid request
+or deployment has activated them. Old variable values cannot expand these caps.
+These dollar caps cover Chat; they are not a combined Suggestion+Chat dollar cap.
 Pricing is centrally refreshed/verified; unconfirmed pricing fails closed.
 No manual token-price or pricing-expiration configuration is required.
 
@@ -34,7 +34,7 @@ same unified server locally (not a separate Chat server), loopback only:
   $env:PORT='18084'
   npm run server
 Do not replace an occupied 18084 process until its current purpose is confirmed.
-Use the SAME authorized Firebase project/credential and approved spending caps;
+Use the SAME authorized Firebase project/credential and approved code-managed caps;
 do not substitute demo Emulators for a normal account or create a quota copy.
 For the local frontend set VITE_API_BASE_URL=http://127.0.0.1:18084 in the existing
 ignored .env.development.local, then npm run dev. This is the shared API setting
@@ -44,8 +44,11 @@ Profile URL: http://localhost:5173/#/training/profile
 No paid requests are sent automatically on startup or opening the Profile.
 
 CURRENT LOCAL PREREQUISITES
-The inspected root .env has the OpenAI key but no Firebase Admin credential and
-none of the four spending settings. This blocks genuine unified local charging.
+The inspected root .env has the OpenAI key but no Firebase Admin credential.
+That matters only when running the unified backend locally. Normal localhost
+currently calls Render and uses Render's existing credentials; do not add local
+credentials to fix a Render readiness failure. Chat no longer requires the four
+extra spending environment settings.
 Port 18084 currently runs the existing Stage 4G Training launcher. It was not
 replaced or repointed. The obsolete 18086 Chat process was identified and stopped.
 Do not copy secrets into VITE variables, Git or this document. Configure an
@@ -70,7 +73,7 @@ backend; remove them from Render only during the approved deployment cleanup.
 
 RELEASE / ROLLBACK (REQUIRES OWNER DEPLOYMENT APPROVAL)
 1. Review this backend patch and retain the existing deployment/ledger snapshot.
-2. Configure existing approved dollar limits, same OpenAI/Firebase credentials.
+2. Approve the code-managed dollar caps; reuse the same OpenAI/Firebase credentials.
    During approved deployment cleanup, remove the obsolete release/provider,
    owner-acceptance and quota-bridge variables and manual token-price/expiry
    settings. Archive their history privately; do not erase stored records.
@@ -89,7 +92,7 @@ RELEASE / ROLLBACK (REQUIRES OWNER DEPLOYMENT APPROVAL)
 No experiment source, rule change, frontend redesign or question activation is
 part of this patch. Existing uncommitted work must not be blindly published.
 
-VERIFICATION IN THIS TASK
+PRIOR ARCHITECTURE VERIFICATION (BEFORE THE DEFAULT-POLICY CORRECTION)
 245 distinct focused/regression assertions passed (offline synthetic providers),
 including accounting, UTC reset, Free/Premium access, consent, isolation, source
 identity, numerical validation and historical reconciliation. Frontend/backend
