@@ -17,11 +17,12 @@ function show() {
   return page;
 }
 beforeEach(() => {
+  vi.stubEnv("DEV", true); vi.stubEnv("PROD", false); vi.stubEnv("VITE_PROFILE_CHAT", "mock-local");
   localStorage.removeItem(key);
   vi.stubGlobal("innerWidth", 1440);
   vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
 });
-afterEach(() => { cleanup(); localStorage.removeItem(key); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); localStorage.removeItem(key); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 it("keeps suggestions usable and collapse visible, labelled and functional", () => {
   show();
@@ -116,4 +117,6 @@ it("scopes explicit contrasting control colours, scrolling and responsive width 
   expect(css).toContain("clamp(280px, var(--profile-chat-width, 23%), 40vw)");
   expect(css).toContain(".profile-chat-resize-help"); expect(css).toContain("max-width: 600px");
   expect(css).toContain("width: auto"); expect(css).toContain("inset: 0.5rem");
+  expect(css).toContain("@keyframes profile-source-pulse");expect(css).toContain("animation: profile-source-pulse 0.8s ease-in-out 3");
+  expect(css).toMatch(/prefers-reduced-motion: reduce[\s\S]*profile-source-highlight[\s\S]*animation: none/);
 });

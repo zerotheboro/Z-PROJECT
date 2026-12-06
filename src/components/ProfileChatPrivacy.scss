@@ -1,0 +1,9 @@
+.nav-account-menu .nav-ai-privacy {
+  min-width: 0; color: var(--font-color); background: var(--darker-black);
+  border-top: 1px solid var(--lightblue); padding: .6rem; max-height: min(22rem, 55dvh); overflow-y: auto;
+  summary { cursor: pointer; color: var(--energetic--yellow); min-height: 44px; display: flex; align-items: center; }
+  p, a { font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+  a { color: var(--energetic--yellow); text-decoration: underline; }
+  button { min-height: 44px; white-space: normal; background: var(--complement-of-yellow); color: var(--font-color); border: 2px solid var(--lightblue); }
+  [role="alert"] { color: var(--tomato); }
+}

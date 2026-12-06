@@ -65,6 +65,7 @@
   .profile-journey-step:not(:last-child)::before { content: ""; position: absolute; top: 2rem; bottom: -1rem; left: 2.75rem; width: 4px; background: var(--lightblue); border: 1px solid var(--complement-of-yellow); }
   .profile-checkpoint { position: relative; border: 2px solid var(--lightblue); border-radius: var(--radius); background: var(--darker-black); color: var(--font-color); box-shadow: var(--shadow); }
   .profile-checkpoint[open] { border-color: var(--tomato); }
+  .profile-source-highlight > .profile-checkpoint { animation: profile-source-pulse .8s ease-in-out 3; }
   .profile-checkpoint > summary { display: flex; align-items: start; gap: 1rem; padding: 1rem; cursor: pointer; list-style: none; }
   .profile-checkpoint > summary::marker, .profile-checkpoint > summary::-webkit-details-marker { display: none; content: ""; }
   .profile-checkpoint > summary::before, .profile-checkpoint > summary::after { content: none; display: none; }
@@ -109,6 +110,13 @@
   textarea { min-height: 3rem; max-height: 5rem; }
 } }
 @media (prefers-reduced-motion: reduce) { .cumulative-profile .profile-checkpoint-chevron { transition: none; } }
+@keyframes profile-source-pulse {
+  0%, 100% { border-color: var(--energetic--yellow); }
+  50% { border-color: var(--lightblue); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cumulative-profile .profile-source-highlight > .profile-checkpoint { animation: none; border-color: var(--energetic--yellow); }
+}
 /* Chat-only hierarchy; existing sidebar width, hard shadows and mobile drawer remain. */
 .cumulative-profile .profile-chat-panel .profile-chat-privacy { font-size: .78rem; line-height: 1.45; margin-block: .3rem .6rem; }
 .cumulative-profile .profile-chat-panel .profile-chat-unavailable button,

@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useId, useMemo, useR
 import type { CSSProperties, ReactNode } from "react";
 import { questionContext } from "../services/profileAssistantContext";
 import type { ProfileAssistantContext, ProfileChatConnector, ProfileAnswerKind, ProfileFact } from "../services/profileAssistantContext";
-import { profileSourceCitations, profileSessionElementId } from "../services/profileChatSources";
+import { profileSourceCitations, revealProfileSession } from "../services/profileChatSources";
+import { profileChatConsent, setProfileChatConsent, subscribeProfileChatConsent, useProfileChatConsent } from "../services/profileChatConsent";
 import ProfileChatAnswer from "./ProfileChatAnswer";
 import { ProfileIcon } from "./ProfileVisuals";
 import { localProfileChatConnector, profileChatSessionAccess, profileChatBase, educationalProfileChat, mockProfileChat, productionProfileChat, profileChatRecordsWithheld, ProfileChatConnectionError, ProfileRecordContextError, ProfileChatRequestError, getProfileChatRecordContext, fact } from "../services/profileChat";
@@ -41,7 +42,12 @@ export default function ProfileAssistantLayout({ context, connector, children }:
   const [unavailable, setUnavailable] = useState<{ context: ProfileAssistantContext; reason: string } | null>(null);
   const [session, setSession] = useState<{ context: ProfileAssistantContext; value: ProfileChatSession } | null>(null);
   const [clock, setClock] = useState(Date.now);
-  const [providerConsent, setProviderConsent] = useState<typeof ownerSession | null>(null);
+  const consented = useProfileChatConsent(context.ownerUid);
+  const [consentError, setConsentError] = useState(false);
+  const content = useRef<HTMLDivElement>(null);
+  const pendingReveal = useRef<{ owner: typeof ownerSession; facts: ProfileFact[] } | null>(null);
+  const highlight = useRef<{ target: HTMLElement; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const [sourceNotice, setSourceNotice] = useState<string | null>(null);
   const [recordContext, setRecordContext] = useState<{ context: ProfileAssistantContext; data?: ProfileRecordContext; loading?: boolean; error?: string } | null>(null);
   const [recordReload, setRecordReload] = useState(0);
   const local = Boolean(profileChatBase());
@@ -60,7 +66,6 @@ export default function ProfileAssistantLayout({ context, connector, children }:
   const expired = expiresAt !== null && clock >= expiresAt;
   const recovering = failedSubmission.current?.context.ownerUid === context.ownerUid && failedSubmission.current?.text === question.trim();
   const activeConnector = connector ?? (local && (access === connectionContext || recovering && sessionState) ? localProfileChatConnector : undefined);
-  const consented = providerConsent === ownerSession;
   const available = Boolean(activeConnector && context.ownerUid) && (recovering || !expired && sessionState?.messageAllowance?.remaining !== 0 && (mock || sessionState?.sharedCredits?.remaining !== 0)) && (!liveRecords || consented), fresh = scope === ownerSession;
   useEffect(() => {
     const refresh = (event: Event) => {
@@ -114,7 +119,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
       : unavailableReason === "expired" || unavailableReason === "closed" ? "This chat session has ended."
         : unavailableReason === "limit" ? "Chat is unavailable for this session."
           : unavailableReason === "busy" ? "Please wait for your current reply."
-            : unavailableReason === "consent" ? "Allow relevant Profile details to be shared with OpenAI to send a message."
+            : unavailableReason === "consent" ? "Read the introduction and choose whether to use Learning Profile AI."
             : unavailableReason === "disconnected" ? "Chat can't connect right now. Please try again."
               : "AI chat is unavailable right now.";
   useEffect(() => {
@@ -128,6 +133,33 @@ export default function ProfileAssistantLayout({ context, connector, children }:
     setScope(ownerSession); setMessages([]); setQuestion(""); setCheckpoint(undefined); setBusy(false); setError(false);
     return () => { request.current?.abort(); request.current = null; };
   }, [ownerSession, connector]);
+  useEffect(() => subscribeProfileChatConsent(() => {
+    if (liveRecords && !profileChatConsent(context.ownerUid)) {
+      request.current?.abort(); request.current = null; setBusy(false);
+    }
+  }), [ownerSession, liveRecords]);
+  useEffect(() => {
+    setConsentError(false); setSourceNotice(null); pendingReveal.current = null;
+    return () => {
+      if (highlight.current) { clearTimeout(highlight.current.timer); highlight.current.target.classList.remove("profile-source-highlight"); highlight.current = null; }
+    };
+  }, [ownerSession]);
+  function reveal(checkpoint: string) {
+    if (highlight.current) { clearTimeout(highlight.current.timer); highlight.current.target.classList.remove("profile-source-highlight"); highlight.current = null; }
+    const target = content.current && revealProfileSession(content.current, checkpoint);
+    setSourceNotice(target ? null : "This source is not available in the loaded history.");
+    if (!target) return;
+    void target.offsetWidth; // Restart a pulse when a new reply cites the same record.
+    target.classList.add("profile-source-highlight");
+    const timer = setTimeout(() => { target.classList.remove("profile-source-highlight"); highlight.current = null; }, 2500);
+    highlight.current = { target, timer };
+  }
+  useEffect(() => {
+    const pending = pendingReveal.current; pendingReveal.current = null;
+    if (!pending || pending.owner !== ownerSession) return;
+    const primary = profileSourceCitations(pending.facts).find(c => c.sessionKey);
+    if (primary?.sessionKey) reveal(primary.sessionKey);
+  }, [messages]);
   useEffect(() => {
     setRestoredFor(null);
     if (!storageKey) return;
@@ -168,7 +200,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
   }, [open, mobile]);
   async function send() {
     const text = question.trim();
-    if (!text || text.length > 1200 || busy || request.current || !available || !activeConnector || !fresh || !recordsReady) return;
+    if (!text || text.length > 1200 || busy || request.current || !available || !activeConnector || !fresh || !recordsReady || liveRecords && !profileChatConsent(context.ownerUid)) return;
     const controller = new AbortController(), source = context;
     request.current = controller; setBusy(true); setError(false);
     const payload = recordsWithheld ? { ...source, scope: "records-withheld", facts: [], limitations: ["Learning records are not shared with chat."] } : questionContext(source, text, checkpoint);
@@ -183,7 +215,10 @@ export default function ProfileAssistantLayout({ context, connector, children }:
       if (controller.signal.aborted || current.current !== source || request.current !== controller) return;
       if (!answer || typeof answer.text !== "string" || !answer.text.trim() || answer.text.length > 5000 ||
         !Array.isArray(answer.factIds) || answer.factIds.some(id => !(answer.facts ?? payload.facts).some(f => f.id === id))) throw new Error("Unusable response");
-      setMessages([...conversation, { role: "assistant", text: answer.text, answerKind: answer.answerKind, simulated: mock, citations: answer.factIds.map(id => (answer.facts ?? payload.facts).find(f => f.id === id)!) }]);
+      const citations = answer.factIds.map(id => (answer.facts ?? payload.facts).find(f => f.id === id)!);
+      pendingReveal.current = { owner: ownerSession, facts: citations };
+      setSourceNotice(null);
+      setMessages([...conversation, { role: "assistant", text: answer.text, answerKind: answer.answerKind, simulated: mock, citations }]);
       failedSubmission.current = null;
       if (answer.messageAllowance) setSession(previous => previous?.context === connectionContext ? { context: connectionContext, value: { ...previous.value, messageAllowance: answer.messageAllowance } } : previous);
       if (answer.sharedCredits !== undefined) setSession(previous => previous?.context === connectionContext ? { context: connectionContext, value: { ...previous.value, sharedCredits: answer.sharedCredits } } : previous);
@@ -218,21 +253,25 @@ export default function ProfileAssistantLayout({ context, connector, children }:
             {mock && sessionState?.mode === "mock" && context.ownerUid && <small className="profile-chat-preview" aria-label="Preview — simulated replies">Preview</small>}
             <div ref={log} className="profile-chat-log" role="log" aria-label="Profile conversation" aria-live="polite">
               {sessionState?.sharedCredits ? <p role="status">{`AI credits remaining: ${sessionState.sharedCredits.remaining}`}</p> : context.ownerUid && <p role="status">AI credits: balance unavailable</p>}
-              <p className="profile-chat-privacy">Uses your own saved Learning Profile. Relevant details are shared with OpenAI only with your permission.</p>
-              {liveRecords && (sessionState?.available || recovering) && !consented && <button type="button" className="profile-chat-consent" onClick={() => setProviderConsent(ownerSession)}>Allow sharing with AI</button>}
-              {liveRecords && consented && <button type="button" className="profile-chat-consent" onClick={() => { request.current?.abort(); setProviderConsent(null); }}>Stop sharing with AI</button>}
+              {liveRecords && (sessionState?.available || recovering) && !consented && <section className="profile-chat-introduction" aria-label="Welcome to Learning Profile AI">
+                <strong>Your Edulience learning assistant</strong>
+                <p>Ask about your learning or study strategies. Your messages and relevant saved Learning Profile details will be processed by OpenAI to personalize replies.</p>
+                <p>Your choice is saved for this account in this browser. Withdraw anytime in Account → AI privacy.</p>
+                <button type="button" className="profile-chat-consent" onClick={() => setConsentError(!setProfileChatConsent(context.ownerUid!, true))}>Agree and continue</button>
+                {consentError && <p role="alert">Could not save consent. Please allow browser storage before continuing.</p>}
+              </section>}
               {useRecords && recordContext?.context === recordSource && recordContext.error && <div role="alert"><p>{recordContext.error}</p><button type="button" onClick={() => setRecordReload(v => v + 1)}>Retry loading results</button></div>}
-              {checking ? <p role="status">Connecting…</p> : !available && <div className="profile-chat-unavailable" role="status"><strong>Chat unavailable</strong><p>{unavailableText}</p>
+              {checking ? <p role="status">Connecting…</p> : !available && unavailableReason !== "consent" && <div className="profile-chat-unavailable" role="status"><strong>Chat unavailable</strong><p>{unavailableText}</p>
                 {local && context.ownerUid && unavailableReason && <button type="button" onClick={() => setCheckVersion(v => v + 1)}>{unavailableReason === "credits-read-only" ? "Check availability" : "Retry connection"}</button>}</div>}
               {(!context.ownerUid || unavailableReason === "authentication") && <a href={`${import.meta.env.BASE_URL}#/`}>Sign Up / Log In</a>}
 
               {available && fresh && messages.length === 0 && <p>Ask me about your learning progress, study strategies, or results.</p>}
               {fresh && messages.map((m, i) => <article className={`profile-chat-message ${m.role}`} key={i} aria-label={m.role === "user" ? "Your question" : (m.simulated ?? mock) ? "Preview response" : "AI response"}><strong>{m.role === "user" ? "You" : m.simulated && !mock ? "Assistant · Preview" : "Assistant"}</strong>{m.role === "assistant" ? <ProfileChatAnswer text={m.text} /> : <p>{m.text}</p>}
                 {m.answerKind && m.answerKind !== "profile-evidence" && <small className="profile-chat-answer-kind">{kindLabels[m.answerKind]}</small>}
-                {Boolean(m.citations?.length) && <div className="profile-chat-sources" role="note" aria-label="Sources"><p>Sources</p><ul>{profileSourceCitations(m.citations!).map(c => <li key={c.key}>{c.href ? <a href={c.href} onClick={() => {
-                  const target = new URLSearchParams(c.href!.split("?")[1] ?? "").get("session");
-                  if (target) { const entry = document.getElementById(profileSessionElementId(target)); entry?.querySelector("details")?.setAttribute("open", ""); entry?.scrollIntoView?.({ block: "nearest" }); }
+                {Boolean(m.citations?.length) && <div className="profile-chat-sources" role="note" aria-label="Sources"><p>Sources</p><ul>{profileSourceCitations(m.citations!).map(c => <li key={c.key}>{c.href ? <a href={c.href} onClick={event => {
+                  if (c.sessionKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); reveal(c.sessionKey); }
                 }}>{c.label}</a> : c.label}</li>)}</ul></div>}</article>)}
+              {sourceNotice && <p role="status">{sourceNotice}</p>}
               {fresh && busy && <p role="status">Thinking…</p>}
               {fresh && error && <div role="alert"><p>{errorText}</p><button type="button" onClick={() => setQuestion([...messages].reverse().find(m => m.role === "user")?.text ?? "")}>Retry last question</button></div>}
             </div>
@@ -249,7 +288,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
           </>}
         </>}
       </aside>
-      <div className="profile-content">{children}</div>
+      <div ref={content} className="profile-content">{children}</div>
     </div>
   </ChatContext.Provider>;
 }

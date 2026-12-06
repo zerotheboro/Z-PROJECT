@@ -6,6 +6,7 @@ import type { User } from "firebase/auth";
 import ProfileAssistantLayout from "./ProfileAssistantLayout";
 import type { ProfileAssistantContext, ProfileFact } from "../services/profileAssistantContext";
 import { loadAIRecommendationAccess } from "../services/aiRecommendationAccess";
+import { setProfileChatConsent } from "../services/profileChatConsent";
 const mocks = vi.hoisted(() => ({ auth: { currentUser: null as User | null }, fetch: vi.fn() }));
 vi.mock("../firebase", () => ({ auth: mocks.auth }));
 vi.mock("../services/localTrainingCompletionConfig", () => ({ localCompletionConfig: () => null }));
@@ -25,7 +26,7 @@ function setup({status=()=>access(),read=async()=>ok(summary()),send=async()=>ok
 async function open(){fireEvent.click(screen.getByRole("button",{name:"AI chat"}));await screen.findByText("AI credits remaining: 3");await waitFor(()=>expect(requests("/context")).toHaveLength(1));}
 async function ask(text="Explain opportunity cost"){fireEvent.change(screen.getByLabelText("Ask about your profile"),{target:{value:text}});await waitFor(()=>expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(false));fireEvent.click(screen.getByRole("button",{name:"Send"}));}
 beforeEach(()=>{
-  sessionStorage.clear();vi.stubEnv("DEV",true);vi.stubEnv("PROD",false);vi.stubEnv("VITE_PROFILE_CHAT","mock-local");vi.stubEnv("VITE_PROFILE_CHAT_API_BASE_URL","http://127.0.0.1:18086");
+  sessionStorage.clear();localStorage.clear();vi.stubEnv("DEV",true);vi.stubEnv("PROD",false);vi.stubEnv("VITE_PROFILE_CHAT","mock-local");vi.stubEnv("VITE_PROFILE_CHAT_API_BASE_URL","http://127.0.0.1:18086");
   mocks.auth.currentUser={uid:"owner-a",getIdToken:async()=>"token-a"} as User;mocks.fetch.mockReset();vi.stubGlobal("fetch",mocks.fetch);
 });
 afterEach(()=>{cleanup();vi.useRealTimers();vi.unstubAllEnvs();vi.unstubAllGlobals();});
@@ -40,9 +41,9 @@ it("retrieves locally before consent but requires external-sharing permission fo
   setup({status:()=>approved(),read:async()=>ok(summary([fact],{...live,recordsPolicy:"owner-consented-provider-context"})),send:async()=>ok(reply("There are 10 historical Task observations.",{...live,recordsPolicy:"owner-consented-provider-context",answerKind:"profile-evidence",facts:[fact],factIds:[fact.id]}))});
   render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();
   expect(requests("/context")[0][1].headers["X-Edulience-Profile-Context"]).toBe("own-records");expect(screen.queryByText("Preview")).toBeNull();expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
-  fireEvent.click(screen.getByRole("button",{name:"Allow sharing with AI"}));await ask("How many Task observations?");await screen.findByText("There are 10 historical Task observations.");
+  fireEvent.click(screen.getByRole("button",{name:"Agree and continue"}));await ask("How many Task observations?");await screen.findByText("There are 10 historical Task observations.");
   const post=mocks.fetch.mock.calls.find(([,init])=>init.method==="POST")!;expect(post[1].headers["X-Edulience-Profile-Context"]).toBe("owner-provider-records-1");expect(post[1].body).not.toMatch(/facts|ownerUid|loaded-history-observations/);
-  fireEvent.click(screen.getByRole("button",{name:"Stop sharing with AI"}));expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
+  act(()=>{setProfileChatConsent("owner-a",false);});expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
 });
 it("reads the same authenticated balance as Suggestion and refreshes on credit events while previews cost zero",async()=>{
   let remaining=3;setup({status:()=>access({sharedCredits:balance(remaining)}),send:async()=>ok(reply("Preview costs zero.",{sharedCredits:balance(remaining)}))});
@@ -52,7 +53,7 @@ it("reads the same authenticated balance as Suggestion and refreshes on credit e
 });
 it("updates the displayed shared balance after a usable genuine reply",async()=>{
   let remaining=3;setup({status:()=>approved({sharedCredits:balance(remaining)}),read:async()=>ok(summary([],{...live,recordsPolicy:"owner-consented-provider-context"})),send:async()=>{remaining--;return ok(reply("A genuine mocked-provider answer.",{...live,recordsPolicy:"owner-consented-provider-context",sharedCredits:balance(remaining)}));}});
-  render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();fireEvent.click(screen.getByRole("button",{name:"Allow sharing with AI"}));await ask();await screen.findByText("A genuine mocked-provider answer.");await screen.findByText("AI credits remaining: 2");
+  render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();fireEvent.click(screen.getByRole("button",{name:"Agree and continue"}));await ask();await screen.findByText("A genuine mocked-provider answer.");await screen.findByText("AI credits remaining: 2");
 });
 it("preserves the exact request on retry of a failed request without changing the displayed balance",async()=>{
   let attempts=0;setup({send:async()=>{if(++attempts===1)throw Error("Lost response");return ok(reply("Recovered reply."));}});render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();await ask();await screen.findByRole("alert");
@@ -66,8 +67,8 @@ it("restores a conversation after refresh and clears it on account switching",as
   await waitFor(()=>expect(requests("/context").some(([,init])=>init.headers.Authorization==="Bearer token-b")).toBe(true));expect(screen.queryByText("Offline preview reply.")).toBeNull();
 });
 it("requires fresh external sharing permission after switching accounts",async()=>{
-  setup({status:()=>approved(),read:async()=>ok(summary([],{...live,recordsPolicy:"owner-consented-provider-context"}))});const page=render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();fireEvent.click(screen.getByRole("button",{name:"Allow sharing with AI"}));
-  mocks.auth.currentUser={uid:"owner-b",getIdToken:async()=>"token-b"} as User;page.rerender(<ProfileAssistantLayout context={{...context,ownerUid:"owner-b"}}>Other</ProfileAssistantLayout>);await screen.findByRole("button",{name:"Allow sharing with AI"});expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
+  setup({status:()=>approved(),read:async()=>ok(summary([],{...live,recordsPolicy:"owner-consented-provider-context"}))});const page=render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();fireEvent.click(screen.getByRole("button",{name:"Agree and continue"}));
+  mocks.auth.currentUser={uid:"owner-b",getIdToken:async()=>"token-b"} as User;page.rerender(<ProfileAssistantLayout context={{...context,ownerUid:"owner-b"}}>Other</ProfileAssistantLayout>);await screen.findByRole("button",{name:"Agree and continue"});expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
 });
 it("rejects guests before making any access or context request",async()=>{
   mocks.auth.currentUser=null;render(<ProfileAssistantLayout context={{...context,ownerUid:null}}>Profile</ProfileAssistantLayout>);fireEvent.click(screen.getByRole("button",{name:"AI chat"}));expect(screen.getByRole("link",{name:"Sign Up / Log In"})).toBeTruthy();expect(mocks.fetch).not.toHaveBeenCalled();
@@ -102,9 +103,9 @@ it("answers the authorized observation count with sources but no unsolicited sna
 it("drops late context from a previous account",async()=>{
   let finish:(v:ReturnType<typeof ok>)=>void=()=>{};let reads=0;setup({read:async()=>++reads===1?new Promise(resolve=>{finish=resolve;}):ok(summary())});const page=render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();mocks.auth.currentUser={uid:"owner-b",getIdToken:async()=>"token-b"} as User;page.rerender(<ProfileAssistantLayout context={{...context,ownerUid:"owner-b"}}>Other</ProfileAssistantLayout>);await act(async()=>{finish(ok(summary([fact],{limitations:["PRIVATE_PREVIOUS_OWNER"]})));});expect(screen.queryByText("PRIVATE_PREVIOUS_OWNER")).toBeNull();
 });
-it("recovers a saved last-credit response after refresh with fresh external consent and the original request ID",async()=>{
+it("recovers a saved last-credit response after refresh with persisted consent and the original request ID",async()=>{
   let remaining=3,attempts=0;setup({status:()=>approved({available:remaining>0,sharedCredits:balance(remaining)}),read:async()=>ok(summary([],{...live,recordsPolicy:"owner-consented-provider-context"})),send:async()=>{if(++attempts===1){remaining=0;throw Error("Lost HTTP reply");}return ok(reply("Recovered durable last-credit reply.",{...live,recordsPolicy:"owner-consented-provider-context",sharedCredits:balance(0)}));}});
-  const first=render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();fireEvent.click(screen.getByRole("button",{name:"Allow sharing with AI"}));await ask();await screen.findByRole("alert");
+  const first=render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);await open();fireEvent.click(screen.getByRole("button",{name:"Agree and continue"}));await ask();await screen.findByRole("alert");
   const initial=mocks.fetch.mock.calls.find(([,init])=>init.method==="POST")![1];first.unmount();render(<ProfileAssistantLayout context={context}>Profile</ProfileAssistantLayout>);fireEvent.click(screen.getByRole("button",{name:"AI chat"}));await screen.findByText("AI credits remaining: 0");
-  fireEvent.click(screen.getByRole("button",{name:"Allow sharing with AI"}));await ask();await screen.findByText("Recovered durable last-credit reply.");const posts=mocks.fetch.mock.calls.filter(([,init])=>init.method==="POST");expect(posts[1][1].headers["X-Edulience-Chat-Request-Id"]).toBe(initial.headers["X-Edulience-Chat-Request-Id"]);expect(posts[1][1].body).toBe(initial.body);
+  expect(screen.queryByRole("button",{name:"Agree and continue"})).toBeNull();await ask();await screen.findByText("Recovered durable last-credit reply.");const posts=mocks.fetch.mock.calls.filter(([,init])=>init.method==="POST");expect(posts[1][1].headers["X-Edulience-Chat-Request-Id"]).toBe(initial.headers["X-Edulience-Chat-Request-Id"]);expect(posts[1][1].body).toBe(initial.body);
 });

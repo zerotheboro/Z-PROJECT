@@ -1,10 +1,17 @@
 import { expect, it, vi } from "vitest";
-import { createFirebaseProfileChatReader, createProfileChatService } from "../profileChat.js";
+import { createFirebaseProfileChatReader, createProfileChatService, educationalProfileInstructions } from "../profileChat.js";
 import { profileChatMethodContext, profileChatRecordLabels, profileSessionHref } from "../dist-backend/profileChatHistory.js";
 import { prepareLocalRecordContext } from "../scripts/profile-chat-records.mjs";
 const metadata = [{ methodId: "abbreviation", phase: "lab", context: { subject: "Economics 9708 AS", topic: "1.5 Production possibility curves",
   exerciseTopic: "ec9708-1_5-2026-v2-pilot-1-lab-abbreviation-mapped1", contentSetId: "ec9708-1_5-2026-v2-pilot-1-lab-pool", contentVersion: "2026-v2-pilot-1" } }];
 const when = "2026-11-02T12:00:00.000Z";
+it("requests concise structured answers without weakening evidence or numerical qualifications",()=>{
+  const instructions=educationalProfileInstructions({status:"available",qualifiedPillars:"not-authorized"});
+  expect(instructions).toContain("40–80 words");expect(instructions).toContain("not a rigid limit");
+  expect(instructions).toContain("selective **bold**");expect(instructions).toContain("never force a table");
+  expect(instructions).toContain("separate recorded observations from interpretation");expect(instructions).toContain("practical next step");
+  expect(instructions).toContain("never derive counts from a percentage");expect(instructions).toContain("not a controlled comparison");
+});
 const payload = (id, date, verificationCounts = false) => ({ schemaVersion: 1, mode: "manual", sessionId: id, completedAt: date, metadata,
   methodLab: { experiments: [{ method: "abbreviation", score: 1, correct: 4, total: 4, confidence: 4, ease: 3, willingnessToUse: 5 }] },
   methodMatch: { methods: [{ method: "abbreviation", verificationScore: 1, ...(verificationCounts ? { correct: 4, total: 4 } : {}), confidence: 2 }] }, reflection: { reflectionText: "PRIVATE_DO_NOT_SEND" } });

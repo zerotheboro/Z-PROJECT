@@ -15,7 +15,7 @@ export const profileSessionElementId = (checkpoint: string) => `profile-session-
 export function profileSessionHref(checkpoint: string) {
   return /^(manual|assessment):[^/\u0000-\u001f]{1,128}$/.test(checkpoint) ? `#/training/profile?session=${encodeURIComponent(checkpoint)}` : undefined;
 }
-export type ProfileSourceCitation = { key: string; label: string; href?: string };
+export type ProfileSourceCitation = { key: string; label: string; href?: string; sessionKey?: string };
 export function profileSourceCitations(facts: readonly ProfileFact[]): ProfileSourceCitation[] {
   const groups = new Map<string, { facts: ProfileFact[]; phases: Set<string> }>();
   for (const fact of facts) {
@@ -34,6 +34,26 @@ export function profileSourceCitations(facts: readonly ProfileFact[]): ProfileSo
     const label = p ? [profileSourceNames[p.kind], p.kind === "personal-rating" && p.recordKind ? profileSourceNames[p.recordKind] : null, p.snapshot ? "latest snapshot" : null, p.methodName, context, date, [...phases].join(" + ")].filter(Boolean).join(" · ")
       : [fact.source, fact.label, date].join(" · ");
     const href = fact.checkpoint ? profileSessionHref(fact.checkpoint) : fact.href === "#/training/profile" || fact.href === "#/library#AI-recommendation" ? fact.href : undefined;
-    return { key, label, ...(href ? { href } : {}) };
+    const recordKind = p?.kind === "personal-rating" ? p.recordKind : p?.kind;
+    const expected = recordKind === "individual-training" ? "manual" : recordKind === "test-me" ? "assessment" : null;
+    const sessionKey = expected && !p?.snapshot && p?.recordId && fact.checkpoint === `${expected}:${p.recordId}` && profileSessionHref(fact.checkpoint)
+      ? fact.checkpoint : undefined;
+    return { key, label, ...(href ? { href } : {}), ...(sessionKey ? { sessionKey } : {}) };
   });
+}
+
+/** Reveal only a real record already rendered within this owner's Profile.
+ * No URL from model prose, route change, refresh or extra data request. */
+export function revealProfileSession(root: HTMLElement, checkpoint: string): HTMLElement | null {
+  if (!profileSessionHref(checkpoint)) return null;
+  const target = [...root.querySelectorAll<HTMLElement>("[data-history-key]")]
+    .find(entry => entry.id === profileSessionElementId(checkpoint) && entry.dataset.historyKey === checkpoint);
+  if (!target) return null;
+  target.querySelector("details")?.setAttribute("open", "");
+  for (let ancestor = target.parentElement; ancestor && ancestor !== root; ancestor = ancestor.parentElement) {
+    if (ancestor.tagName === "DETAILS") ancestor.setAttribute("open", "");
+  }
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView?.({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
+  return target;
 }
