@@ -22,12 +22,13 @@ async function setup({db=new DB(),config=profileChatProductionConfig(settings),c
   const create=vi.fn(params=>({withResponse:async()=>{const input=JSON.parse(params.input),f=input.SERVER_PROFILE.facts[0];return{data:{model:"gpt-6-luna",output_text:JSON.stringify({answer:bad?"You scored 99%.":f?"Your saved Lab score is 65%.":"No saved scores are available. Opportunity cost is the next best alternative forgone.",factIds:f?[f.id]:[],supported:Boolean(f),answerKind:f?"profile-evidence":"missing-profile-evidence"})},response:{status:200}};}}));
   const reader=vi.fn(async(uid,id)=>{expect(id.uid).toBe(uid);expect(id.namespace).toBe(config?.projectId??project);return{facts:empty?[]:[fact(uid)],limitations:["Task results do not demonstrate mastery."],state:{status:empty?"empty":"available",qualifiedPillars:"not-authorized",acceptedEvidence:"not-enabled"}};});
   const client={baseURL:"https://api.openai.com/v1",maxRetries:0,responses:{inputTokens:{count},create}};
+  const logger={info:vi.fn(),warn:vi.fn(),error:vi.fn()};
   const app=createRecommendationApp({aiRecommendationQuotaManager:q,profileChatProductionConfig:config,profileChatProductionReader:reader,profileChatProductionContext:v=>v,profileChatPricing:pricing??{get:async()=>({inputMicrousdPerToken:.25,outputMicrousdPerToken:.5,pricingVerifiedUntil:clock.value+86400000})},openAIClient:client,now:()=>clock.value,
-    verifyFirebaseToken:async token=>{if(!["free","premium","second-free","anonymous","wrong-project"].includes(token))throw Error("Invalid token");return{uid:token,aud:token==="wrong-project"?"other-project":config?.projectId??project,firebase:{sign_in_provider:token==="anonymous"?"anonymous":"password"}};},logger:{info(){},warn(){},error(){}}});
+    verifyFirebaseToken:async token=>{if(!["free","premium","second-free","anonymous","wrong-project"].includes(token))throw Error("Invalid token");return{uid:token,aud:token==="wrong-project"?"other-project":config?.projectId??project,firebase:{sign_in_provider:token==="anonymous"?"anonymous":"password"}};},logger});
   const server=app.listen(0,"127.0.0.1");servers.push(server);await once(server,"listening");const base=`http://127.0.0.1:${server.address().port}`;
   async function request(tail="/api/profile-chat/access",{uid="free",body,consent=false,id=`chat-${new Date(clock.value).toISOString().slice(0,10)}-${randomUUID()}`}={}){const r=await fetch(base+tail,{method:body===undefined?"GET":"POST",headers:{...(uid?{Authorization:`Bearer ${uid}`}:{ }),"Content-Type":"application/json","X-Edulience-Chat-Request-Id":id,...(consent?{"X-Edulience-Profile-Sharing":"allow"}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});return{status:r.status,body:await r.json().catch(()=>null)};}
   const ask=(options={})=>request("/api/profile-chat",{body:{question:"Explain my latest Individual Training",messages:[]},consent:true,...options});
-  return{db,q,clock,count,create,reader,request,ask,config,client};
+  return{db,q,clock,count,create,reader,request,ask,config,client,logger};
 }
 it("initializes centrally bounded spending without Chat-specific environment variables",async()=>{
   expect(profileChatProductionConfig({}).policy).toEqual(PROFILE_CHAT_PROVIDER_LIMITS);expect(Object.isFrozen(PROFILE_CHAT_PROVIDER_LIMITS)).toBe(true);
@@ -48,6 +49,11 @@ it("uses normal Free/Premium eligibility and the existing shared allowances with
 it("retrieves only the authenticated owner's context automatically, while requiring separate external-sharing consent for inference",async()=>{
   const s=await setup();const context=await s.request("/api/profile-chat/context",{uid:"second-free"});expect(context.status).toBe(200);expect(context.body.facts[0].id).toBe("lab-second-free");expect(s.count).not.toHaveBeenCalled();
   expect((await s.ask({consent:false})).status).toBe(403);expect((await s.request("/api/profile-chat/context?uid=premium")).status).toBe(400);expect(s.create).not.toHaveBeenCalled();expect((await s.q.getAccess({uid:"free"})).used).toBe(0);
+});
+it.each([["ERR_MODULE_NOT_FOUND","chat_context_reader_unavailable"],["profile_record_permission_denied","profile_record_permission_denied"],["profile_record_read_failed","profile_record_read_failed"],["untrusted-code","profile_context_unavailable"]])("identifies context failure %s without leaking upstream records or authentication",async(input,code)=>{
+  const s=await setup();s.reader.mockRejectedValue(Object.assign(new Error("PRIVATE_RECORD_AND_TOKEN"),{code:input}));
+  const result=await s.request("/api/profile-chat/context");expect(result.status).toBe(503);expect(result.body.code).toBe(code);expect(JSON.stringify(result.body)).not.toContain("PRIVATE_RECORD_AND_TOKEN");
+  expect(s.logger.warn).toHaveBeenCalledWith({event:"profile_chat_context_failed",code});expect(JSON.stringify(s.logger.warn.mock.calls)).not.toContain("PRIVATE_RECORD_AND_TOKEN");expect(s.create).not.toHaveBeenCalled();expect(s.count).not.toHaveBeenCalled();
 });
 it("charges one usable response and replays it across process/reader restart, preserving sources and provider attempts",async()=>{
   const s=await setup(),id=`chat-2026-12-05-${randomUUID()}`;const result=await s.ask({id});expect(result.status).toBe(200);expect(result.body).toMatchObject({sharedCredits:{used:1,remaining:2},facts:[{id:"lab-free",provenance:{methodName:"Active Recall"}}]});

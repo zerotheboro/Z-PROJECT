@@ -916,7 +916,7 @@ export function createRecommendationApp({
   if(productionChatConfig){
     let readers;
     const loadReaders=()=>readers??=import("./scripts/profile-chat-records.mjs").then(module=>({read:module.createOwnProfileRecordReader({normalProjectId:productionChatConfig.projectId,allowDemo:false,allowMissingOwnerDocument:true}),select:module.prepareLocalRecordContext}));
-    mountProductionProfileChat(app,{config:productionChatConfig,quota:aiRecommendationQuota,client,now,pricing:profileChatPricing,
+    mountProductionProfileChat(app,{config:productionChatConfig,quota:aiRecommendationQuota,client,now,pricing:profileChatPricing,logger,
       readProfile:profileChatProductionReader??(async(...args)=>(await loadReaders()).read(...args)),
       selectContext:profileChatProductionContext??(async(...args)=>{const context=(await loadReaders()).select(...args);return{...context,state:{...context.state,recordsShared:true}};}),
       rateLimit:createTrainingRateLimitMiddleware({limit:30,windowMs:RECOMMEND_RATE_WINDOW_MS,now})});
@@ -1483,6 +1483,11 @@ const entryFile = process.argv[1] ? path.resolve(process.argv[1]) : null;
 
 if (entryFile === currentFile) {
   const PORT = process.env.PORT || 3001;
+
+  // Native Chat imports these ignored generated adapters lazily. The former
+  // local launcher built them first; a source-only Render start must do so too.
+  // Build the existing read-only projections before accepting any requests.
+  await import("./scripts/build-profile-chat-history.mjs");
 
   try {
     const { credentialSource, projectId } = initializeFirebaseAdmin();

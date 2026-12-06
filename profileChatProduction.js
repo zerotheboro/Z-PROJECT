@@ -19,7 +19,7 @@ function loadedHistory(req) {
   if(!scope||Object.keys(scope).sort().join(",")!=="assessmentIds,manualIds"||![scope.manualIds,scope.assessmentIds].every(ids=>Array.isArray(ids)&&new Set(ids).size===ids.length&&ids.every(id=>typeof id==="string"&&id.length>0&&id.length<=128&&!/[\/\u0000-\u001f]/.test(id)&&![".",".."].includes(id)))||scope.manualIds.length+scope.assessmentIds.length>100)throw Error("Invalid loaded history");
   return scope;
 }
-export function mountProductionProfileChat(app,{config,quota,client,readProfile,selectContext,now=Date.now,pricing=createVerifiedAIPricing({now}),rateLimit=(_q,_r,next)=>next()}) {
+export function mountProductionProfileChat(app,{config,quota,client,readProfile,selectContext,now=Date.now,pricing=createVerifiedAIPricing({now}),rateLimit=(_q,_r,next)=>next(),logger=console}) {
   const scope=new AsyncLocalStorage();
   const providerReady=()=>config.realmSafe&&client.baseURL==="https://api.openai.com/v1"&&client.maxRetries===0&&typeof client.responses?.inputTokens?.count==="function";
   const policy=async uid=>{
@@ -66,6 +66,16 @@ export function mountProductionProfileChat(app,{config,quota,client,readProfile,
       // unavailable. The guarded client fails closed before any new dispatch.
       const result=await scope.run(identity,()=>service.answer(auth.uid,req.body,identity));
       return res.status(result.status).json({...result.body,...meta});
-    }catch{return res.status(503).json({code:"chat_context_or_credits_unavailable",error:"Your chat information could not be loaded safely. Please try again."});}
+    }catch(error){
+      if(req.method==="GET"&&req.path==="/context"){
+        const code=["ERR_MODULE_NOT_FOUND","MODULE_NOT_FOUND"].includes(error?.code)?"chat_context_reader_unavailable"
+          :["profile_record_permission_denied","profile_record_read_failed"].includes(error?.code)?error.code:"profile_context_unavailable";
+        // Never log the upstream error object: it may contain a URL, record,
+        // request headers or token. These are fixed, non-personal diagnostics.
+        logger.warn?.({event:"profile_chat_context_failed",code});
+        return res.status(503).json({code,error:"Your saved Learning Profile could not be read safely. No zero count was inferred."});
+      }
+      return res.status(503).json({code:"chat_context_or_credits_unavailable",error:"Your chat information could not be loaded safely. Please try again."});
+    }
   });
 }
