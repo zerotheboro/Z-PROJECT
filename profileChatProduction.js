@@ -30,16 +30,23 @@ export function mountProductionProfileChat(app,{config,quota,client,readProfile,
     return {...budget,...quote};
   };
   const guardedClient={responses:{create(params,options){return{async withResponse(){
+    let providerStage="provider-authorization";
+    try{
     const identity=scope.getStore();
     if(!identity||!providerReady()||!identity.providerConsent||params.model!==config.model||options.maxRetries!==0||options.timeout!==15000||Buffer.byteLength(params.input)>28000)throw Error("Provider not authorized");
+    providerStage="provider-readiness";
     const spending=await policy(identity.uid);if(!spending)throw Error("Verified pricing unavailable");
     const wire=profileChatWireRequest(params);
+    providerStage="provider-budget";
     await quota.reserveProfileChatProviderSpend(identity,spending);
+    providerStage="provider-preflight";
     const count=await client.responses.inputTokens.count(profileChatTokenCountRequest(wire),{timeout:15000,maxRetries:0});
     if(count?.object!=="response.input_tokens"||!Number.isSafeInteger(count.input_tokens)||count.input_tokens<1||count.input_tokens>4096||Math.ceil(count.input_tokens*spending.inputMicrousdPerToken+800*spending.outputMicrousdPerToken)>spending.reservationMicrousd||!providerReady()||spending.pricingVerifiedUntil<=now()||new Date(now()).toISOString().slice(0,10)!==identity.requestId.slice(5,15))throw Error("Provider spending boundary failed");
-    return client.responses.create(wire,{timeout:15000,maxRetries:0}).withResponse();
+    providerStage="provider-inference";
+    return await client.responses.create(wire,{timeout:15000,maxRetries:0}).withResponse();
+    }catch(cause){throw Object.assign(new Error("Profile Chat provider attempt failed",{cause}),{profileChatFailureStage:providerStage});}
   }}}}};
-  const service=createProfileChatService({client:guardedClient,model:config.model,enabled:true,conversationMode:"educational",readProfile,selectProfileContext:selectContext,messageQuota:createSharedProfileChatQuota({manager:quota,namespace:config.projectId}),now});
+  const service=createProfileChatService({client:guardedClient,model:config.model,enabled:true,conversationMode:"educational",readProfile,selectProfileContext:selectContext,messageQuota:createSharedProfileChatQuota({manager:quota,namespace:config.projectId}),now,logger});
   const metadata=()=>({protocol:PROFILE_CHAT_PRODUCTION_PROTOCOL,transportMode:"live",paidInference:"budget-controlled",recordsPolicy:"authenticated-profile-context",scope:"legacy-profile-only",acceptedEvidence:"not-enabled",conversationMode:"educational"});
   app.use("/api/profile-chat",rateLimit,async(req,res,next)=>{
     if(!["/","/access","/context"].includes(req.path)||!["GET","POST"].includes(req.method))return next();

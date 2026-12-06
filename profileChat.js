@@ -1,6 +1,7 @@
 import { TRAINING_METHOD_IDS } from "./trainingMethodIds.js";
 import { profileChatQuery, selectProfileChatFacts } from "./scripts/profile-chat-selection.mjs";
 import { unsupportedProfileCounts } from "./scripts/profile-chat-counts.mjs";
+import { profileChatProviderDiagnostic } from "./scripts/profile-chat-provider-diagnostics.mjs";
 
 const methods = new Set(TRAINING_METHOD_IDS);
 const object = v => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -161,7 +162,7 @@ export function createFirebaseProfileChatReader({ getFirestore, recordLimit = 5,
   };
 }
 
-export function createProfileChatService({ client, readProfile, model, enabled = false, now = Date.now, conversationMode = "profile-only", messageQuota, selectProfileContext = context => context }) {
+export function createProfileChatService({ client, readProfile, model, enabled = false, now = Date.now, conversationMode = "profile-only", messageQuota, selectProfileContext = context => context, logger = console }) {
   if (!["profile-only", "educational"].includes(conversationMode)) throw new Error("Unknown profile chat mode");
   const educational = conversationMode === "educational";
   const usage = new Map(); let day = "", globalUsed = 0;
@@ -182,9 +183,11 @@ export function createProfileChatService({ client, readProfile, model, enabled =
     // Attempt rate protection is separate from product credits. Unusable replies
     // release shared credit reservations; provider spending guards still apply.
     bucket.daily++; bucket.times.push(time); usage.set(uid, bucket); globalUsed++;
+    let failureStage="context-read",completedProviderStatus=null,completedProviderRequestId=null;
     try {
       const request = { question: body.question, messages: body.messages, checkpoint: body.checkpoint };
       const fullContext = identity.token ? await readProfile(uid, identity, request) : await readProfile(uid);
+      failureStage="context-select";
       const context = await selectProfileContext(fullContext, body.question, request);
       // A server-prepared question-scoped projection is final. Re-filtering it
       // by generic words such as "latest" previously discarded valid sessions.
@@ -193,24 +196,44 @@ export function createProfileChatService({ client, readProfile, model, enabled =
       const input = JSON.stringify(educational ? { SERVER_PROFILE: { facts, limitations: context.limitations, state: context.state },
         UNVERIFIED_CONVERSATION: body.messages, question: body.question }
         : { SERVER_PROFILE: { facts, limitations: context.limitations }, userQuestions: body.messages.map(m => m.text), question: body.question });
+      failureStage="context-size";
       if (Buffer.byteLength(input) > (educational ? 28_000 : 14_000)) throw new Error("Context too large");
+      failureStage="provider";
       const result = await client.responses.create({ model, instructions: educational ? educationalProfileInstructions(context.state) : PROFILE_CHAT_INSTRUCTIONS, input, store: false, max_output_tokens: PROFILE_CHAT_LIMITS.outputTokens,
         text: { format: { type: "json_schema", name: "edulience_profile_chat", schema: educational ? educationalSchema : schema, strict: true } } }, { timeout: 15_000, maxRetries: 0 }).withResponse();
+      completedProviderStatus=Number.isInteger(result.response?.status)?result.response.status:null;
+      completedProviderRequestId=result.request_id??result.data?._request_id??result.response?.headers?.get?.("x-request-id");
+      failureStage="response-parse";
       const response = result.data, output = JSON.parse(response.output_text);
+      failureStage="response-schema";
       if (response.model !== model || !object(output) || typeof output.answer !== "string" || !output.answer.trim() || output.answer.length > 3000 || typeof output.supported !== "boolean" ||
         !Array.isArray(output.factIds) || output.factIds.length > 12 || output.factIds.some(id => !facts.some(f => f.id === id))) throw new Error("Invalid response");
       const cited = facts.filter(f => output.factIds.includes(f.id));
+      failureStage="response-provenance";
       if (educational && (!EDUCATIONAL_ANSWER_KINDS.includes(output.answerKind) ||
         output.answerKind === "profile-evidence" && (!cited.length || context.state.status === "empty") ||
         output.answerKind !== "profile-evidence" && output.factIds.length || context.state.status !== "available" && assertsSavedHistory(output.answer)))
         throw new Error("Unsupported profile provenance claim");
       const numbers = new Set(["0", "1", "100", ...cited.flatMap(f => [f.value, f.correct, f.total].filter(v => typeof v === "number").map(String)), ...cited.flatMap(f => f.date?.match(/\d+/g) ?? []), ...cited.flatMap(f => f.value === null || f.unit !== "ratio" ? [] : [String(Math.round(f.value * 100))])]);
       if (cited.some(f => f.unit === "rating")) numbers.add("5");
+      failureStage="response-numbers";
       if ((!educational || output.answerKind === "profile-evidence") && numericalClaims(output.answer, cited).some(n => !numbers.has(n))) throw new Error("Unsupported numerical claim");
+      failureStage="response-counts";
       if ((!educational || output.answerKind === "profile-evidence") && unsupportedProfileCounts(output.answer, cited)) throw new Error("Unsupported phase-specific question count");
       return { status: 200, body: { text: output.answer, factIds: output.factIds, facts: cited, scope: "legacy-profile-only", supported: output.supported,
         ...(educational ? { answerKind: output.answerKind, profileState: context.state } : {}) } };
-    } catch { return { status: 503, body: { error: "A grounded profile answer could not be confirmed. No records were changed.", code: "chat_unavailable" } }; }
+    } catch(error) {
+      if(["provider-authorization","provider-readiness","provider-budget","provider-preflight","provider-inference"].includes(error?.profileChatFailureStage))failureStage=error.profileChatFailureStage;
+      const diagnostic=profileChatProviderDiagnostic(error?.cause??error),providerFailure=failureStage.startsWith("provider");
+      // Log no message, prompt, record, token, headers or provider output. Only
+      // recognized field paths/codes and a provider-generated request ID survive.
+      const safeCode=["invalid_parameter","invalid_request_error","invalid_value","unsupported_parameter","invalid_json_schema","context_length_exceeded","rate_limit_exceeded","insufficient_quota","invalid_api_key","model_not_found","billing_hard_limit_reached","account_deactivated","server_error","internal_server_error","content_policy_violation"].includes(diagnostic.code)?diagnostic.code:null;
+      const safeParam=typeof diagnostic.param==="string"&&/^(model|instructions|input|text|max_output_tokens|reasoning|service_tier|prompt_cache_options|prompt_cache_retention|tools|tool_choice|parallel_tool_calls|store|stream|background|truncation)(?:[.\[][A-Za-z0-9_.\[\]-]+)?$/.test(diagnostic.param)?diagnostic.param:null;
+      const rawId=providerFailure?diagnostic.requestId:completedProviderRequestId;
+      const requestId=typeof rawId==="string"&&/^req_[A-Za-z0-9_-]{1,160}$/.test(rawId)?rawId:null;
+      try{logger.warn?.({event:"profile_chat_attempt_failed",failureStage,providerStatus:providerFailure?diagnostic.status:completedProviderStatus,providerCode:providerFailure?safeCode:null,providerParam:providerFailure?safeParam:null,providerRequestId:requestId});}catch{/* Diagnostics must not change the result or receipt lifecycle. */}
+      return { status: 503, body: { error: "A grounded profile answer could not be confirmed. No records were changed.", code: "chat_unavailable" } };
+    }
   }
   const answer = (uid, body, identity = {}) => !messageQuota || !enabled ? generateAnswer(uid, body, identity)
     : messageQuota.run({ namespace: identity.namespace, uid, requestId: identity.requestId, request: body, ...(typeof identity.token === "string" ? { token: identity.token } : {}), ...(identity.loadedHistory ? { loadedHistory: identity.loadedHistory } : {}) }, () => generateAnswer(uid, body, identity));

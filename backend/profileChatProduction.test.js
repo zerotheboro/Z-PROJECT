@@ -19,7 +19,7 @@ async function setup({db=new DB(),config=profileChatProductionConfig(settings),c
   const q=createFirebaseAIRecommendationQuotaManager({getFirestore:()=>db,now:()=>clock.value});
   db.documents.set("users/premium/entitlements/current",{plan:"premium",status:"active"});
   const count=vi.fn(async()=>({object:"response.input_tokens",input_tokens:700}));
-  const create=vi.fn(params=>({withResponse:async()=>{const input=JSON.parse(params.input),f=input.SERVER_PROFILE.facts[0];return{data:{model:"gpt-6-luna",output_text:JSON.stringify({answer:bad?"You scored 99%.":f?"Your saved Lab score is 65%.":"No saved scores are available. Opportunity cost is the next best alternative forgone.",factIds:f?[f.id]:[],supported:Boolean(f),answerKind:f?"profile-evidence":"missing-profile-evidence"})},response:{status:200}};}}));
+  const create=vi.fn(params=>({withResponse:async()=>{const input=JSON.parse(params.input),f=input.SERVER_PROFILE.facts[0];return{data:{model:"gpt-6-luna",output_text:JSON.stringify({answer:bad?"You scored 99%.":f?"Your saved Lab score is 65%.":"No saved scores are available. Opportunity cost is the next best alternative forgone.",factIds:f?[f.id]:[],supported:Boolean(f),answerKind:f?"profile-evidence":"missing-profile-evidence"})},response:{status:200},request_id:"req_offline_validation"};}}));
   const reader=vi.fn(async(uid,id)=>{expect(id.uid).toBe(uid);expect(id.namespace).toBe(config?.projectId??project);return{facts:empty?[]:[fact(uid)],limitations:["Task results do not demonstrate mastery."],state:{status:empty?"empty":"available",qualifiedPillars:"not-authorized",acceptedEvidence:"not-enabled"}};});
   const client={baseURL:"https://api.openai.com/v1",maxRetries:0,responses:{inputTokens:{count},create}};
   const logger={info:vi.fn(),warn:vi.fn(),error:vi.fn()};
@@ -61,8 +61,33 @@ it("charges one usable response and replays it across process/reader restart, pr
   const restarted=await setup({db:s.db,clock:s.clock});expect((await restarted.ask({id})).body.replayed).toBe(true);expect(restarted.create).not.toHaveBeenCalled();expect((await restarted.request("/api/recommend/access")).body.remaining).toBe(2);
 });
 it("keeps unusable numerical claims free while retaining durable provider reservation spend",async()=>{
-  const s=await setup({bad:true}),id=`chat-2026-12-05-${randomUUID()}`;expect((await s.ask({id})).status).toBe(503);expect((await s.q.getAccess({uid:"free"}))).toMatchObject({used:0,reserved:0});
-  expect((await s.ask({id})).status).toBe(503);expect(s.create).toHaveBeenCalledOnce();const owner=[...s.db.documents.values()].find(v=>v.profileChatProviderSpend);expect(owner.profileChatProviderSpend).toEqual({attempts:1,reservedMicrousd:5000});
+  const s=await setup({bad:true}),id=`chat-2026-12-05-${randomUUID()}`,first=await s.ask({id});expect(first.status).toBe(503);expect(first.body.code).toBe("chat_unavailable");expect((await s.q.getAccess({uid:"free"}))).toMatchObject({used:0,reserved:0});
+  const replay=await s.ask({id});expect(replay.status).toBe(503);expect(replay.body).toMatchObject({code:"chat_unavailable",replayed:true});expect(s.create).toHaveBeenCalledOnce();const owner=[...s.db.documents.values()].find(v=>v.profileChatProviderSpend);expect(owner.profileChatProviderSpend).toEqual({attempts:1,reservedMicrousd:5000});
+  expect(Object.values(owner.reservations).find(r=>r.feature==="profile-chat")).toMatchObject({state:"failed",response:{body:{code:"chat_unavailable"}}});expect(first.body).not.toHaveProperty("failureStage");expect(replay.body).not.toHaveProperty("failureStage");
+  expect(s.logger.warn).toHaveBeenCalledWith({event:"profile_chat_attempt_failed",failureStage:"response-numbers",providerStatus:200,providerCode:null,providerParam:null,providerRequestId:"req_offline_validation"});
+});
+it("logs the original provider rejection stage and sanitized SDK metadata without changing terminal receipts",async()=>{
+  const s=await setup(),id=`chat-2026-12-05-${randomUUID()}`;
+  s.create.mockImplementation(()=>({withResponse:async()=>{throw Object.assign(new Error("PRIVATE_QUESTION_PRIVATE_RECORD_Bearer_SECRET"),{status:400,code:"invalid_parameter",param:"text.format",requestID:"req_offline_rejection"});}}));
+  const first=await s.ask({id});expect(first).toMatchObject({status:503,body:{code:"chat_unavailable"}});expect(first.body).not.toHaveProperty("failureStage");
+  expect(s.logger.warn).toHaveBeenCalledWith({event:"profile_chat_attempt_failed",failureStage:"provider-inference",providerStatus:400,providerCode:"invalid_parameter",providerParam:"text.format",providerRequestId:"req_offline_rejection"});
+  expect(JSON.stringify(s.logger.warn.mock.calls)).not.toMatch(/PRIVATE|SECRET|Bearer/);expect(JSON.stringify(first.body)).not.toMatch(/PRIVATE|SECRET|req_offline/);
+  expect((await s.ask({id})).body.replayed).toBe(true);expect(s.count).toHaveBeenCalledOnce();expect(s.create).toHaveBeenCalledOnce();expect((await s.q.getAccess({uid:"free"}))).toMatchObject({used:0,reserved:0});
+});
+it("distinguishes preflight rejection from inference and does not reinterpret legacy terminal receipts",async()=>{
+  const s=await setup(),id=`chat-2026-12-05-${randomUUID()}`;s.count.mockResolvedValue({object:"response.input_tokens",input_tokens:4097});
+  expect((await s.ask({id}))).toMatchObject({status:503,body:{code:"chat_unavailable"}});expect(s.logger.warn).toHaveBeenCalledWith(expect.objectContaining({failureStage:"provider-preflight"}));expect(s.create).not.toHaveBeenCalled();
+  const stored=[...s.db.documents.values()].find(v=>Object.values(v.reservations??{}).some(r=>r.state==="failed")),receipt=Object.values(stored.reservations).find(r=>r.state==="failed");
+  const before=JSON.stringify(receipt);
+  const replay=await s.ask({id});expect(replay.body.replayed).toBe(true);expect(replay.body).not.toHaveProperty("failureStage");expect(JSON.stringify(receipt)).toBe(before);expect(s.count).toHaveBeenCalledOnce();expect(s.create).not.toHaveBeenCalled();
+});
+it("does not let diagnostic failures change receipts, quotas or retries",async()=>{
+  const s=await setup({bad:true}),id=`chat-2026-12-05-${randomUUID()}`;s.logger.warn.mockImplementation(()=>{throw Error("Diagnostic sink unavailable");});
+  expect((await s.ask({id})).status).toBe(503);expect((await s.ask({id})).body.replayed).toBe(true);expect(s.create).toHaveBeenCalledOnce();expect((await s.q.getAccess({uid:"free"}))).toMatchObject({used:0,reserved:0});
+});
+it("does not log arbitrary SDK fields that could contain private text",async()=>{
+  const s=await setup();s.create.mockImplementation(()=>({withResponse:async()=>{throw Object.assign(new Error("PRIVATE_PROMPT sk-secret"),{status:400,code:"private_student_record",param:"private_student_record",requestID:"Bearer SECRET"});}}));
+  await s.ask();expect(s.logger.warn).toHaveBeenCalledWith({event:"profile_chat_attempt_failed",failureStage:"provider-inference",providerStatus:400,providerCode:null,providerParam:null,providerRequestId:null});expect(JSON.stringify(s.logger.warn.mock.calls)).not.toMatch(/PRIVATE_PROMPT|sk-secret|SECRET|private_student_record/);
 });
 it("enforces a cross-user global provider reservation cap atomically without consuming failed product credits",async()=>{
   const config={...profileChatProductionConfig(settings),policy:{...PROFILE_CHAT_PROVIDER_LIMITS,globalDailyMicrousd:5000}},s=await setup({config});const results=await Promise.all([s.ask({uid:"free"}),s.ask({uid:"second-free"})]);
