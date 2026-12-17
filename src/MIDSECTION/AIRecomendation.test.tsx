@@ -276,12 +276,14 @@ it("preserves Recommendation retry identity across refresh/day reset while separ
   expect(receipt(owner,body+" ","2026-12-05",true)).not.toBe(id);
 });
 
-it("reveals only fresh AI deliveries in Edulience Suggestion, preserves Apply Methods, and never replays on refresh", async () => {
-  vi.stubEnv("DEV", true); vi.stubEnv("PROD", false); vi.stubEnv("VITE_AI_SUGGESTION_GIFT", "local-only");
+it.each(["standard", "deep"])("reveals only fresh %s AI deliveries, preserves Apply Methods, and never replays on refresh", async mode => {
+  vi.stubEnv("PROD", true); vi.stubEnv("VITE_AI_SUGGESTION_GIFT", "");
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
-  vi.mocked(fetch).mockImplementation(async (_url, init) => init?.method === "POST" ? new Response(JSON.stringify(recommendation), { status: 200, headers: { "Content-Type": "application/json" } }) : quotaResponse("free", 3));
-  render(<AIRecommendation />); await emitAuth(user("gift-account-a")); await completeForm();
+  vi.mocked(fetch).mockImplementation(async (_url, init) => init?.method === "POST" ? new Response(JSON.stringify(recommendation), { status: 200, headers: { "Content-Type": "application/json" } }) : quotaResponse("premium", 10));
+  render(<AIRecommendation />); await emitAuth(user("gift-account-a")); await reachFinalQuestion();
+  if(mode==="deep") fireEvent.click(await screen.findByRole("radio",{name:/Deep Recommendation/}));
+  fireEvent.click(screen.getByRole("button",{name:mode==="deep"?"Get my Deep Recommendation":"Get my Recommendation"}));
   const gift = await screen.findByRole("button", { name: "Open your study suggestion" });
   expect(screen.queryByRole("article")).toBeNull();
   fireEvent.click(gift);
@@ -290,7 +292,8 @@ it("reveals only fresh AI deliveries in Edulience Suggestion, preserves Apply Me
   const receipt = JSON.parse(localStorage.getItem("edulience.aiSuggestionGift.v1.user:gift-account-a")!);
   expect(receipt.state).toBe("revealed");
   fireEvent.click(screen.getByRole("button", { name: "Start Again" }));
-  await completeForm(); await screen.findByRole("button", { name: "Open your study suggestion" });
+  await reachFinalQuestion();fireEvent.change(screen.getByPlaceholderText("I mainly study from textbooks and videos..."),{target:{value:"New learning context"}});
+  fireEvent.click(screen.getByRole("button",{name:"Get my Recommendation"})); await screen.findByRole("button", { name: "Open your study suggestion" });
   const second = JSON.parse(localStorage.getItem("edulience.aiSuggestionGift.v1.user:gift-account-a")!);
   expect(second.id).not.toBe(receipt.id);
   fireEvent.click(screen.getByRole("button", { name: "Show suggestion now" }));
@@ -302,6 +305,21 @@ it("reveals only fresh AI deliveries in Edulience Suggestion, preserves Apply Me
   expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(2);
 });
 
+it.each(["standard", "deep"])("does not wrap a cached %s response in a new gift",async mode=>{
+  vi.mocked(fetch).mockImplementation(async(_url,init)=>init?.method==="POST"?successfulResponse({...recommendation,replayed:true})as unknown as Response:quotaResponse("premium",10));
+  render(<AIRecommendation/>);await emitAuth(user("cached-gift-owner"));await reachFinalQuestion();
+  if(mode==="deep")fireEvent.click(await screen.findByRole("radio",{name:/Deep Recommendation/}));
+  fireEvent.click(screen.getByRole("button",{name:mode==="deep"?"Get my Deep Recommendation":"Get my Recommendation"}));
+  await screen.findByText(recommendation.user_problem);expect(screen.queryByRole("button",{name:"Open your study suggestion"})).toBeNull();
+  expect(screen.getAllByRole("article")).toHaveLength(recommendation.recommended_methods.length);
+  expect(vi.mocked(fetch).mock.calls.filter(([,init])=>init?.method==="POST")).toHaveLength(1);
+});
+it("never creates a gift for an unusable successful HTTP response",async()=>{
+  vi.mocked(fetch).mockImplementation(async(_url,init)=>init?.method==="POST"?successfulResponse({recommended_methods:[]})as unknown as Response:quotaResponse("premium",10));
+  render(<AIRecommendation/>);await emitAuth(user("invalid-gift-owner"));await completeForm();
+  await screen.findByText("Could not get an AI recommendation.");expect(screen.queryByRole("button",{name:"Open your study suggestion"})).toBeNull();
+  expect(localStorage.getItem("edulience.aiSuggestionGift.v1.user:invalid-gift-owner")).toBeNull();
+});
 describe("AIRecommendation persistence", () => {
   it.each(["standard", "deep"])("renders fresh %s HOW guides through API validation and preserves the saved schema", async mode => {
     vi.stubEnv("VITE_API_BASE_URL", "http://127.0.0.1:3001/");
@@ -314,6 +332,7 @@ describe("AIRecommendation persistence", () => {
     if (mode === "deep") fireEvent.click(await screen.findByRole("radio", { name: /Deep Recommendation/ }));
     fireEvent.click(screen.getByRole("button", { name: mode === "deep" ? "Get my Deep Recommendation" : "Get my Recommendation" }));
     await screen.findByText(recommendation.user_problem);
+    fireEvent.click(await screen.findByRole("button", { name: "Show suggestion now" }));
     const cards = screen.getAllByRole("article"); expect(cards).toHaveLength(3);
     cards.forEach((card, index) => expect(within(card).getAllByRole("listitem").map(item => item.textContent)).toEqual(getReviewedHowTo(selected.recommended_methods[index].name)));
     expect(screen.queryByText("Untrusted API steps")).toBeNull();

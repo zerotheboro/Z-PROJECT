@@ -128,7 +128,7 @@ function TrainingAccessCard({
         </div>
       )}
 
-      {planSource === "paddle" ? (
+      {import.meta.env.VITE_ANDROID_BUILD === "1" ? null : planSource === "paddle" ? (
         <div className="training-upgrade-cta">
           <button
             type="button"

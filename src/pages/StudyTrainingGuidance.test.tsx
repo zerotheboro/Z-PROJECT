@@ -170,7 +170,7 @@ it("keeps saved session identity, topic, methods and content unchanged when usin
   render(<App entry="/training?studyTopic=1.5" />); await screen.findByRole("button", { name: "Use this topic" });
   expect(panel().getByText(/saved session keeps its original topic and methods/)).toBeTruthy();
   fireEvent.click(panel().getByRole("button", { name: "Use this topic" }));
-  fireEvent.click(screen.getByRole("button", { name: "Resume" })); await screen.findByText("Existing assessment route");
+  fireEvent.click(screen.getByRole("button", { name: "Continue Session" })); await screen.findByText("Existing assessment route");
   expect(screen.getByTestId("location").textContent).toContain("resume=saved-guidance-0001");
   expect(JSON.stringify(draft)).toBe(frozen); expect(mocks.save).not.toHaveBeenCalled(); expect(mocks.discard).not.toHaveBeenCalled(); expect(mocks.reserve).not.toHaveBeenCalled();
 });

@@ -21,8 +21,8 @@ export const profileSections = [
   { id: "learning-progress", label: "Progress", icon: "progress" }
 ] as const;
 
-export function ProfileSectionSelector({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
-  return <nav className="profile-section-selector" aria-label="Learning profile sections">{profileSections.map(section => <a key={section.id} href={`#${section.id}`}
+export function ProfileSectionSelector({ active, onSelect, showProgress = true }: { active: string; onSelect: (id: string) => void; showProgress?: boolean }) {
+  return <nav className="profile-section-selector" aria-label="Learning profile sections">{profileSections.filter(section => showProgress || section.id !== "learning-progress").map(section => <a key={section.id} href={`#${section.id}`}
       aria-current={active === section.id ? "location" : undefined} onClick={event => {
         // A fragment navigation would replace the application's HashRouter route.
         event.preventDefault();
@@ -37,7 +37,7 @@ export function ProfileSectionSelector({ active, onSelect }: { active: string; o
 }
 
 export function ProfileSectionTitle({ number, title, description, id }: { number: string; title: string; description: string; id: string }) {
-  return <div className="profile-section-heading"><div><p className="profile-section-kicker">{number} / YOUR LEARNING</p><h2 id={id} tabIndex={-1}>{title}</h2><p>{description}</p></div></div>;
+  return <div className="profile-section-heading"><div><p className="profile-section-kicker">{number} / YOUR LEARNING</p><h2 id={id} tabIndex={-1}>{title}</h2>{description && <p>{description}</p>}</div></div>;
 }
 
 export function validTaskScore(value: number | null): value is number {

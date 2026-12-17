@@ -17,6 +17,9 @@ import {
   openPaddleCheckout
 } from "../services/billing";
 import { useTrainingAccess } from "../hooks/useTrainingAccess";
+import HomeHeadline from "../components/HomeHeadline";
+import OwnerExperimentEntry from "../components/OwnerExperimentEntry";
+import { auth } from "../firebase";
 
 
 
@@ -288,11 +291,13 @@ function handleClickfor1(section_id){
       <NAV/>
       <header>
       <div id="BENEFIT">
-        <h1>Edulience finds y<img src={LOGO} className="heroimg"/>ur<br/><u>suitable study strategy!</u><br/></h1>
+        <HomeHeadline mascot={LOGO} />
         <a href="#ways_to_find"><button><h2>Start finding</h2></button></a>
       </div>
       <div class="section_border border_header"></div>
     </header>
+      {trainingAccess.user && auth.currentUser?.uid === trainingAccess.user.uid &&
+        <OwnerExperimentEntry key={trainingAccess.user.uid} uid={trainingAccess.user.uid} surface="home" />}
       <section
   className="options_of_tips_to_choose"
   id="ways_to_find"
@@ -494,7 +499,7 @@ function handleClickfor1(section_id){
 
 </section>
 
-<section
+{import.meta.env.VITE_ANDROID_BUILD !== "1" && <section
       className="premium-section"
       id="premium"
       aria-labelledby="premium-title"
@@ -632,7 +637,7 @@ function handleClickfor1(section_id){
         </p>
 
       </div>
-    </section>
+    </section>}
 
   </section>
     <Footer/>

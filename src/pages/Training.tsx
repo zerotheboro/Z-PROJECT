@@ -16,6 +16,7 @@ import TrainingAccessCard
   from "../components/TrainingAccessCard";
 import TrainingStreakCard
   from "../components/TrainingStreakCard";
+import OwnerExperimentEntry from "../components/OwnerExperimentEntry";
 
 import {
   useAIRecommendationAccess
@@ -72,22 +73,23 @@ function Training() {
 
   const navigate =
     useNavigate();
-  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && (window.matchMedia?.("(max-width: 720px)").matches ?? false));
-  useEffect(() => {
-    const query = window.matchMedia?.("(max-width: 720px)");
-    if (!query) return;
-    const change = () => setMobile(query.matches);
-    query.addEventListener?.("change", change);
-    return () => query.removeEventListener?.("change", change);
-  }, []);
 
   const {
     loading,
     owner,
-    validation,
+    validation: loadedValidation,
     error: loadError,
     reload
   } = useAvailableTrainingDraft();
+  // A confirmed discard clears this presentation immediately, even while the
+  // existing recovery hook reloads. A new owner/load is never hidden by it.
+  const draftOwnerKey = owner?.kind === "user" ? `user:${owner.uid}` : owner?.kind === "guest" ? "guest" : null;
+  const [discardedLoad, setDiscardedLoad] = useState<{ ownerKey: typeof draftOwnerKey; validation: typeof loadedValidation } | null>(null);
+  const justDiscarded = Boolean(discardedLoad && discardedLoad.ownerKey === draftOwnerKey && (discardedLoad.validation === loadedValidation || loading));
+  const validation = justDiscarded ? null : loadedValidation;
+  useEffect(() => {
+    setDiscardedLoad(current => current && (current.ownerKey !== draftOwnerKey || !loading && current.validation !== loadedValidation) ? null : current);
+  }, [draftOwnerKey, loading, loadedValidation]);
   const trainingStreak = useTrainingStreak();
   const trainingAccess = useTrainingAccess();
   const aiRecommendationAccess =
@@ -265,6 +267,7 @@ function Training() {
         await forceDiscardTrainingDraft(owner);
       }
 
+      setDiscardedLoad({ ownerKey: draftOwnerKey, validation: loadedValidation });
       setShowDiscard(false);
       reload();
     } catch {
@@ -347,8 +350,6 @@ function Training() {
   }
 
   const trainingStatus = <>
-      <TrainingStreakCard {...trainingStreak} />
-
       <TrainingAccessCard
         loading={trainingAccess.loading}
         error={trainingAccess.error}
@@ -401,34 +402,18 @@ function Training() {
     <>
     <NAV/>
     <main className="training-page" id="training-hub">
+      <TrainingStreakCard {...trainingStreak} />
+
+      <section className="training-selection-panel" aria-label="Training selection">
       {!loading && owner?.kind === "user" && localCompletionConfig() && (
         <TrainingCompletionRecovery key={owner.uid} uid={owner.uid} onRecovered={reload} />
       )}
-
-      <section className="training-hero">
-
-        <p>
-          EDULIENCE TRAINING
-        </p>
-
-        <h1>
-          Train how you learn.
-        </h1>
-
-        <p>
-          {mobile ? "Explore study methods and build your Learning Profile." : <>Test learning strategies, discover which approaches work for you, and build a learning profile that improves over time.</>}
-        </p>
-
-        {mobile && contentPicker}
-      </section>
-
-      {!mobile && trainingStatus}
-
-
+      {loading && !justDiscarded && <p role="status">Loading your Training...</p>}
       {!loading && draft && progress && (
         <section className="training-resume-card">
 
-          <h2>Continue training</h2>
+          <h2>Continue Learning</h2>
+          <p>Continue your saved session or start fresh with another topic or method.</p>
 
           <p>
             {draft.currentMethod
@@ -451,19 +436,21 @@ function Training() {
           <div className="training-resume-actions">
             <button
               type="button"
-              onClick={() => navigate(
-                `/training/assessment?resume=${encodeURIComponent(draft.sessionId)}`
-              )}
+              disabled={discarding || starting}
+              className="secondary-action"
+              onClick={() => setShowDiscard(true)}
             >
-              Resume
+              Start New Training
             </button>
 
             <button
               type="button"
-              className="secondary-action"
-              onClick={() => setShowDiscard(true)}
+              disabled={discarding || starting}
+              onClick={() => navigate(
+                `/training/assessment?resume=${encodeURIComponent(draft.sessionId)}`
+              )}
             >
-              Discard current training
+              Continue Session
             </button>
           </div>
         </section>
@@ -477,7 +464,7 @@ function Training() {
             type="button"
             onClick={() => setShowDiscard(true)}
           >
-            Discard current training
+            Start New Training
           </button>
         </section>
       )}
@@ -494,12 +481,8 @@ function Training() {
         </p>
       )}
 
-      {DevelopmentStudyGuidance && guidanceActive && !loading && !loadError && owner?.kind === "user" && accessIdentityMatches &&
-        <Suspense fallback={<p role="status">Loading optional study guidance…</p>}>
-          <DevelopmentStudyGuidance key={owner.uid} uid={owner.uid} hasDraft={Boolean(validation)} disabled={starting || discarding} selectedTopic={economicsTopicId}
-            onUse={setEconomicsTopicId} />
-        </Suspense>}
-      {!mobile && contentPicker}
+      {(!loading || justDiscarded) && !validation && !loadError && <>
+      {contentPicker}
       <section
         className="training-entry-options"
         aria-label="Choose how to start training"
@@ -539,7 +522,7 @@ function Training() {
           </button>
           {!trainingAccess.unlimited &&
             trainingAccess.testMeRemaining === 0 && (
-              <p>Come back tomorrow or upgrade.</p>
+              <p>{import.meta.env.VITE_ANDROID_BUILD === "1" ? "Come back tomorrow." : "Come back tomorrow or upgrade."}</p>
             )}
         </article>
 
@@ -565,8 +548,19 @@ function Training() {
           </button>
         </article>
       </section>
+      </>}
+      </section>
 
-      {mobile && trainingStatus}
+      {!loading && owner?.kind === "user" && accessIdentityMatches &&
+        <OwnerExperimentEntry key={owner.uid} uid={owner.uid} />}
+
+      {DevelopmentStudyGuidance && guidanceActive && !loading && !loadError && owner?.kind === "user" && accessIdentityMatches &&
+        <Suspense fallback={<p role="status">Loading optional study guidance…</p>}>
+          <DevelopmentStudyGuidance key={owner.uid} uid={owner.uid} hasDraft={Boolean(validation)} disabled={starting || discarding} selectedTopic={economicsTopicId}
+            onUse={setEconomicsTopicId} />
+        </Suspense>}
+
+      {trainingStatus}
 
       <LearningProfileStatus
 
@@ -590,6 +584,7 @@ function Training() {
 
       {showDiscard && (
         <DiscardTrainingDialog
+          startNew
           busy={discarding}
           error={discardError}
           onCancel={() => {

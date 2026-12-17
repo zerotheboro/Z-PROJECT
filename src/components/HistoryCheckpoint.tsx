@@ -6,21 +6,22 @@ import { profileSessionElementId } from "../services/profileChatSources";
 
 /** A checkpoint is one existing history record, never an invented lesson,
  * level or independent session. Its source and missing date remain explicit. */
-export default function HistoryCheckpoint({ historyKey, title, source, context, methods, detailLabel, verification = false, children }: {
-  historyKey: string; title: string; source: string; context: string; methods: string; detailLabel: string; verification?: boolean; children: ReactNode;
+export default function HistoryCheckpoint({ historyKey, title, source, context, methods, detailLabel, verification = false, hidden = false, children }: {
+  historyKey: string; title: string; source: string; context: string; methods: string; detailLabel: string; verification?: boolean; hidden?: boolean; children: ReactNode;
 }) {
   const ask = useProfileChat();
   const element = useRef<HTMLLIElement>(null);
   useEffect(() => {
     const reveal = () => {
       if (new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("session") !== historyKey) return;
+      if (element.current?.hidden) { element.current.hidden = false; element.current.dispatchEvent(new Event("edulience-profile-history-reveal", { bubbles: true })); }
       element.current?.querySelector("details")?.setAttribute("open", "");
       element.current?.scrollIntoView?.({ block: "nearest" });
     };
     reveal(); window.addEventListener("hashchange", reveal);
     return () => window.removeEventListener("hashchange", reveal);
   }, [historyKey]);
-  return <li ref={element} id={profileSessionElementId(historyKey)} className="profile-journey-step" data-history-key={historyKey}>
+  return <li hidden={hidden} ref={element} id={profileSessionElementId(historyKey)} className="profile-journey-step" data-history-key={historyKey}>
     <details className="profile-checkpoint">
       <summary><span className="profile-checkpoint-node" aria-hidden="true"><ProfileIcon name="check" /></span><span className="profile-checkpoint-heading">
         <span className="profile-status-pill">{source}</span><h3>{title}</h3><span className="profile-checkpoint-context">{context}</span><span className="profile-checkpoint-methods">{methods}</span>

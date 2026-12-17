@@ -39,6 +39,7 @@ import { METHOD_POOL } from "./methodPool.js";
 import { attachRecommendationHowTo, hasReviewedHowTo } from "./recommendationHowTo.js";
 import { createFirebaseProfileChatReader, createProfileChatService } from "./profileChat.js";
 import { mountProductionProfileChat,profileChatProductionConfig as readProductionChatConfig } from "./profileChatProduction.js";
+import { mountOwnerExperimentPreview } from "./ownerExperimentPreview.js";
 import {
   createFirebaseTrainingQuotaManager,
   TrainingQuotaExceededError,
@@ -743,6 +744,8 @@ export function createRecommendationApp({
   profileChatProductionReader,
   profileChatProductionContext,
   profileChatPricing,
+  ownerExperimentPreviewUid = process.env.EDULIENCE_EXPERIMENT_PREVIEW_OWNER_UID,
+  ownerExperimentPreviewCatalog,
   openAIClient,
   verifyFirebaseToken = verifyFirebaseIdToken,
   aiRecommendationQuotaManager,
@@ -912,6 +915,14 @@ export function createRecommendationApp({
   );
   if(productionChatConfig)app.use("/api/profile-chat",express.json({limit:"32kb"}));
   app.use(express.json({ limit: profileChatConversationMode === "educational" ? "32kb" : "16kb" }));
+
+  // The owner walkthrough has no participant writes and is never part of the
+  // ordinary Training quota, evidence or billing paths. An absent server-side
+  // owner UID keeps every endpoint closed.
+  mountOwnerExperimentPreview(app, {
+    ownerUid: ownerExperimentPreviewUid,
+    ...(ownerExperimentPreviewCatalog ? { loadCatalog: () => Promise.resolve(ownerExperimentPreviewCatalog) } : {})
+  });
 
   if(productionChatConfig){
     let readers;
@@ -1488,6 +1499,9 @@ if (entryFile === currentFile) {
   // local launcher built them first; a source-only Render start must do so too.
   // Build the existing read-only projections before accepting any requests.
   await import("./scripts/build-profile-chat-history.mjs");
+  if (process.env.EDULIENCE_EXPERIMENT_PREVIEW_OWNER_UID) {
+    await import("./scripts/build-owner-experiment.mjs");
+  }
 
   try {
     const { credentialSource, projectId } = initializeFirebaseAdmin();

@@ -1,0 +1,20 @@
+// Home-only, at its existing mobile breakpoint. Desktop headline rules and the
+// orange illustrated backdrop, mascot asset and Start Finding action stay intact.
+@media only screen and (max-width: 899px) {
+  div#BENEFIT .home-headline { inline-size: 100%; max-inline-size: 100%; }
+  .home-headline {
+    .home-rsvp-frame {
+      display: grid; place-items: center; inline-size: 100%;
+      block-size: clamp(3.5rem, 16vw, 6rem); container-type: inline-size; font: inherit; color: inherit;
+    }
+    .home-rsvp-word {
+      display: block; max-inline-size: 100%; font-family: inherit; font-weight: inherit; color: inherit;
+      font-size: clamp(1.25rem, 8vw, 8rem); font-size: clamp(1rem, 16cqi, 4rem);
+      line-height: 1.2; white-space: nowrap;
+    }
+    .home-rsvp-word--emphasis { text-decoration: underline; text-underline-offset: .08em; }
+    .home-rsvp-word--your { display: inline-flex; align-items: center; justify-content: center; }
+    .home-rsvp-static { display: block; font: inherit; color: inherit; line-height: 1.1; }
+    .home-rsvp-mascot { display: block; block-size: .75em; block-size: 1.3cap; inline-size: auto; max-inline-size: none; flex: 0 0 auto; object-fit: contain; margin: 0; }
+  }
+}

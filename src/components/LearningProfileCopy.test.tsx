@@ -5,85 +5,60 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import LatestProfileDashboard from "./LatestProfileDashboard";
 import CumulativeProfileDashboard from "./CumulativeProfileDashboard";
+import { displayableProgressSeries } from "./profileProgressVisibility";
 import type { ManualPracticeState } from "./ManualPracticeHistory";
 import { savedProfileConsistencyFixture } from "../../test-support/savedProfileConsistencyFixture";
 import { completedSession } from "../quiz/__tests__/learningEvidenceFixtures";
 import { profileView } from "../quiz/__tests__/cumulativeProfileViewFixtures";
-
-const explanation = "Your practice sessions are saved. As you complete more comparable assessments, your progress trends will appear here.";
-const latestExplanation = "Your practice sessions are saved. Their available results remain in your history.";
-const historyExplanation = "Your available Test Me and individual practice history appears here. Some older records may contain less detail.";
 afterEach(cleanup);
-
 function latest(overrides: Partial<ManualPracticeState> = {}) {
   const fixture = savedProfileConsistencyFixture();
   const manual: ManualPracticeState = { uid: "consistency-student", records: fixture.records, assessments: fixture.page.assessments,
     loading: false, error: null, hasMore: false, loadMore: vi.fn(), refresh: vi.fn(), ...overrides };
-  render(<MemoryRouter><LatestProfileDashboard profile={fixture.profile} manual={manual} cumulativeAvailable={false} /></MemoryRouter>);
+  render(<MemoryRouter><LatestProfileDashboard profile={fixture.profile} manual={manual} cumulativeAvailable={false} strategy={<div data-testid="strategy">Existing strategy</div>} /></MemoryRouter>);
+  return fixture;
 }
-
-it("uses simple student copy on the saved profile without changing counts, source labels or chart eligibility", () => {
-  latest();
-  const overview = within(screen.getByRole("region", { name: "Learning Overview" }));
-  for (const [label, count] of [["Saved Test Me assessments (loaded)", "1"], ["Individual practice sessions (loaded)", "2"], ["Task observations in loaded history", "10"]])
-    expect(overview.getByText(label).nextElementSibling?.textContent).toBe(count);
-  const progress = within(screen.getByRole("region", { name: "Progress Over Time" }));
-  expect(progress.getByRole("heading", { name: "Not enough comparable results yet." })).toBeTruthy();
-  expect(progress.getByText(latestExplanation)).toBeTruthy();
-  expect(progress.getByText(/This latest-snapshot view does not build progress charts/)).toBeTruthy();
-  expect(progress.getByText(/do not by themselves prove learning gains/)).toBeTruthy();
-  expect(progress.getByText("10 observations recorded")).toBeTruthy();
-  expect(progress.queryByText(/sessions recorded/)).toBeNull();
-  expect(progress.queryByRole("img")).toBeNull();
-  expect(screen.getByText(historyExplanation)).toBeTruthy();
-  expect(screen.queryByText(/excluded from progress charts|scoring versions|question exposure|loaded, validated source records|All readable source pages/)).toBeNull();
-  expect(overview.queryByText(/Latest Test Me snapshot only:|memory baseline/i)).toBeNull();
-  // Retain the original values once, inside the existing assessment disclosure.
+it("replaces the hero with one existing strategy above all six overview slides and hides unsupported progress",()=>{
+  const fixture=latest();const overview=screen.getByRole("region",{name:"Learning Overview"});
+  const values=[...overview.querySelectorAll(".profile-overview-value")].map(e=>e.textContent);
+  expect(values.slice(0,4)).toEqual(["1","2",String(fixture.profile.methodEvidence.length),"10"]);
+  expect(overview.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(6);
+  expect(within(overview).getByText("Recorded Practice Results")).toBeTruthy();
+  expect(within(overview).getByText(/One training session can produce multiple results/)).toBeTruthy();
+  expect(screen.getAllByTestId("strategy")).toHaveLength(1);
+  expect(document.querySelector(".profile-content")?.firstElementChild).toBe(screen.getByTestId("strategy"));
+  expect(within(overview).queryByTestId("strategy")).toBeNull();
+  expect(document.querySelector(".cumulative-hero")).toBeNull();
+  expect(screen.queryByRole("heading", { name: "Your Learning Profile" })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Try another assessment/ })).toBeNull();
+  expect([...document.querySelectorAll(".profile-content > section")].map(section=>section.id)).toEqual(["learning-overview","method-evidence","learning-history"]);
+  expect(overview.querySelectorAll(".profile-section-heading p")).toHaveLength(1);
+  expect(screen.queryByRole("region",{name:"Progress Over Time"})).toBeNull();expect(screen.queryByText("Not enough comparable results yet.")).toBeNull();
+  expect(screen.queryByRole("link",{name:/^Progress/})).toBeNull();
   expect(screen.getByText("Memory baseline: 50%. Understanding baseline: 50%.").closest("details")?.open).toBe(false);
-  expect(screen.getByText("Methods with verification in latest snapshot: 2.").closest("details")?.open).toBe(false);
-  const history = screen.getByRole("region", { name: "Saved Training history" });
-  expect(history.querySelectorAll(".cumulative-history > li")).toHaveLength(3);
-  expect(within(history).getAllByText("SAVED INDIVIDUAL PRACTICE · LEGACY")).toHaveLength(2);
-  expect(within(history).getByText("SAVED TEST ME ASSESSMENT · LEGACY SNAPSHOT")).toBeTruthy();
+  expect(within(screen.getByRole("region",{name:"Saved Training history"})).getAllByRole("listitem")).toHaveLength(3);
 });
-
-it.each([
-  { hasMore: true }, { loading: true }, { error: "Some history could not be loaded." }, { ownerUid: "another-student" }
-])("does not present an unconfirmed observation total for incomplete or wrong-owner history: %j", overrides => {
-  latest(overrides);
-  const progress = within(screen.getByRole("region", { name: "Progress Over Time" }));
-  expect(progress.getByText(latestExplanation)).toBeTruthy();
-  expect(progress.queryByText(/\d+ observations recorded/)).toBeNull();
-  expect(progress.queryByRole("img")).toBeNull();
+it.each([{hasMore:true},{loading:true},{error:"Some history could not be loaded."},{ownerUid:"another-student"}])("never displays a legacy or unavailable trend: %j",overrides=>{
+  latest(overrides);expect(screen.queryByRole("region",{name:"Progress Over Time"})).toBeNull();
+  if(overrides.ownerUid)expect([...document.querySelectorAll(".profile-overview-value")].slice(0,2).map(e=>e.textContent)).toEqual(["Not loaded","Not loaded"]);
 });
-
-it("simplifies the cumulative empty state while retaining authoritative counts and withholding incomplete comparisons", () => {
-  const view = profileView([completedSession()]);
-  const props = { data: { ...view, pending: [], browserStorageVerified: true }, refresh: vi.fn() };
-  const mounted = render(<MemoryRouter><CumulativeProfileDashboard {...props} /></MemoryRouter>);
-  const progress = () => within(screen.getByRole("region", { name: "Progress Over Time" }));
-  expect(progress().getByText("Not enough comparable results yet.")).toBeTruthy();
-  expect(progress().getByText(explanation)).toBeTruthy();
-  expect(progress().getByText(/charts show recorded accuracy on comparable tasks, not a mastery score/)).toBeTruthy();
-  expect(progress().getByText(/does not by itself prove a learning gain/)).toBeTruthy();
-  expect(progress().getByText(`${view.summary!.observationCount} observations recorded`)).toBeTruthy();
-  expect(screen.getByText(historyExplanation)).toBeTruthy();
-  expect(progress().queryByText(/scoring version|exposure conditions|bounded projection/)).toBeNull();
-  expect(progress().queryByRole("img")).toBeNull();
-  mounted.rerender(<MemoryRouter><CumulativeProfileDashboard {...props} data={{ ...props.data, coverageComplete: false }} /></MemoryRouter>);
-  expect(progress().queryByText(/\d+ observations recorded/)).toBeNull();
-  expect(progress().queryByRole("img")).toBeNull();
+it("hides the entire cumulative progress section for insufficient or unauthorized coverage",()=>{
+  const view=profileView([completedSession()]);
+  const props={data:{...view,pending:[],browserStorageVerified:true},refresh:vi.fn()};
+  const page=render(<MemoryRouter><CumulativeProfileDashboard {...props}/></MemoryRouter>);
+  expect(screen.queryByRole("region",{name:"Progress Over Time"})).toBeNull();
   expect(screen.getByText("Recorded completed sessions").nextElementSibling?.textContent).toBe("1");
+  page.rerender(<MemoryRouter><CumulativeProfileDashboard {...props} data={{...props.data,coverageComplete:false}}/></MemoryRouter>);
+  expect(screen.queryByRole("region",{name:"Progress Over Time"})).toBeNull();
 });
-
-it("leaves existing comparable progress series and their exact table values unchanged", () => {
-  const sessions = [0, 1, 2].map(i => completedSession({ id: `copy-check-${i}`, correct: i + 1, date: `2026-10-${19 + i}T10:00:00Z` }));
-  const view = profileView(sessions);
-  render(<MemoryRouter><CumulativeProfileDashboard data={{ ...view, pending: [], browserStorageVerified: true }} refresh={vi.fn()} /></MemoryRouter>);
-  const progress = within(screen.getByRole("region", { name: "Progress Over Time" }));
-  expect(progress.getAllByRole("img")).toHaveLength(view.progress.length);
-  expect(progress.getAllByRole("table")).toHaveLength(view.progress.length);
-  expect(progress.queryByText("Not enough comparable results yet.")).toBeNull();
-  for (const series of view.progress) for (const point of series.points)
-    expect(progress.getAllByText(`${Math.round(point.score! * 100)}%`).length).toBeGreaterThan(0);
+it("retains exact chart values only for at least three distinct dated, already comparable observations",()=>{
+  const sessions=[0,1,2,3].map(i=>completedSession({id:`chart-${i}`,correct:Math.min(i+1,4),date:`2026-10-${19+i}T10:00:00Z`}));
+  const view=profileView(sessions),visible=view.progress.filter(displayableProgressSeries);expect(visible.length).toBeGreaterThan(0);
+  render(<MemoryRouter><CumulativeProfileDashboard data={{...view,pending:[],browserStorageVerified:true}} refresh={vi.fn()}/></MemoryRouter>);
+  const progress=within(screen.getByRole("region",{name:"Progress Over Time"}));expect(progress.getAllByRole("img")).toHaveLength(visible.length);
+  for(const series of visible) for(const point of series.points)expect(progress.getAllByText(`${Math.round(point.score*100)}%`).length).toBeGreaterThan(0);
+  const series=visible[0];
+  expect(displayableProgressSeries({...series,points:series.points.slice(0,2)})).toBe(false);
+  expect(displayableProgressSeries({...series,points:series.points.map(p=>({...p,date:series.points[0].date}))})).toBe(false);
+  expect(displayableProgressSeries({...series,group:{...series.group,context:{...series.group.context,contentVersion:null}}})).toBe(false);
 });

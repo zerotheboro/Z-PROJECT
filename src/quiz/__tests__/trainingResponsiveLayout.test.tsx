@@ -74,6 +74,15 @@ function pixels(value: string, viewport: Viewport): number {
   }, 0);
 }
 afterEach(() => { cleanup(); document.head.querySelectorAll("style").forEach(style => style.remove()); vi.restoreAllMocks(); });
+it("restores the standalone streak surface and keeps the unified selection panel responsive (CSS, not visual QA)",()=>{
+  const phone={width:375,height:812}, desktop={width:1280,height:900};
+  expect(styleFor("#training-hub .training-hero",desktop)).toEqual({});
+  expect(styleFor(".training-page .training-streak-card",desktop)).toMatchObject({width:"min(900px, 94vw)",padding:"clamp(1.5rem, 4vw, 2.5rem)",border:"2px solid var(--passion-orange)","box-shadow":"var(--shadow)"});
+  expect(styleFor("#training-hub .training-selection-panel > .training-resume-card",desktop)).toMatchObject({border:"0",padding:"0","box-shadow":"none"});
+  expect(styleFor("#training-hub .training-selection-panel .training-entry-options",phone)["grid-template-columns"]).toBe("minmax(0, 1fr)");
+  expect(styleFor("#training-hub .training-selection-panel .training-resume-actions",phone)["grid-template-columns"]).toBe("minmax(0, 1fr) minmax(0, 1fr)");
+  expect(styleFor("#training-hub .training-selection-panel .training-resume-actions .secondary-action",desktop)).toMatchObject({background:"transparent",border:"2px solid var(--lightblue)"});
+});
 
 it.each([{ width: 323, height: 667 }, { width: 375, height: 812 }, { width: 390, height: 844 }])("uses the requested small-phone type and navigation budget at $width px (CSS, not visual QA)", viewport => {
   const root = styleFor(".training-page", viewport);
@@ -91,13 +100,16 @@ it.each([{ width: 323, height: 667 }, { width: 375, height: 812 }, { width: 390,
   expect(styleFor("#training-hub .training-entry-card button", viewport)).toMatchObject({ width: "100%", margin: "0.75rem 0 0", "min-height": "44px" });
 });
 
-it("leaves every one of the 263 existing non-media desktop rules byte-for-byte equivalent", () => {
+it("preserves the 263 established desktop rules outside the approved landing-panel additions", () => {
   const desktop: string[] = [];
   sheet.walkRules(rule => {
     for (let parent: CssNode | undefined = rule.parent; parent; parent = parent.parent) if (parent.type === "atrule" && "name" in parent && typeof parent.name === "string" && ["media", "container", "supports"].includes(parent.name)) return;
     // New instructional hierarchy rules are scoped additions; the established
     // desktop layout/typography rules must still match the captured baseline.
     if (rule.selector.includes(".economics-reading-") || rule.selector.includes(".economics-study-illustration:empty")) return;
+    // The approved hub consolidation is additive and checked above. Keep the
+    // ORIGINAL checksum for every existing desktop rule, including method UI.
+    if (rule.selector.startsWith("#training-hub ") && /\.training-(hero|motivation-copy|selection-panel)/.test(rule.selector)) return;
     desktop.push(rule.toString());
   });
   // Current working-tree desktop baseline, excluding conditional container rules.

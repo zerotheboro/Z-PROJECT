@@ -10,7 +10,7 @@ import ProfileAssistantLayout from "../components/ProfileAssistantLayout";
 
 const LocalCumulativeProfilePage = import.meta.env.DEV
   ? lazy(() => import("./CumulativeLearningProfilePage")) : null;
-const DevelopmentStudyStrategy = import.meta.env.DEV ? lazy(() => import("../components/YourStudyStrategy")) : null;
+const StudyStrategy = lazy(() => import("../components/YourStudyStrategy"));
 
 function LatestLearningProfilePage() {
   const navigate = useNavigate();
@@ -18,8 +18,8 @@ function LatestLearningProfilePage() {
   const manual = useManualTrainingHistory(user?.uid ?? null);
   const emptyContext = useMemo(() => ({ ownerUid: user?.uid ?? null, scope: "No saved learning records", facts: [],
     limitations: ["No saved results are available. No personal scores, progress or method effectiveness can be inferred."], loadedHistory: { manualIds: [], assessmentIds: [] } }), [user?.uid]);
-  const strategy = user && DevelopmentStudyStrategy ? <Suspense fallback={<p role="status">Loading study strategy…</p>}>
-    <DevelopmentStudyStrategy key={user.uid} ownerUid={user.uid} /></Suspense> : null;
+  const strategy = user ? <Suspense fallback={<p role="status">Loading study strategy…</p>}>
+    <StudyStrategy key={user.uid} ownerUid={user.uid} /></Suspense> : null;
   return <><div className="profile-workspace"><NAV />
     {loading ? <main className="cumulative-profile profile-state" id="cumulative-profile-main" tabIndex={-1} aria-busy="true">
       <span className="profile-state-icon"><ProfileIcon name="book" /></span><p className="cumulative-eyebrow">YOUR LEARNING SPACE</p>
@@ -28,13 +28,12 @@ function LatestLearningProfilePage() {
       <span className="profile-state-icon"><ProfileIcon name="book" /></span><p className="cumulative-eyebrow">YOUR LEARNING SPACE</p>
       <h1>Sign in to view your learning profile</h1><p>Your study experiments belong to you. Sign in through Edulience to view your saved results.</p>
       <button type="button" onClick={() => navigate("/")}>Sign Up / Log In</button>
-    </main> : !learningProfile && !manual.records.length && !manual.assessments?.length && !manual.loading && !manual.error ? <main className="cumulative-profile" id="cumulative-profile-main" tabIndex={-1}><ProfileAssistantLayout key={user.uid} context={emptyContext}><div className="profile-state">
+    </main> : !learningProfile && !manual.records.length && !manual.assessments?.length && !manual.loading && !manual.error ? <main className="cumulative-profile" id="cumulative-profile-main" tabIndex={-1}><ProfileAssistantLayout key={user.uid} context={emptyContext}>{strategy}<div className="profile-state">
       <span className="profile-state-icon"><ProfileIcon name="methods" /></span><p className="cumulative-eyebrow">EDULIENCE TRAINING</p>
       <h1>You don't have a learning profile yet.</h1><p>Complete the assessment to test different learning methods and build your personal profile.</p>
       <p>Older individual Training recorded activity only. Cumulative profile publication is not enabled for genuine accounts.</p>
       <button type="button" onClick={() => navigate("/training/assessment")}>Start assessment</button>
       <button type="button" onClick={manual.refresh}>Refresh Training history</button>
-      {strategy}
     </div></ProfileAssistantLayout></main> : <LatestProfileDashboard key={user.uid} ownerUid={user.uid} profile={learningProfile} manual={{ ...manual, uid: user.uid }} cumulativeAvailable={Boolean(localCumulativeProfileConfig())} strategy={strategy} />}
   </div>
   <div className='border_footer section_border'/></>;

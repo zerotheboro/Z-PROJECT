@@ -23,8 +23,13 @@ const billingMocks = vi.hoisted(() => ({
   checkout: vi.fn(),
   open: vi.fn(),
   refreshAccess: vi.fn(),
-  user: null as { uid: string } | null
+  user: null as { uid: string } | null,
+  authUser: null as { uid: string; isAnonymous: boolean } | null,
+  previewAccess: vi.fn()
 }));
+
+vi.mock("../firebase", () => ({ auth: { get currentUser() { return billingMocks.authUser; } } }));
+vi.mock("../services/ownerExperimentPreview", () => ({ ownerPreviewAccess: billingMocks.previewAccess }));
 
 vi.mock("./info_every_tips.jsx", () => ({
   Customize: () => null,
@@ -80,6 +85,8 @@ afterEach(() => {
 
 beforeEach(() => {
   billingMocks.user = null;
+  billingMocks.authUser = null;
+  billingMocks.previewAccess.mockReset();
   billingMocks.checkout.mockReset();
   billingMocks.checkout.mockResolvedValue("txn_test");
   billingMocks.open.mockReset();
@@ -88,6 +95,44 @@ beforeEach(() => {
 });
 
 describe("homepage Premium checkout", () => {
+  it("shows the private experiment block on Home only after the signed-in owner is authorized", async () => {
+    billingMocks.user = { uid: "owner" };
+    billingMocks.authUser = { uid: "owner", isAnonymous: false };
+    billingMocks.previewAccess.mockResolvedValue({ available: true, previewOnly: true });
+    renderTips();
+    expect(await screen.findByRole("heading", { name: "21-Day Experiment Preview" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Open experiment preview" }).getAttribute("href"))
+      .toBe("/training/experiment-preview");
+    expect(billingMocks.previewAccess).toHaveBeenCalledWith("owner");
+  });
+  it("does not show a private invitation to signed-out visitors or another account", async () => {
+    renderTips();
+    expect(screen.queryByRole("heading", { name: "21-Day Experiment Preview" })).toBeNull();
+    cleanup();
+    billingMocks.user = { uid: "other" };
+    billingMocks.authUser = { uid: "other", isAnonymous: false };
+    billingMocks.previewAccess.mockRejectedValue(new Error("not owner"));
+    renderTips();
+    expect(await screen.findByText("3 ways to find what works for you.")).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "21-Day Experiment Preview" })).toBeNull();
+  });
+  it("keeps Start Finding and the existing mascot usable throughout repeated mobile RSVP cycles",()=>{
+    vi.useFakeTimers();vi.stubGlobal("IntersectionObserver",undefined);
+    vi.stubGlobal("matchMedia",vi.fn(query=>({matches:query==="(max-width: 899px)",addEventListener:vi.fn(),removeEventListener:vi.fn()})));
+    const hidden=vi.spyOn(document,"hidden","get").mockReturnValue(false);
+    try {
+      renderTips();const start=screen.getByRole("button",{name:"Start finding"});
+      for(let i=0;i<18;i++) {
+        act(()=>vi.advanceTimersByTime(500));
+        expect(screen.getByRole("button",{name:"Start finding"})).toBe(start);
+        expect(start.closest("a")?.getAttribute("href")).toBe("#ways_to_find");
+        if(i%6===1) expect(document.querySelector("#BENEFIT .home-rsvp-word--your .home-rsvp-mascot")).toBeTruthy();
+      }
+      expect(document.querySelector("#BENEFIT .home-rsvp-mascot")).toBeNull();
+      expect(document.querySelector(".home-rsvp-word")?.textContent).toBe("EDULIENCE");
+      expect(billingMocks.checkout).not.toHaveBeenCalled();
+    } finally { cleanup();hidden.mockRestore();vi.useRealTimers();vi.unstubAllGlobals(); }
+  });
   it("uses provider-neutral public billing copy", () => {
     renderTips();
 

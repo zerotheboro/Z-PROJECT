@@ -127,6 +127,9 @@ export function createCheckoutTransaction(
   user: User,
   context: BillingRequestContext = {}
 ) {
+  if (import.meta.env.VITE_ANDROID_BUILD === "1") {
+    throw new BillingClientError("In-app Premium purchases are not available in this Android test build.");
+  }
   return billingRequest(
     user,
     "/api/billing/create-checkout-transaction",
@@ -245,6 +248,9 @@ export async function openPaddleCheckout(
   transactionId: string,
   callbacks: PaddleCheckoutCallbacks
 ): Promise<void> {
+  if (import.meta.env.VITE_ANDROID_BUILD === "1") {
+    throw new BillingClientError("In-app Premium purchases are not available in this Android test build.");
+  }
   if (!transactionId.startsWith("txn_")) {
     throw new BillingClientError(
       "Paddle Checkout received an invalid transaction."

@@ -2797,3 +2797,36 @@ a.nav-logo h3{
     img { inline-size: 100%; block-size: auto; }
   }
 }
+
+/* Landing-page consolidation only; method selection and Lab layouts keep
+   their existing containers, scroll regions and visual treatment. */
+#training-hub {
+  > .training-selection-panel {
+    width: min(1200px, 100%); margin: 0 auto var(--space-2); padding: clamp(1rem, 2.5vw, 2rem);
+  }
+  .training-selection-panel > .training-resume-card {
+    min-width: 0; width: 100%; margin: 0; padding: 0; border: 0;
+    background: transparent; box-shadow: none;
+  }
+  .training-selection-panel .training-entry-options {
+    min-width: 0; width: 100%; margin: var(--space-2) 0 0; padding: 0;
+    border: 0; background: transparent; box-shadow: none; gap: clamp(.75rem, 2vw, 1.25rem);
+  }
+  .training-selection-panel .training-entry-card { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); }
+  .training-selection-panel .training-resume-actions {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: .75rem;
+  }
+  .training-selection-panel .training-resume-actions button {
+    width: 100%; min-width: 0; margin: 0; padding: .75rem .8rem; line-height: 1.3; white-space: normal;
+  }
+  .training-selection-panel .training-resume-actions .secondary-action {
+    background: transparent; color: var(--font-color); border: 2px solid var(--lightblue);
+  }
+  .training-selection-panel .training-resume-actions .secondary-action:hover { background: var(--complement-of-yellow); }
+}
+@media (max-width: 720px) {
+  #training-hub {
+    > .training-selection-panel { padding: var(--training-mobile-inset); }
+    .training-selection-panel .training-entry-options { grid-template-columns: minmax(0, 1fr); }
+  }
+}

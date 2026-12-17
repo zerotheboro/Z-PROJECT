@@ -5,6 +5,7 @@ import type { ProfileAssistantContext, ProfileChatConnector, ProfileAnswerKind, 
 import { profileSourceCitations, revealProfileSession } from "../services/profileChatSources";
 import { profileChatConsent, setProfileChatConsent, subscribeProfileChatConsent, useProfileChatConsent } from "../services/profileChatConsent";
 import ProfileChatAnswer from "./ProfileChatAnswer";
+import ProfileChatPrivacy from "./ProfileChatPrivacy";
 import { ProfileIcon } from "./ProfileVisuals";
 import { localProfileChatConnector, profileChatSessionAccess, profileChatBase, educationalProfileChat, mockProfileChat, productionProfileChat, profileChatRecordsWithheld, ProfileChatConnectionError, ProfileRecordContextError, ProfileChatRequestError, getProfileChatRecordContext, fact } from "../services/profileChat";
 import type { ProfileChatSession, ProfileRecordContext } from "../services/profileChat";
@@ -256,7 +257,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
               {liveRecords && (sessionState?.available || recovering) && !consented && <section className="profile-chat-introduction" aria-label="Welcome to Learning Profile AI">
                 <strong>Your Edulience learning assistant</strong>
                 <p>Ask about your learning or study strategies. Your messages and relevant saved Learning Profile details will be processed by OpenAI to personalize replies.</p>
-                <p>Your choice is saved for this account in this browser. Withdraw anytime in Account → AI privacy.</p>
+                <p>Your choice is saved for this account in this browser. Withdraw anytime in Chat's Privacy information.</p>
                 <button type="button" className="profile-chat-consent" onClick={() => setConsentError(!setProfileChatConsent(context.ownerUid!, true))}>Agree and continue</button>
                 {consentError && <p role="alert">Could not save consent. Please allow browser storage before continuing.</p>}
               </section>}
@@ -274,6 +275,7 @@ export default function ProfileAssistantLayout({ context, connector, children }:
               {sourceNotice && <p role="status">{sourceNotice}</p>}
               {fresh && busy && <p role="status">Thinking…</p>}
               {fresh && error && <div role="alert"><p>{errorText}</p><button type="button" onClick={() => setQuestion([...messages].reverse().find(m => m.role === "user")?.text ?? "")}>Retry last question</button></div>}
+              {liveRecords && context.ownerUid && <ProfileChatPrivacy ownerUid={context.ownerUid} />}
             </div>
             <details className="profile-chat-starters"><summary>Suggested questions</summary>{["How has my learning progressed?", "Which study methods should I try next?", "What should I focus on improving?", "Explain my latest Test Me results."].map(q => <button key={q} type="button" disabled={!available || busy || !recordsReady} onClick={() => { setQuestion(q); setCheckpoint(undefined); }}>{q}</button>)}</details>
             <form onSubmit={e => { e.preventDefault(); void send(); }}><label htmlFor={`${id}-question`}>Ask about your profile</label><textarea id={`${id}-question`} maxLength={1200} disabled={!available || busy} value={fresh ? question : ""} onChange={e => setQuestion(e.target.value)} />

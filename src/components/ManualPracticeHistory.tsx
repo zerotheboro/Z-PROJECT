@@ -5,14 +5,15 @@ import type { SavedLearningProfileView, SavedProfileHistoryItem, SavedProfileInp
 import { getMethodName } from "../quiz/methodRegistry";
 import { TaskScoreBar } from "./ProfileVisuals";
 import HistoryCheckpoint from "./HistoryCheckpoint";
+import LearningHistoryList from "./LearningHistoryList";
 
 export type ManualPracticeState = SavedProfileInput & { loadMore: () => void; refresh: () => void };
 const date = (value: string | null) => value ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(value)) + " UTC" : "Completion time not recorded";
-function PracticeRecord({ item }: { item: Extract<SavedProfileHistoryItem, { kind: "individual" }> }) {
+function PracticeRecord({ item, hidden }: { item: Extract<SavedProfileHistoryItem, { kind: "individual" }>; hidden: boolean }) {
   const { record, details, methods } = item;
   const [revealedRecord, setRevealedRecord] = useState<ManualTrainingRecord | null>(null);
   const revealed = revealedRecord === record;
-  return <HistoryCheckpoint historyKey={item.key} source="SAVED INDIVIDUAL PRACTICE · LEGACY" title={`Individual Training · ${date(record.completedAt)}`}
+  return <HistoryCheckpoint hidden={hidden} historyKey={item.key} source="SAVED INDIVIDUAL PRACTICE · LEGACY" title={`Individual Training · ${date(record.completedAt)}`}
     context={Object.values(item.contexts).map(c => [c.subject, c.topic].filter(Boolean).join(" / ")).filter(Boolean).join(" · ") || "Subject and topic not recorded"}
     methods={methods.map(getMethodName).join(", ")} detailLabel="View individual session results" verification={Boolean(details.methodMatch?.methods.length)}>
     <p>Methods: {methods.map(getMethodName).join(", ")}.{Object.keys(item.contexts).length === 0 && " Subject and topic were not recorded by this legacy flow."}</p>
@@ -27,10 +28,10 @@ function PracticeRecord({ item }: { item: Extract<SavedProfileHistoryItem, { kin
       {revealed && <div className="cumulative-writing"><p>{details.reflection!.reflectionText || "No reflection recorded."}</p><p>Surprised by the results: {details.reflection!.surprisedByResults === null ? "Not recorded" : details.reflection!.surprisedByResults ? "Yes" : "No"}.</p></div>}
     </HistoryCheckpoint>;
 }
-function AssessmentRecord({ record }: { record: LegacyAssessmentRecord }) {
+function AssessmentRecord({ record, hidden }: { record: LegacyAssessmentRecord; hidden: boolean }) {
   const [revealedRecord, setRevealedRecord] = useState<LegacyAssessmentRecord | null>(null), evidence = record.evidence;
   const revealed = revealedRecord === record;
-  return <HistoryCheckpoint historyKey={`assessment:${record.id}`} source="SAVED TEST ME ASSESSMENT · LEGACY SNAPSHOT" title={`Test Me · ${date(evidence.completedAt)}`}
+  return <HistoryCheckpoint hidden={hidden} historyKey={`assessment:${record.id}`} source="SAVED TEST ME ASSESSMENT · LEGACY SNAPSHOT" title={`Test Me · ${date(evidence.completedAt)}`}
     context={[...new Set(evidence.observations.map(o => [o.context.subject, o.context.topic].filter(Boolean).join(" / ")).filter(Boolean))].join(" · ") || "Subject and topic not recorded"}
     methods={[...new Set(evidence.observations.map(o => getMethodName(o.methodId)))].join(", ")} detailLabel="View Test Me session results" verification={evidence.observations.some(o => o.phase === "match")}>
     <p>Recorded/saved date: {evidence.recordedAt ? date(evidence.recordedAt) : "Not recorded"}. This is not substituted for a missing completion date.</p>
@@ -51,9 +52,9 @@ export default function ManualPracticeHistory({ state, view }: { state: ManualPr
     {state.loading && <p role="status">Loading Training history...</p>}
     {state.error && <p role="alert">{state.error}</p>}
     {!state.loading && !state.error && view.coverage === "complete" && history.length === 0 && <p>No saved Training results were found. Daily streak activity alone does not contain the method results.</p>}
-    <ol className="cumulative-history profile-journey" aria-label="Recorded learning journey">{history.map(item => <Fragment key={`${view.ownerUid}:${item.key}`}>
-      {item.kind === "individual" ? <PracticeRecord item={item} /> : <AssessmentRecord record={item.record} />}
-    </Fragment>)}</ol>
+    <LearningHistoryList key={view.ownerUid} items={history} renderItem={(item, hidden) => <Fragment key={`${view.ownerUid}:${item.key}`}>
+      {item.kind === "individual" ? <PracticeRecord item={item} hidden={hidden} /> : <AssessmentRecord record={item.record} hidden={hidden} />}
+    </Fragment>} />
     {state.hasMore && <button type="button" disabled={state.loading} onClick={state.loadMore}>Load more Training history</button>}
     <button type="button" disabled={state.loading} onClick={state.refresh}>Refresh Training history</button><p><Link to="/training">Return to Training to recover a pending save</Link></p>
   </div>;

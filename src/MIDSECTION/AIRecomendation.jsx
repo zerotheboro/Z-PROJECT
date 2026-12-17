@@ -291,7 +291,7 @@ export default function AIRecommendation() {
 
       setResult(validatedResult);
       window.dispatchEvent(new CustomEvent("edulience-ai-credits-changed", { detail: { uid: userRef.current?.uid } }));
-      const giftId = beginAISuggestionGift(owner);
+      const giftId = beginAISuggestionGift(owner, requestId, data.replayed === true);
       setGiftDelivery(giftId ? { owner, id: giftId } : null);
       setStep(4);
 

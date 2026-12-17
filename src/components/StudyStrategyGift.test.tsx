@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import StudyStrategyGift, { localStrategyGiftEnabled } from "./StudyStrategyGift";
+import StudyStrategyGift from "./StudyStrategyGift";
 
 const owner = { uid: "gift-synthetic-owner" };
 beforeEach(() => {
@@ -79,23 +79,23 @@ it("closes stale reveals on a new result or owner, stops audio, and never carrie
   expect(screen.queryByRole("link")).toBeNull();
   page.unmount(); expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
 });
-it("keeps production and non-loopback hosts on the unchanged presentation", () => {
-  const env = { DEV: true, PROD: false, VITE_AI_SUGGESTION_GIFT: "local-only" };
-  for (const hostname of ["localhost", "127.0.0.1", "[::1]"]) expect(localStrategyGiftEnabled(env, hostname)).toBe(true);
-  for (const invalid of [{ ...env, DEV: false }, { ...env, PROD: true }, { ...env, VITE_AI_SUGGESTION_GIFT: "" }])
-    expect(localStrategyGiftEnabled(invalid, "localhost")).toBe(false);
-  expect(localStrategyGiftEnabled(env, "edulience.space")).toBe(false);
-  expect(localStrategyGiftEnabled(env, "localhost.evil.example")).toBe(false);
-  vi.stubEnv("PROD", true);
+it("shows a clean gift with the existing mascot in production without configuration", () => {
+  vi.stubEnv("PROD", true); vi.stubEnv("VITE_AI_SUGGESTION_GIFT", "");
   const { container } = render(gift());
-  expect(screen.getByRole("link")).toBeTruthy(); expect(screen.queryByRole("button")).toBeNull();
-  expect(container.querySelector("audio")).toBeNull();
+  expect(screen.getByRole("button", { name: "Open your study suggestion" })).toBeTruthy();
+  expect(container.querySelector(".strategy-gift-mascot")?.getAttribute("src")).toContain("LOGO.png");
+  expect(container.querySelector(".strategy-gift-bow, .strategy-gift-seal")).toBeNull();
+  expect(screen.queryByText("E")).toBeNull(); expect(screen.queryByRole("button", { name: /replay/i })).toBeNull();
+});
+it("keeps restored or inactive recommendations directly accessible without a gift", () => {
+  render(<StudyStrategyGift owner={owner} identity="saved" methodName="Active Recall" active={false}><a href="/training">Start Training</a></StudyStrategyGift>);
+  expect(screen.getByRole("link", { name: "Start Training" })).toBeTruthy(); expect(screen.queryByRole("button")).toBeNull();
 });
 it("keeps the prototype motion scoped and provides a reduced-motion instant reveal", () => {
   const css = readFileSync("src/components/StudyStrategyGift.scss", "utf8");
   expect(css).toContain(".ai-adviser .strategy-gift");
   expect(css).toContain("prefers-reduced-motion: reduce");
   expect(css).toContain("transition: none !important; animation: none !important");
-  expect(css).toContain("width: min(220px, 100%)");
+  expect(css).toContain("width: min(220px, 78%)");
   expect(css).toContain("overflow: clip");
 });

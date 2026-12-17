@@ -1,0 +1,19 @@
+.cumulative-profile .profile-overview-carousel {
+  min-width: 0; margin-block: 1rem; border: 2px solid var(--darker-black); border-radius: var(--radius);
+  background: var(--energetic--yellow); box-shadow: var(--shadow); overflow: hidden;
+  .profile-overview-viewport { overflow: hidden; touch-action: pan-y; }
+  .profile-overview-track { display: flex; align-items: stretch; transition: transform .4s ease; }
+  .profile-overview-slide { flex: 0 0 100%; min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); }
+  h3 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); margin: 0 0 .75rem; }
+  .profile-overview-value { display: block; color: var(--darker-black); font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; overflow-wrap: anywhere; }
+  p { font-size: .9rem; line-height: 1.55; margin-bottom: 0; }
+  .profile-overview-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem; padding: .4rem; background: var(--lightblue); border-top: 2px solid var(--darker-black); }
+  button { width: 44px; min-height: 44px; padding: .25rem; border: 0; background: transparent; color: var(--darker-black); box-shadow: none; }
+  button:hover, button:active { background: var(--energetic--yellow); box-shadow: none; transform: none; }
+  .profile-overview-dots { display: flex; align-items: center; }
+  .profile-overview-dots button { width: clamp(24px, 6vw, 36px); }
+  .profile-overview-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--darker-black); opacity: .4; }
+  .profile-overview-dots [aria-current] span { opacity: 1; background: var(--energetic--yellow); outline: 1px solid var(--darker-black); }
+  .profile-overview-play { margin-inline-start: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cumulative-profile .profile-overview-carousel .profile-overview-track { transition: none; } }

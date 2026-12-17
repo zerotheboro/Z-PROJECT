@@ -60,7 +60,8 @@ describe("actual Learning Profile study strategy integration", () => {
     expect(screen.getByRole("region", { name: "Your Study Strategy" }).getAttribute("data-strategy-state")).toBe("ready");
     expect(section().getByRole("heading", { name: "Feynman Technique" })).toBeTruthy();
     expect(section().getAllByRole("article")).toHaveLength(1);
-    for (const name of ["Learning Overview", "Study Method Evidence", "Learning History", "Progress Over Time"]) expect(screen.getByRole("region", { name })).toBeTruthy();
+    for (const name of ["Learning Overview", "Study Method Evidence", "Learning History"]) expect(screen.getByRole("region", { name })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Progress Over Time" })).toBeNull();
     expect([...document.querySelectorAll(".profile-content > section")][0].id).toBe("your-study-strategy");
     expect(screen.queryByText("PRIVATE SYNTHETIC REFLECTION")).toBeNull();
     expect(section().queryByText(/ec9708-objective|session-|acceptedRevision|profileRevision/)).toBeNull();
@@ -210,8 +211,16 @@ describe("actual Learning Profile study strategy integration", () => {
     mocks.auth.currentUser = null; page.rerender(<App latest />); expect(screen.queryByRole("region", { name: "Your Study Strategy" })).toBeNull();
     await act(async () => pending.reject({ private: "PRIVATE LATE FAILURE" })); expect(screen.queryByText(/PRIVATE LATE FAILURE/)).toBeNull();
   });
-  it("keeps the entire local strategy panel out of production", async () => {
-    vi.stubEnv("DEV", false); mocks.local = false; render(<App latest />); await act(async () => {});
-    expect(screen.queryByRole("region", { name: "Your Study Strategy" })).toBeNull();
+  it("shows curriculum-based strategy in production without enabling local evidence or previews", async () => {
+    vi.stubEnv("DEV", false); vi.stubEnv("PROD", true); mocks.local = false;
+    render(<App latest />); await ready();
+    expect(mocks.read).not.toHaveBeenCalled();
+    expect(section().getByLabelText("Economics topic")).toHaveProperty("value", "1.5");
+    expect(personal().textContent).toContain("No qualified personal assessment evidence");
+    expect(section().getByText("Why this method?")).toBeTruthy();
+    expect(section().getByRole("link", { name: /Practise with/ }).getAttribute("href")).toMatch(/^\/training\/choose\?economics=1\.5&studyMethod=/);
+    expect(screen.queryByRole("link", { name: /synthetic student preview/i })).toBeNull();
+    fireEvent.click(section().getByRole("link", { name: /Practise with/ }));
+    expect(screen.getByText("Individual Training setup")).toBeTruthy();
   });
 });

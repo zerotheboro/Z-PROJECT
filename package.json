@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
+    "build:android:web": "node scripts/build-android.mjs",
+    "android:sync": "npm run build:android:web && cap sync android",
     "build:backend": "node scripts/build-backend.mjs",
     "typecheck:backend": "tsc -p tsconfig.backend.json --noEmit",
     "typecheck": "tsc --noEmit",
@@ -26,6 +28,11 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@capacitor-firebase/authentication": "8.7.0",
+    "@capacitor/android": "8.7.1",
+    "@capacitor/app": "8.0.0",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/keyboard": "8.0.0",
     "@paddle/paddle-js": "^1.6.5",
     "@paddle/paddle-node-sdk": "^3.10.0",
     "cors": "^2.8.6",
@@ -41,6 +48,7 @@
     "sass": "^1.94.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.7.1",
     "@eslint/js": "^9.39.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.2",

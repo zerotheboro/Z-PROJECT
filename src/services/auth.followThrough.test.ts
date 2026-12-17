@@ -7,13 +7,17 @@ import { createTrainingDraft } from "../quiz/trainingProgress";
 
 const mocks = vi.hoisted(() => ({
   auth: { currentUser: { uid: "strategy-student-a" } },
-  signIn: vi.fn(), signOut: vi.fn(), create: vi.fn(), unsubscribe: vi.fn(),
+  signIn: vi.fn(), nativeSignIn: vi.fn(), credentialSignIn: vi.fn(), googleCredential: vi.fn(), platform: "web",
+  signOut: vi.fn(), create: vi.fn(), unsubscribe: vi.fn(),
   listener: null as ((user: { uid: string } | null) => void) | null
 }));
 vi.mock("../firebase", () => ({ auth: mocks.auth }));
+vi.mock("@capacitor/core", () => ({ Capacitor: { getPlatform: () => mocks.platform } }));
+vi.mock("@capacitor-firebase/authentication", () => ({ FirebaseAuthentication: { signInWithGoogle: mocks.nativeSignIn } }));
 vi.mock("./user", () => ({ createUserIfNeeded: mocks.create }));
 vi.mock("firebase/auth", () => ({
-  GoogleAuthProvider: class {}, signInWithPopup: mocks.signIn, signOut: mocks.signOut,
+  GoogleAuthProvider: class { static credential = mocks.googleCredential; }, signInWithPopup: mocks.signIn,
+  signInWithCredential: mocks.credentialSignIn, signOut: mocks.signOut,
   onAuthStateChanged: (_auth: unknown, listener: typeof mocks.listener) => { mocks.listener = listener; return mocks.unsubscribe; }
 }));
 import { getCurrentUser, loginWithGoogle, logoutUser, subscribeToAuth } from "./auth";
@@ -28,7 +32,8 @@ function seed() {
 beforeEach(() => {
   vi.stubEnv("DEV", true); vi.clearAllMocks(); resetStudyFollowThroughSession(); resetProgressPilot();
   mocks.auth.currentUser = { uid: FOLLOW_UID }; mocks.listener = null;
-  mocks.signIn.mockReset(); mocks.signOut.mockReset(); mocks.create.mockReset();
+  mocks.platform = "web"; mocks.signIn.mockReset(); mocks.nativeSignIn.mockReset();
+  mocks.credentialSignIn.mockReset(); mocks.googleCredential.mockReset(); mocks.signOut.mockReset(); mocks.create.mockReset();
   mocks.create.mockResolvedValue(undefined); mocks.signOut.mockResolvedValue(undefined); seed();
 });
 afterEach(() => { resetStudyFollowThroughSession(); resetProgressPilot(); vi.unstubAllEnvs(); });
@@ -55,6 +60,26 @@ it("preserves the existing login and user-creation contract while clearing local
   expect(mocks.create).toHaveBeenCalledExactlyOnceWith(next);
   expect(getStudyComparison(mocks.auth.currentUser, "1.5")).toBeNull();
   expect(readProgressPilot(mocks.auth.currentUser, "auth-pilot-session")).toBeNull();
+});
+it("uses native Google sign-in and the existing Firebase user on Android", async () => {
+  mocks.platform = "android";
+  const next = { uid: "student-android" };
+  mocks.nativeSignIn.mockResolvedValue({ credential: { idToken: "synthetic-native-token" } });
+  mocks.googleCredential.mockReturnValue({ synthetic: true });
+  mocks.credentialSignIn.mockResolvedValue({ user: next });
+  expect(await loginWithGoogle()).toBe(next);
+  expect(mocks.nativeSignIn).toHaveBeenCalledWith({ skipNativeAuth: true });
+  expect(mocks.googleCredential).toHaveBeenCalledWith("synthetic-native-token");
+  expect(mocks.credentialSignIn).toHaveBeenCalledWith(mocks.auth, { synthetic: true });
+  expect(mocks.signIn).not.toHaveBeenCalled();
+  expect(mocks.create).toHaveBeenCalledExactlyOnceWith(next);
+});
+it("does not create a user when native Google sign-in returns no credential", async () => {
+  mocks.platform = "android";
+  mocks.nativeSignIn.mockResolvedValue({ credential: null });
+  await expect(loginWithGoogle()).rejects.toThrow("ID token");
+  expect(mocks.credentialSignIn).not.toHaveBeenCalled();
+  expect(mocks.create).not.toHaveBeenCalled();
 });
 it("clears before a failed login and does not create an unauthenticated user", async () => {
   mocks.signIn.mockRejectedValue(new Error("synthetic login failure"));

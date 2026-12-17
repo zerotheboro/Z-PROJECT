@@ -31,3 +31,14 @@ dist-stage2
 # Private local account chat allowance receipts; never commit or deploy.
 .local-profile-chat-state/
 .local-experiment-state/
+.npm-android-cache/
+dist-android/
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/google-services.json
+*.keystore
+*.jks

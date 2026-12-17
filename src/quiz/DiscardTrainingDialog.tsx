@@ -2,6 +2,7 @@ import discard from "../image/discard.svg"
 type Props = {
   busy?: boolean;
   error?: string | null;
+  startNew?: boolean;
   onCancel: () => void;
   onConfirm: () => void;
 };
@@ -9,6 +10,7 @@ type Props = {
 function DiscardTrainingDialog({
   busy = false,
   error,
+  startNew = false,
   onCancel,
   onConfirm
 }: Props) {
@@ -24,13 +26,13 @@ function DiscardTrainingDialog({
         aria-labelledby="discard-training-title"
       > <img src={discard}/>
         <h2 id="discard-training-title">
-          Discard current training?
+          {startNew ? "Start new training?" : "Discard current training?"}
         </h2>
 
         <p>
-          This will delete your unfinished training session.
+          {startNew ? "Your unfinished session will be discarded so you can choose another topic or study method." : <>This will delete your unfinished training session.
           <br />
-          Your Learning Profile and completed assessment history will not be affected.
+          Your Learning Profile and completed assessment history will not be affected.</>}
         </p>
 
         {error && (
@@ -54,7 +56,7 @@ function DiscardTrainingDialog({
             disabled={busy}
             onClick={onConfirm}
           >
-            {busy ? "Discarding..." : "Discard training"}
+            {busy ? "Discarding..." : startNew ? "Start New" : "Discard training"}
           </button>
         </div>
       </section>

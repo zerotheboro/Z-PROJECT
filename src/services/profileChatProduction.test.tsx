@@ -6,7 +6,6 @@ import type {User} from "firebase/auth";
 import ProfileAssistantLayout from "../components/ProfileAssistantLayout";
 import {profileChatBase,profileChatSessionAccess} from "./profileChat";
 import {profileChatConsent,setProfileChatConsent} from "./profileChatConsent";
-import ProfileChatPrivacy from "../components/ProfileChatPrivacy";
 const mocks=vi.hoisted(()=>({auth:{currentUser:null as User|null},fetch:vi.fn()}));
 vi.mock("../firebase",()=>({auth:mocks.auth}));
 vi.mock("./localTrainingCompletionConfig",()=>({localCompletionConfig:()=>null}));
@@ -33,7 +32,7 @@ it.each(["free","premium"])("routes %s directly to Render, automatically retriev
 it("uses the Render route in production builds even if a local testing API override remains configured",()=>{
   vi.stubEnv("PROD",true);vi.stubEnv("VITE_PROFILE_CHAT","mock-local");vi.stubEnv("VITE_PROFILE_CHAT_API_BASE_URL","http://127.0.0.1:18086");expect(profileChatBase()).toBe("https://z-project-ba3t.onrender.com");
 });
-it("remembers consent through collapse and remount, and withdraws from account privacy",async()=>{
+it("remembers consent through collapse and remount, and withdraws within Chat privacy",async()=>{
   mocks.fetch.mockImplementation(async(url)=>url.endsWith("/access")?ok({...meta,sharedCredits:credits()}):ok({...meta,facts:[],limitations:[],state:{suggestions:[]}}));
   const page=render(<ProfileAssistantLayout context={context()}>Profile</ProfileAssistantLayout>);
   fireEvent.click(screen.getByRole("button",{name:"AI chat"}));
@@ -41,10 +40,10 @@ it("remembers consent through collapse and remount, and withdraws from account p
   expect(profileChatConsent("free")).toBe(true);
   fireEvent.click(screen.getByRole("button",{name:"Collapse profile chat"}));fireEvent.click(screen.getByRole("button",{name:"AI chat"}));
   expect(screen.queryByRole("button",{name:"Agree and continue"})).toBeNull();page.unmount();
-  render(<><ProfileChatPrivacy ownerUid="free"/><ProfileAssistantLayout context={context()}>Profile</ProfileAssistantLayout></>);
+  render(<ProfileAssistantLayout context={context()}>Profile</ProfileAssistantLayout>);
   fireEvent.click(screen.getByRole("button",{name:"AI chat"}));await screen.findByText(/Ask me about your learning progress/);
   expect(screen.queryByRole("button",{name:"Agree and continue"})).toBeNull();
-  fireEvent.click(screen.getByText("AI privacy"));fireEvent.click(screen.getByRole("button",{name:"Withdraw AI sharing consent"}));
+  fireEvent.click(screen.getByText("Privacy information"));fireEvent.click(screen.getByRole("button",{name:"Withdraw AI sharing consent"}));
   expect(profileChatConsent("free")).toBe(false);expect(screen.getByRole("button",{name:"Agree and continue"})).toBeTruthy();
   expect(screen.getByRole("button",{name:"Send"}).hasAttribute("disabled")).toBe(true);
   expect(mocks.fetch.mock.calls.filter(([,init])=>init.method==="POST")).toHaveLength(0);

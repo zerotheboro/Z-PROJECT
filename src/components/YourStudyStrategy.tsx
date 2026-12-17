@@ -110,7 +110,7 @@ export default function YourStudyStrategy({ ownerUid, snapshot, refresh, policyP
   // Human-readable labels only; the unchanged engine validates the evidence.
   const objectiveLabels = useMemo(() => r ? new Map(mapTopicLearningContent(requireEconomicsPack(topicId)).objectives.map(o => [o.id, o.label])) : null, [r, topicId]);
   const follow = useStudyFollowThrough(ownerUid, topicId, source, Boolean(import.meta.env.DEV && state.visible && !state.loading && r && acceptedResult?.status === "recommended"), decisionContext);
-  if (!import.meta.env.DEV || !state.visible) return null;
+  if (!state.visible) return null;
   const retry = refresh ?? state.refresh;
   return <section className="study-strategy" id="your-study-strategy" aria-labelledby={`${id}-heading`} aria-busy={Boolean(topicId && state.loading)} data-strategy-state={status}>
     <h2 id={`${id}-heading`}>Your Study Strategy</h2>

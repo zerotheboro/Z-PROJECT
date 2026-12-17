@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Edulience</string>
+    <string name="title_activity_main">Edulience</string>
+    <string name="package_name">space.edulience.app</string>
+    <string name="custom_url_scheme">space.edulience.app</string>
+</resources>

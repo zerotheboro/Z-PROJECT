@@ -49,6 +49,10 @@ export function revealProfileSession(root: HTMLElement, checkpoint: string): HTM
   const target = [...root.querySelectorAll<HTMLElement>("[data-history-key]")]
     .find(entry => entry.id === profileSessionElementId(checkpoint) && entry.dataset.historyKey === checkpoint);
   if (!target) return null;
+  if (target.hidden) {
+    target.hidden = false;
+    target.dispatchEvent(new Event("edulience-profile-history-reveal", { bubbles: true }));
+  }
   target.querySelector("details")?.setAttribute("open", "");
   for (let ancestor = target.parentElement; ancestor && ancestor !== root; ancestor = ancestor.parentElement) {
     if (ancestor.tagName === "DETAILS") ancestor.setAttribute("open", "");

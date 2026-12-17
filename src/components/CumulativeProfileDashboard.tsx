@@ -9,6 +9,8 @@ import type { CumulativeProfileSnapshot } from "../services/cumulativeProfileRea
 import { ProfileIcon, ProfileSectionSelector, ProfileSectionTitle, TaskScoreBar } from "./ProfileVisuals";
 import ProfileAssistantLayout from "./ProfileAssistantLayout";
 import HistoryCheckpoint from "./HistoryCheckpoint";
+import LearningHistoryList from "./LearningHistoryList";
+import { displayableProgressSeries } from "./profileProgressVisibility";
 import { cumulativeProfileAssistantContext } from "../services/profileAssistantContext";
 import "./CumulativeProfile.scss";
 
@@ -122,7 +124,6 @@ function MethodComparison({ progress }: { progress: ProgressSeries[] }) {
 
 export default function CumulativeProfileDashboard({ data, refresh, strategy, ownerUid = null }: { data: CumulativeProfileSnapshot; refresh: () => void; strategy?: ReactNode; ownerUid?: string | null }) {
   const chat = useMemo(() => cumulativeProfileAssistantContext(ownerUid, data), [ownerUid, data]);
-  const [historyLimit, setHistoryLimit] = useState(10);
   const [methodOpen, setMethodOpen] = useState<string | null>(null);
   const [subject, setSubject] = useState("");
   const [topic, setTopic] = useState("");
@@ -135,7 +136,7 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy, ow
     .map(o => o.context.topic))].sort(), [allObservations, subject]);
   const filtered = Boolean(subject || topic);
   const history = useMemo(() => data.history.filter(entry => !filtered || entry.evidence.observations.some(matches)), [data.history, filtered, matches]);
-  const progress = useMemo(() => data.coverageComplete ? data.progress.filter(series => matches(series.group)) : [], [data.progress, data.coverageComplete, matches]);
+  const progress = useMemo(() => data.coverageComplete ? data.progress.filter(series => matches(series.group) && displayableProgressSeries(series)) : [], [data.progress, data.coverageComplete, matches]);
   const visibleMethods = useMemo(() => new Set(allObservations.filter(matches).map(o => o.methodId)), [allObservations, matches]);
   const methodRecords = useMemo(() => {
     const records = new Map<LearningObservation["methodId"], { observations: LearningObservation[]; topics: Set<string>; sessionIds: Set<string> }>();
@@ -148,14 +149,14 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy, ow
     }
     return records;
   }, [history, matches]);
-  const resetDisplay = () => { setHistoryLimit(10); setMethodOpen(null); };
+  const resetDisplay = () => { setMethodOpen(null); };
   const summary = data.summary;
   const fixture = data.preview?.source === "synthetic-fixture";
   const completionLabel = data.latestKnownCompletion !== null ? dateLabel(data.latestKnownCompletion)
     : data.history.some(item => item.serverRecorded) ? "Completion date unknown"
       : summary && summary.sessionCount > 0 ? "Completion dates unavailable in readable evidence" : "No server-recorded sessions";
   return <main className="cumulative-profile" id="cumulative-profile-main" tabIndex={-1}>
-    <ProfileAssistantLayout context={chat}><ProfileSectionSelector active={activeSection} onSelect={setActiveSection} />
+    <ProfileAssistantLayout context={chat}><ProfileSectionSelector active={activeSection} onSelect={setActiveSection} showProgress={progress.length > 0} />
     <header className="cumulative-hero">
       <div><p className="cumulative-eyebrow">YOUR LEARNING PROFILE <span className="profile-status-pill">{fixture ? "SYNTHETIC DEMO" : "LOCAL DEMO"}</span></p>
       <h1>Your learning, over time</h1>
@@ -255,8 +256,7 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy, ow
     <section id="learning-history" aria-labelledby="history-title"><ProfileSectionTitle number="03" title="Learning History" id="history-title" description="Your available Test Me and individual practice history appears here. Some older records may contain less detail." />
       {data.history.length === 0 && <p>No readable completed history yet.</p>}
       {data.history.length > 0 && history.length === 0 && <p>No recorded sessions match these filters.</p>}
-      <p role="status">Showing {Math.min(historyLimit, history.length)} of {history.length} readable history records{filtered ? " matching these filters" : ""}.</p>
-      <ol className="cumulative-history profile-journey" aria-label="Recorded learning journey">{history.slice(0, historyLimit).map(entry => <HistoryCheckpoint key={entry.evidence.sessionId} historyKey={entry.evidence.sessionId}
+      <LearningHistoryList key={`${ownerUid}:${subject}:${topic}`} items={history} renderItem={(entry, hidden) => <HistoryCheckpoint hidden={hidden} key={entry.evidence.sessionId} historyKey={entry.evidence.sessionId}
         title={`${modeLabel(entry.evidence.mode)} · ${dateLabel(entry.evidence.completedAt)}`} source={fixture ? "SYNTHETIC DEMO" : entry.serverRecorded ? entry.evidence.provenance.kind === "native" ? "RECORDED NATIVE EVIDENCE" : "HISTORICAL EVIDENCE" : "EARLIER SNAPSHOT"}
         context={[...new Set(entry.evidence.observations.map(o => [o.context.subject, o.context.topic].filter(Boolean).join(" / ")).filter(Boolean))].join(" · ") || "Subject and topic not recorded"}
         methods={[...new Set(entry.evidence.observations.map(o => getMethodName(o.methodId)))].join(", ")} detailLabel="View session observations and details" verification={entry.evidence.observations.some(o => o.phase === "match")}>
@@ -270,17 +270,15 @@ export default function CumulativeProfileDashboard({ data, refresh, strategy, ow
         </li>)}</ul>
           <ul className="cumulative-observations">{entry.evidence.observations.filter(matches).map(o => <Observation key={o.observationId} observation={o} exposure={data.exposure.get(o.observationId)?.content} />)}</ul>
           <PrivateSessionDetails entry={entry} />
-      </HistoryCheckpoint>)}</ol>
-      {historyLimit < history.length && <button type="button" onClick={() => setHistoryLimit(value => value + 10)}>Show 10 more history records</button>}
+      </HistoryCheckpoint>} />
     </section>
 
-    <section id="learning-progress" aria-labelledby="progress-title"><ProfileSectionTitle number="04" title="Progress Over Time" id="progress-title" description="Look for patterns in genuinely comparable tasks." />
+    {progress.length > 0 && <section id="learning-progress" aria-labelledby="progress-title"><ProfileSectionTitle number="04" title="Progress Over Time" id="progress-title" description="Look for patterns in genuinely comparable tasks." />
       <p>These charts show recorded accuracy on comparable tasks, not a mastery score. Some saved history cannot be compared fairly, so it stays in Learning History without becoming a trend. Unlike the latest-snapshot view, this cumulative view can chart comparable observations across sessions.</p>
-      {progress.length === 0 ? <div className="cumulative-notice"><h3>Not enough comparable results yet.</h3><p>Your practice sessions are saved. As you complete more comparable assessments, your progress trends will appear here.</p></div>
-        : <div className="cumulative-grid">{progress.map(series => <ProgressChart key={series.key} series={series} />)}</div>}
+      <div className="cumulative-grid">{progress.map(series => <ProgressChart key={series.key} series={series} />)}</div>
       {summary && data.coverageComplete && <p>{summary.observationCount} observations recorded</p>}
       <p>A change in task accuracy does not by itself prove a learning gain or that a particular method caused it.</p>
-    </section>
+    </section>}
     </ProfileAssistantLayout>
   </main>;
 }

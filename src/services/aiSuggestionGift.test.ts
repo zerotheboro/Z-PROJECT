@@ -5,14 +5,19 @@ beforeEach(() => { vi.stubEnv("DEV", true); vi.stubEnv("PROD", false); vi.stubEn
 afterEach(() => vi.unstubAllEnvs());
 it("persists delivery/reveal identity per account without storing recommendations or learning data", () => {
   const a = { kind: "user" as const, uid: "synthetic-a" }, b = { kind: "user" as const, uid: "synthetic-b" };
-  const id = beginAISuggestionGift(a)!;
+  const id = beginAISuggestionGift(a, "request-one")!;
   revealAISuggestionGift(b, id);
   expect(localStorage.getItem("edulience.aiSuggestionGift.v1.user:synthetic-a")).toContain('"delivered"');
   revealAISuggestionGift(a, id);
   expect(localStorage.getItem("edulience.aiSuggestionGift.v1.user:synthetic-a")).toContain('"revealed"');
-  const next = beginAISuggestionGift(a); expect(next).not.toBe(id);
-  expect(beginAISuggestionGift(b)).not.toBe(next);
+  expect(beginAISuggestionGift(a, "request-one")).toBeNull();
+  const next = beginAISuggestionGift(a, "request-two"); expect(next).not.toBe(id);
+  expect(beginAISuggestionGift(b, "request-three")).not.toBe(next);
 });
-it("never begins a gift outside the explicit localhost development gate", () => {
-  vi.stubEnv("PROD", true); expect(beginAISuggestionGift({ kind: "guest" })).toBeNull(); expect(localStorage.length).toBe(0);
+it("supports ordinary production delivery but skips cached responses and already delivered identities", () => {
+  vi.stubEnv("PROD", true); vi.stubEnv("VITE_AI_SUGGESTION_GIFT", "");
+  const owner = { kind: "user" as const, uid: "synthetic" };
+  expect(beginAISuggestionGift(owner, "cached", true)).toBeNull(); expect(localStorage.length).toBe(0);
+  expect(beginAISuggestionGift(owner, "fresh")).toBe("fresh"); expect(beginAISuggestionGift(owner, "fresh")).toBeNull();
+  expect(beginAISuggestionGift(owner, "second")).toBe("second"); expect(beginAISuggestionGift(owner, "fresh")).toBeNull();
 });

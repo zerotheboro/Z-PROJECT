@@ -3,7 +3,6 @@ import wayofgroups from "../image/Library.png";
 import quiz from "../image/training rock.png";
 import Home from "../image/Home button.png";
 import Short from "../image/short-icon.png";
-import ProfileChatPrivacy from "../components/ProfileChatPrivacy";
 
 import {
   NavLink,
@@ -284,8 +283,6 @@ function NAV() {
             >
               Learning profile
             </button>
-
-            <ProfileChatPrivacy ownerUid={user.uid} />
 
             <button
               type="button"

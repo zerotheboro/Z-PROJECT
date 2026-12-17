@@ -8,13 +8,15 @@ import {
   fireEvent,
   render,
   screen,
-  within
+  within,
+  waitFor
 } from "@testing-library/react";
 
 import {
   MemoryRouter,
   Route,
-  Routes
+  Routes,
+  useLocation
 } from "react-router-dom";
 
 import {
@@ -154,6 +156,7 @@ vi.mock("../services/billing", () => ({
 }));
 
 import Training from "./Training";
+import DiscardTrainingDialog from "../quiz/DiscardTrainingDialog";
 
 afterEach(() => {
   cleanup();
@@ -213,6 +216,10 @@ beforeEach(() => {
   billingMocks.redirect.mockReset();
 });
 
+function TrainingDestination({ name }: { name: string }) {
+  const location = useLocation();
+  return <><p>{name}</p><output aria-label="Training destination">{location.pathname}{location.search}</output></>;
+}
 function renderTraining() {
   return render(
     <MemoryRouter
@@ -225,11 +232,11 @@ function renderTraining() {
         />
         <Route
           path="/training/assessment"
-          element={<p>Assessment route</p>}
+          element={<TrainingDestination name="Assessment route" />}
         />
         <Route
           path="/training/choose"
-          element={<p>Choose route</p>}
+          element={<TrainingDestination name="Choose route" />}
         />
       </Routes>
     </MemoryRouter>
@@ -246,14 +253,16 @@ describe("training entry choices", () => {
     const daily = screen.getByText("DAILY TRAINING");
     const premium = screen.getByRole("button", { name: "Sign in to upgrade" });
     expect(testMe.compareDocumentPosition(individual) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    if (width <= 720) {
-      expect(individual.compareDocumentPosition(daily) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(daily.compareDocumentPosition(premium) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(screen.getByRole("region", { name: "Study content options" }).closest(".training-hero")).toBeTruthy();
-    } else {
-      expect(daily.compareDocumentPosition(testMe) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(screen.getByRole("region", { name: "Study content options" }).closest(".training-hero")).toBeNull();
-    }
+    expect(daily.closest(".training-streak-card")?.parentElement?.id).toBe("training-hub");
+    expect(document.querySelector(".training-hero")).toBeNull();
+    expect(screen.queryByRole("heading",{name:"Train how you learn."})).toBeNull();
+    expect(daily.compareDocumentPosition(testMe) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(individual.compareDocumentPosition(premium) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const selection = screen.getByRole("region", { name: "Training selection" });
+    expect(selection.contains(screen.getByRole("region", { name: "Study content options" }))).toBe(true);
+    expect(selection.contains(testMe)).toBe(true);expect(selection.contains(individual)).toBe(true);
+    expect(screen.getByText("Longest streak: 5 days").closest(".training-streak-card")).toBeTruthy();
+    expect(screen.getByText("Total active days: 8").closest(".training-streak-card")).toBeTruthy();
     expect(screen.getAllByText("DAILY TRAINING")).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Start assessment" })).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Choose methods" })).toHaveLength(1);
@@ -293,6 +302,75 @@ describe("training entry choices", () => {
         name: "Individual methods"
       })
     ).toBeTruthy();
+  });
+  it("keeps Economics content selected when opening Individual Methods without consuming quota", async () => {
+    renderTraining();
+    fireEvent.change(screen.getByRole("combobox",{name:"Training subject"}),{target:{value:"9708"}});
+    fireEvent.change(screen.getByRole("combobox",{name:"Economics topic"}),{target:{value:"2.2"}});
+    fireEvent.click(screen.getByRole("button",{name:"Choose methods"}));
+    await screen.findByText("Choose route");
+    expect(screen.getByLabelText("Training destination").textContent).toBe("/training/choose?economics=2.2");
+    expect(accessMocks.start).not.toHaveBeenCalled();
+  });
+  it("keeps General Training valid immediately without another Next action", async () => {
+    renderTraining();
+    expect(screen.getByRole("combobox",{name:"Training subject"})).toHaveProperty("value","general");
+    expect(screen.queryByRole("button",{name:/^Next$/i})).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:"Start assessment"}));
+    await screen.findByText("Assessment route");
+    expect(accessMocks.start.mock.calls[0][0]).not.toHaveProperty("economicsTopicId");
+  });
+  it("shows recovery rather than new-session choices while a saved session is loading", () => {
+    draftMocks.state.loading=true;renderTraining();
+    expect(screen.getByRole("status").textContent).toContain("Loading your Training");
+    expect(screen.queryByRole("combobox",{name:"Training subject"})).toBeNull();
+    expect(screen.queryByRole("button",{name:"Start assessment"})).toBeNull();
+  });
+  it("reveals content and both modes in the same panel only after the existing discard succeeds", async () => {
+    const draft=createTrainingDraft({owner:{kind:"guest"},mode:"manual",selectedMethods:["feynman"]});
+    draftMocks.state.validation={valid:true,draft};
+    draftMocks.state.reload.mockImplementation(()=>{
+      draftMocks.state.loading=true;draftMocks.state.validation=null;draftMocks.state.owner={kind:"guest"};
+    });
+    renderTraining();
+    const panel=screen.getByRole("region",{name:"Training selection"});
+    expect(within(panel).getAllByRole("button").map(b=>b.textContent?.trim())).toEqual(["Start New Training","Continue Session"]);
+    expect(within(panel).getByRole("button",{name:"Start New Training"}).classList.contains("secondary-action")).toBe(true);
+    expect(within(panel).getByText("Continue your saved session or start fresh with another topic or method.")).toBeTruthy();
+    expect(within(panel).queryByRole("combobox",{name:"Training subject"})).toBeNull();
+    expect(within(panel).queryByRole("button",{name:"Start assessment"})).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:"Start New Training"}));
+    expect(screen.getByRole("heading",{name:"Start new training?"})).toBeTruthy();
+    expect(screen.getByText("Your unfinished session will be discarded so you can choose another topic or study method.")).toBeTruthy();
+    expect(draftMocks.discard).not.toHaveBeenCalled();
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:"Start New"}));
+    await screen.findByRole("combobox",{name:"Training subject"});
+    expect(screen.getByRole("region",{name:"Training selection"})).toBe(panel);
+    expect(draftMocks.discard).toHaveBeenCalledWith(draftMocks.state.owner,draft.sessionId);
+    expect(draftMocks.state.reload).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("heading",{name:"Continue Learning"})).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(within(panel).getByRole("button",{name:"Choose methods"})).toBeTruthy();
+    expect(accessMocks.start).not.toHaveBeenCalled();
+    const confirm=vi.spyOn(window,"confirm");
+    fireEvent.click(screen.getByRole("button",{name:"Start assessment"}));await screen.findByText("Assessment route");
+    expect(confirm).not.toHaveBeenCalled();expect(accessMocks.start).toHaveBeenCalledTimes(1);confirm.mockRestore();
+  });
+  it("preserves the unfinished session and original discard error when deletion fails", async () => {
+    const draft=createTrainingDraft({owner:{kind:"guest"},mode:"manual",selectedMethods:["feynman"]});
+    draftMocks.state.validation={valid:true,draft};draftMocks.discard.mockRejectedValueOnce(new Error("offline"));
+    renderTraining();fireEvent.click(screen.getByRole("button",{name:"Start New Training"}));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button",{name:"Start New"}));
+    await waitFor(()=>expect(screen.getByRole("alert").textContent).toContain("Cloud deletion failed"));
+    expect(screen.getByRole("heading",{name:"Continue Learning"})).toBeTruthy();
+    expect(screen.queryByRole("combobox",{name:"Training subject"})).toBeNull();
+    expect(draftMocks.state.reload).not.toHaveBeenCalled();expect(accessMocks.start).not.toHaveBeenCalled();
+  });
+  it("preserves the original discard dialog for existing assessment flows",()=>{
+    render(<DiscardTrainingDialog onCancel={vi.fn()} onConfirm={vi.fn()}/>);
+    expect(screen.getByRole("heading",{name:"Discard current training?"})).toBeTruthy();
+    expect(screen.getByRole("button",{name:"Discard training"})).toBeTruthy();
+    expect(screen.queryByRole("button",{name:"Start New"})).toBeNull();
   });
 
   it("shows persisted daily streak status", () => {
@@ -690,7 +768,7 @@ describe("training entry choices", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Continue training"
+        name: "Continue Learning"
       })
     ).toBeTruthy();
     expect(
@@ -704,12 +782,12 @@ describe("training entry choices", () => {
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Discard current training"
+        name: "Start New Training"
       })
     );
     expect(
       screen.getByRole("heading", {
-        name: "Discard current training?"
+        name: "Start new training?"
       })
     ).toBeTruthy();
 
@@ -720,8 +798,10 @@ describe("training entry choices", () => {
     );
     expect(draftMocks.discard).not.toHaveBeenCalled();
     expect(
-      screen.getByRole("button", { name: "Resume" })
+      screen.getByRole("button", { name: "Continue Session" })
     ).toBeTruthy();
+    expect(draftMocks.state.validation).toEqual({valid:true,draft});
+    expect(draft.currentMethod).toBe("feynman");expect(draft.section).toBe(4);
   });
 
   it("routes Resume to the matching saved assessment session", () => {
@@ -740,10 +820,12 @@ describe("training entry choices", () => {
 
     renderTraining();
     fireEvent.click(screen.getByRole("button", {
-      name: "Resume"
+      name: "Continue Session"
     }));
 
     expect(screen.getByText("Assessment route"))
       .toBeTruthy();
+    expect(screen.getByLabelText("Training destination").textContent).toBe(`/training/assessment?resume=${encodeURIComponent(draft.sessionId)}`);
+    expect(accessMocks.start).not.toHaveBeenCalled();expect(draftMocks.discard).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { connectAuthEmulator, getAuth } from "firebase/auth";
+import { connectAuthEmulator, getAuth, indexedDBLocalPersistence, initializeAuth } from "firebase/auth";
+import { Capacitor } from "@capacitor/core";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions } from "firebase/functions";
 import { localCompletionConfig } from "./services/localTrainingCompletionConfig";
@@ -11,7 +12,9 @@ const app = localCompletion
   ? initializeApp({ projectId: localCompletion.projectId, apiKey: "demo-local-only", authDomain: "localhost" }, "edulience-local-phase2b")
   : initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
+export const auth = Capacitor.isNativePlatform()
+  ? initializeAuth(app, { persistence: indexedDBLocalPersistence })
+  : getAuth(app);
 
 export const db = getFirestore(app);
 

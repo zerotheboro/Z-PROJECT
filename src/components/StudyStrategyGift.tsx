@@ -1,12 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import "./StudyStrategyGift.scss";
-
-export function localStrategyGiftEnabled(env: Readonly<Record<string, unknown>> = import.meta.env,
-  hostname = typeof window === "undefined" ? "" : window.location.hostname) {
-  return env.DEV === true && env.PROD !== true && env.VITE_AI_SUGGESTION_GIFT === "local-only" &&
-    ["localhost", "127.0.0.1", "[::1]"].includes(hostname);
-}
+import mascot from "../image/LOGO.png";
 
 // Geometry, colors and opening movement adapted from the owner's existing
 // review/edulience_strategy_gift_demo.html. No recommendation is generated here.
@@ -22,7 +17,7 @@ const sparks = Array.from({ length: 32 }, (_, i) => {
 export default function StudyStrategyGift({ owner, identity, methodName, children, onReveal, active = true }: {
   owner: object | null; identity: string; methodName: string; children: ReactNode; onReveal?: () => boolean | void; active?: boolean;
 }) {
-  const enabled = active && localStrategyGiftEnabled(), id = useId(), audio = useRef<HTMLAudioElement>(null);
+  const enabled = active, id = useId(), audio = useRef<HTMLAudioElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [reveal, setReveal] = useState({ owner, identity, opened: false, instant: false });
   const [muted, setMuted] = useState(false);
@@ -53,14 +48,14 @@ export default function StudyStrategyGift({ owner, identity, methodName, childre
 
   return <div className={`strategy-gift${opened ? " strategy-gift--open" : ""}${opened && reveal.instant ? " strategy-gift--instant" : ""}`}>
     <div className="strategy-gift-stage" aria-hidden={opened || undefined}>
+      <img className="strategy-gift-mascot" src={mascot} alt="" aria-hidden="true" />
       <div className="strategy-gift-sparks" aria-hidden="true">
         {sparks.map((spark, i) => <span key={i} style={spark.style}>{spark.symbol}</span>)}
       </div>
       <button className="strategy-gift-button" type="button" disabled={opened} tabIndex={opened ? -1 : 0}
         aria-label="Open your study suggestion" aria-controls={`${id}-suggestion`} aria-expanded={opened} onClick={() => open(true)}>
         <span className="strategy-gift-lid" aria-hidden="true" />
-        <span className="strategy-gift-bow" aria-hidden="true" />
-        <span className="strategy-gift-body" aria-hidden="true"><span className="strategy-gift-ribbon-v" /><span className="strategy-gift-ribbon-h" /><span className="strategy-gift-seal">E</span></span>
+        <span className="strategy-gift-body" aria-hidden="true"><span className="strategy-gift-ribbon-v" /><span className="strategy-gift-ribbon-h" /></span>
       </button>
     </div>
     {!opened && <div className="strategy-gift-controls">
