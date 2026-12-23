@@ -1,0 +1,59 @@
+.training-page .training-streak-profile-panel {
+  min-height: 270px;
+  background: linear-gradient(135deg, #1a2634, #203e5f 72%);
+}
+.training-page .training-streak-profile-panel .training-streak-card {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.training-streak-profile-panel__switch { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.training-page .training-streak-profile-panel__switch button {
+  min-height: 44px;
+  margin: 0;
+  padding: .4rem .85rem;
+  border: 1px solid #20b2aa;
+  border-radius: 10px;
+  background: #1a2634;
+  color: #f5f5f5;
+  box-shadow: none;
+  font-size: .9rem;
+}
+.training-page .training-streak-profile-panel__switch button[aria-pressed="true"] { border-color: #ffd63a; background: #ffd63a; color: #1a2634; }
+.training-page .training-streak-profile-panel__switch button:focus-visible,
+.training-page .training-streak-profile-panel__profile button:focus-visible { outline: 3px solid #20b2aa; outline-offset: 3px; }
+.training-streak-profile-panel__view { min-height: 170px; animation: training-panel-enter .28s ease-out; }
+.training-streak-profile-panel__view[hidden] { display: none; }
+.training-streak-profile-panel--fallback .training-streak-profile-panel__profile { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #20b2aa; }
+.training-streak-profile-panel__profile section { display: grid; justify-items: start; gap: .65rem; }
+.training-streak-profile-panel__profile h2 { margin: 0; color: #ffd63a; font-size: clamp(1.8rem, 4vw, 3rem); text-align: left; }
+.training-streak-profile-panel__profile p { margin: 0; color: #e6eeee; line-height: 1.5; }
+.training-streak-profile-panel__profile section > p:first-child { color: #20b2aa; font-size: .76rem; font-weight: 900; letter-spacing: .12em; }
+.training-page .training-streak-profile-panel__profile button {
+  min-height: 44px;
+  margin: .15rem .5rem 0 0;
+  padding: .55rem 1rem;
+  border: 2px solid #1a2634;
+  border-radius: 10px;
+  background: #ffd63a;
+  color: #1a2634;
+  box-shadow: 3px 4px 0 #091522;
+  font-size: .95rem;
+}
+.training-page .training-streak-profile-panel__profile button + button { border-color: #20b2aa; background: #203e5f; color: #f5f5f5; }
+@keyframes training-panel-enter { from { opacity: .55; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 640px) {
+  .training-page .training-streak-profile-panel { min-height: 0; }
+  .training-streak-profile-panel__view { min-height: 185px; }
+  .training-streak-profile-panel__switch { gap: .4rem; }
+  .training-page .training-streak-profile-panel__switch button { flex: 1 1 45%; padding: .45rem .4rem; }
+  .training-page .training-streak-profile-panel__profile button { width: 100%; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .training-streak-profile-panel__view { animation: none; }
+}

@@ -1,4 +1,4 @@
-// Owner-only, read-only walkthrough of the existing synthetic research catalog.
+// Read-only walkthrough of the existing synthetic research catalog.
 // This route never enrolls a participant or writes Training/Profile evidence.
 const PHASES = new Set(["initial", "mini-1", "mini-2", "immediate", "delayed", "practice"]);
 
@@ -20,14 +20,31 @@ function withoutKey(question) {
 
 export function mountOwnerExperimentPreview(app, {
   ownerUid,
+  localDevelopment = false,
   loadCatalog = () => import("./dist-backend/backend/ownerExperimentCatalog.js")
 } = {}) {
+  if (localDevelopment && process.env.NODE_ENV === "production") {
+    throw new Error("Local experiment preview cannot run in production");
+  }
   const owner = typeof ownerUid === "string" && /^[^/\s]{1,128}$/.test(ownerUid)
     ? ownerUid : null;
   let catalogPromise;
   const catalog = () => catalogPromise ??= loadCatalog();
   const onlyOwner = (req, res, next) => {
     res.setHeader("Cache-Control", "private, no-store");
+    if (localDevelopment) {
+      const address = req.socket.remoteAddress;
+      const host = req.headers.host ?? "";
+      const loopback = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(address);
+      const localHost = /^(?:localhost|127\.0\.0\.1|\[::1\]):(?:5173|5174)$/.test(host);
+      const expectedOrigin = `http://${host}`;
+      if (!loopback || !localHost || req.method !== "GET" && req.headers.origin !== expectedOrigin) {
+        res.status(403).json({ error: "Local experiment preview only" });
+        return;
+      }
+      next();
+      return;
+    }
     if (!owner || !req.auth?.verified || req.auth.anonymous || req.auth.uid !== owner) {
       res.status(req.auth?.verified ? 404 : 401).json({ error: "Private experiment preview unavailable" });
       return;

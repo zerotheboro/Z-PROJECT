@@ -80,6 +80,8 @@ function ChooseMethods() {
 
   const [selectedMethods, setSelectedMethods] =
     useState<TrainingMethodId[]>([]);
+  const [expandedMethods, setExpandedMethods] =
+    useState<TrainingMethodId[]>([]);
 
   const [selectionMessage, setSelectionMessage] =
     useState("");
@@ -266,40 +268,44 @@ function ChooseMethods() {
                         const selected = selectedMethods.includes(definition.id);
                         const gap = economicsTopicId ? economicsMethodGap(definition.id, economicsTopicId) : null;
                         const unsupported = Boolean(gap);
+                        const expanded = expandedMethods.includes(definition.id);
+                        const detailsId = `method-details-${definition.id}`;
 
                         return (
-                          <button
-                            key={definition.id}
-                            type="button"
-                            role="checkbox"
-                            aria-checked={selected}
-                            disabled={
-                              trainingAccess.loading ||
-                              Boolean(trainingAccess.error) || unsupported
-                            }
-                            className={
-                              (selected
-                                ? "method-picker-card selected"
-                                : "method-picker-card") + (unsupported ? " is-unavailable" : "")
-                            }
-                            onClick={() => toggleMethod(definition.id)}
-                          >
-
-                            <span className="method-picker-name"><strong>
-                              {definition.name}
-                            </strong>{unsupported && <span className="method-availability-badge">Unavailable</span>}</span>
-
-                            {import.meta.env.DEV && suggestedMethod === definition.id && <span className="method-profile-suggestion">Suggested by your Learning Profile</span>}
-
-                            <span className="method-picker-description">
-                              {
-                                definition
-                                  .introduction
-                                  .description
-                              }
-                            </span>
-                            {unsupported && <span className="method-availability-message">Not available for this Economics topic yet.</span>}
-                          </button>
+                          <div key={definition.id} className={`method-picker-row${selected ? " selected" : ""}${unsupported ? " is-unavailable" : ""}`}>
+                            <div className="method-picker-row-heading">
+                              <button
+                                type="button"
+                                role="checkbox"
+                                aria-checked={selected}
+                                aria-label={`${selected ? "Deselect" : "Select"} ${definition.name}`}
+                                disabled={trainingAccess.loading || Boolean(trainingAccess.error) || unsupported}
+                                className={`method-picker-card${selected ? " selected" : ""}${unsupported ? " is-unavailable" : ""}`}
+                                onClick={() => toggleMethod(definition.id)}
+                              >
+                                <span className="method-picker-check" aria-hidden="true" />
+                                <span className="method-picker-name"><strong>{definition.name}</strong>
+                                  {unsupported && <span className="method-availability-badge">Unavailable</span>}
+                                  {selected && <span className="method-selected-label">Selected</span>}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                className="method-picker-expand"
+                                aria-expanded={expanded}
+                                aria-controls={detailsId}
+                                aria-label={`${expanded ? "Hide" : "Show"} details for ${definition.name}`}
+                                onClick={() => setExpandedMethods(methods => expanded
+                                  ? methods.filter(method => method !== definition.id)
+                                  : [...methods, definition.id])}
+                              ><span aria-hidden="true">⌄</span></button>
+                            </div>
+                            <div id={detailsId} className="method-picker-details" hidden={!expanded}>
+                              {import.meta.env.DEV && suggestedMethod === definition.id && <span className="method-profile-suggestion">Suggested by your Learning Profile</span>}
+                              <p className="method-picker-description">{definition.introduction.description}</p>
+                              {unsupported && <p className="method-availability-message">Not available for this Economics topic yet.</p>}
+                            </div>
+                          </div>
                         );
                       }
                     )}

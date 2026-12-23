@@ -87,6 +87,7 @@ beforeEach(() => {
   billingMocks.user = null;
   billingMocks.authUser = null;
   billingMocks.previewAccess.mockReset();
+  billingMocks.previewAccess.mockResolvedValue({ available: true, previewOnly: true });
   billingMocks.checkout.mockReset();
   billingMocks.checkout.mockResolvedValue("txn_test");
   billingMocks.open.mockReset();
@@ -95,26 +96,18 @@ beforeEach(() => {
 });
 
 describe("homepage Premium checkout", () => {
-  it("shows the private experiment block on Home only after the signed-in owner is authorized", async () => {
-    billingMocks.user = { uid: "owner" };
-    billingMocks.authUser = { uid: "owner", isAnonymous: false };
+  it("shows the local experiment block on Home when the preview endpoint is available", async () => {
     billingMocks.previewAccess.mockResolvedValue({ available: true, previewOnly: true });
     renderTips();
-    expect(await screen.findByRole("heading", { name: "21-Day Experiment Preview" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Open experiment preview" }).getAttribute("href"))
-      .toBe("/training/experiment-preview");
-    expect(billingMocks.previewAccess).toHaveBeenCalledWith("owner");
+    expect(await screen.findByRole("heading", { name: "21-Day Study Experiment" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "View details" })).toBeTruthy();
+    expect(billingMocks.previewAccess).toHaveBeenCalledWith();
   });
-  it("does not show a private invitation to signed-out visitors or another account", async () => {
+  it("does not show the block when the local preview endpoint is unavailable", async () => {
+    billingMocks.previewAccess.mockRejectedValue(new Error("offline"));
     renderTips();
-    expect(screen.queryByRole("heading", { name: "21-Day Experiment Preview" })).toBeNull();
-    cleanup();
-    billingMocks.user = { uid: "other" };
-    billingMocks.authUser = { uid: "other", isAnonymous: false };
-    billingMocks.previewAccess.mockRejectedValue(new Error("not owner"));
-    renderTips();
-    expect(await screen.findByText("3 ways to find what works for you.")).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: "21-Day Experiment Preview" })).toBeNull();
+    expect(await screen.findByRole("heading", { name: "Find what helps you learn." })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "21-Day Study Experiment" })).toBeNull();
   });
   it("keeps Start Finding and the existing mascot usable throughout repeated mobile RSVP cycles",()=>{
     vi.useFakeTimers();vi.stubGlobal("IntersectionObserver",undefined);

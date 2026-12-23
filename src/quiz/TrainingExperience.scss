@@ -2759,20 +2759,6 @@ a.nav-logo h3{
     }
     button { font-size: var(--fs-button); min-height: 44px; }
   }
-  // Only the header belonging to this Training landing page. Keep the icons
-  // recognizable, with 44px hit targets and accessible link names at 323px.
-  .site-header:has(+ #training-hub) {
-    #NAV { width: calc(100% - .75rem); grid-template-columns: 44px minmax(0, 1fr) auto; gap: .125rem; padding: .25rem; }
-    .nav-logo { justify-content: center; width: 44px; min-height: 44px; }
-    .nav-logo img { width: 28px; height: 28px; }
-    .nav-links { gap: 0; }
-    .nav-item { justify-content: center; flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: 0; }
-    .nav-item img, .nav-item .nav-item-icon { width: clamp(24px, 6.8vw, 28px); height: clamp(24px, 6.8vw, 28px); }
-    .nav-item > span:not(.nav-item-icon) { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .nav-account-button { min-width: 44px; min-height: 44px; padding: .35rem; }
-    .nav-avatar { width: 28px; height: 28px; }
-    .nav-sign-in { min-height: 44px; padding: .4rem .45rem; font-size: .9375rem; }
-  }
 }
 @media (min-width: 721px) and (max-width: 960px) and (max-height: 540px) and (orientation: landscape) {
   @include TrainingMobile.compact-layout;
@@ -2823,6 +2809,124 @@ a.nav-logo h3{
     background: transparent; color: var(--font-color); border: 2px solid var(--lightblue);
   }
   .training-selection-panel .training-resume-actions .secondary-action:hover { background: var(--complement-of-yellow); }
+}
+
+/* Compact Individual Methods list. The existing scroll pane and action bar stay intact. */
+.training-page.method-picker-page {
+  .method-picker-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-2);
+  }
+  .method-picker-group {
+    min-width: 0;
+    padding: var(--space-2);
+    border: 1px solid rgba(32, 178, 170, 0.6);
+    border-radius: var(--radius);
+    background: rgba(32, 62, 95, 0.35);
+  }
+  .method-picker-group:first-child { padding: var(--space-2); border: 1px solid rgba(32, 178, 170, 0.6); }
+  .method-picker-group h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+  .method-picker-grid { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .method-picker-row {
+    min-width: 0;
+    border: 1px solid rgba(32, 178, 170, 0.58);
+    border-radius: var(--radius);
+    background: var(--complement-of-yellow);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.75);
+  }
+  .method-picker-row.selected { border-color: var(--energetic--yellow); background: rgba(238, 197, 80, 0.12); }
+  .method-picker-row-heading { display: flex; align-items: stretch; min-width: 0; }
+  .method-picker .method-picker-grid .method-picker-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 58px;
+    height: auto;
+    max-height: none;
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 0.75rem;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: var(--font-color);
+    box-shadow: none;
+  }
+  .method-picker .method-picker-grid .method-picker-card:hover:not(:disabled) {
+    background: rgba(32, 178, 170, 0.11);
+    box-shadow: none;
+  }
+  .method-picker .method-picker-grid .method-picker-card.selected { border-color: transparent; background: transparent; }
+  .method-picker-check {
+    flex: 0 0 1.45rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 2px solid var(--lightblue);
+    border-radius: 50%;
+  }
+  .method-picker-card.selected .method-picker-check {
+    border-color: var(--energetic--yellow);
+    background: var(--energetic--yellow);
+    box-shadow: inset 0 0 0 4px var(--complement-of-yellow);
+  }
+  .method-picker .method-picker-expand {
+    flex: 0 0 44px;
+    width: 44px;
+    min-height: 44px;
+    margin: 0 0.4rem 0 0;
+    padding: 0;
+    align-self: center;
+    border: 1px solid var(--lightblue);
+    border-radius: 50%;
+    background: var(--complement-of-yellow);
+    color: var(--energetic--yellow);
+    box-shadow: none;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .method-picker-expand[aria-expanded="true"] span { display: inline-block; transform: rotate(180deg); }
+  .method-picker-card:focus-visible, .method-picker-expand:focus-visible {
+    outline: 2px solid var(--energetic--yellow);
+    outline-offset: 2px;
+  }
+  .method-picker-details { padding: 0 0.85rem 0.85rem 3rem; }
+  .method-picker-details[hidden] { display: none; }
+  .method-picker-card strong { font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
+  .method-picker-details .method-picker-description {
+    display: block;
+    margin: 0;
+    color: rgba(245, 245, 245, 0.82);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .method-selected-label { color: var(--energetic--yellow); font-size: 0.75rem; font-weight: 800; }
+  .method-availability-message { display: block; margin: 0.4rem 0 0; }
+  .method-picker-name { min-width: 0; }
+}
+
+@media (max-width: 850px) {
+  .training-page.method-picker-page .method-picker-groups { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 721px) and (max-width: 960px) and (max-height: 540px) and (orientation: landscape) {
+  .training-page.method-picker-page .method-picker-groups { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .training-page.method-picker-page {
+    .method-picker-group { padding: 0.75rem; }
+    .method-picker-group:first-child { padding: 0.75rem; }
+    .method-picker .method-picker-grid .method-picker-card { min-height: 52px; padding: 0.6rem; }
+    .method-picker-details { padding: 0 0.75rem 0.75rem 2.75rem; }
+    .method-picker-card strong { font-size: 1.2rem; }
+  }
 }
 @media (max-width: 720px) {
   #training-hub {

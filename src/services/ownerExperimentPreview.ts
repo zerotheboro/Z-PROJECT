@@ -1,5 +1,3 @@
-import { auth } from "../firebase";
-import { resolveRecommendationApiBase } from "./recommendationApi";
 
 export type PreviewQuestion = { id: string; question: string; options: readonly string[]; diagram?: unknown };
 export type PreviewTopic = {
@@ -13,26 +11,24 @@ export type PreviewJourney = { previewOnly: true; protocolVersion: string; asses
   schedule: { slot: number; topicId: string; encounter: number; opensDay: number; closesDay: number }[];
   topics: PreviewTopic[] };
 
-async function previewRequest<T>(uid: string, path: string, body?: unknown): Promise<T> {
-  const user = auth.currentUser;
-  if (!user || user.uid !== uid || user.isAnonymous) throw new Error("Sign in to open this private preview.");
-  const token = await user.getIdToken();
-  if (auth.currentUser !== user) throw new Error("Account changed. Reload the preview.");
-  const response = await fetch(`${resolveRecommendationApiBase()}/api/experiment-preview/${path}`, {
+async function previewRequest<T>(path: string, body?: unknown): Promise<T> {
+  if (!import.meta.env.DEV || import.meta.env.PROD || !["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    throw new Error("The experiment preview is available only on local development.");
+  }
+  const response = await fetch(`/api/experiment-preview/${path}`, {
     method: body === undefined ? "GET" : "POST",
-    headers: { Authorization: `Bearer ${token}`, ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+    headers: body === undefined ? {} : { "Content-Type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     cache: "no-store",
-    credentials: "omit"
+    credentials: "same-origin"
   });
-  if (auth.currentUser !== user) throw new Error("Account changed. Reload the preview.");
-  if (!response.ok) throw new Error(response.status === 404 ? "Private preview is unavailable for this account." :
-    response.status === 401 ? "Please sign in again." : "Private preview could not be loaded.");
+  if (!response.ok) throw new Error(response.status === 404 ? "Local preview is unavailable." :
+    "Local preview could not be loaded.");
   return response.json() as Promise<T>;
 }
 
-export const ownerPreviewAccess = (uid: string) => previewRequest<{ available: true; previewOnly: true }>(uid, "access");
-export const ownerPreviewJourney = (uid: string, group: "A" | "B") => previewRequest<PreviewJourney>(uid, `journey?group=${group}`);
-export const ownerPreviewCheck = (uid: string, topicId: string, phase: string, answers: Record<string, string>) =>
+export const ownerPreviewAccess = () => previewRequest<{ available: true; previewOnly: true }>("access");
+export const ownerPreviewJourney = (group: "A" | "B") => previewRequest<PreviewJourney>(`journey?group=${group}`);
+export const ownerPreviewCheck = (topicId: string, phase: string, answers: Record<string, string>) =>
   previewRequest<{ previewOnly: true; correct: number; total: number; acceptedEvidence: false; normalTrainingWrites: 0 }>(
-    uid, "check", { topicId, phase, answers });
+    "check", { topicId, phase, answers });

@@ -31,7 +31,7 @@ export default function HomeHeadline({ mascot }: { mascot: string }) {
   return <h1 ref={heading} className="home-headline" aria-label={sentence}>
     {mobile ? <>
       {reduced ? <span className="home-rsvp-static" aria-hidden="true">{sentence}</span> :
-        <span className="home-rsvp-frame" aria-hidden="true"><span className={`home-rsvp-word${index === 2 ? " home-rsvp-word--your" : ""}${index >= 3 ? " home-rsvp-word--emphasis" : ""}`}>{index === 2 ? <>Y<img src={mascot} className="home-rsvp-mascot" alt="" />UR</> : words[index]}</span></span>}
+        <span className="home-rsvp-frame" aria-hidden="true"><span key={index} className={`home-rsvp-word${index === 2 ? " home-rsvp-word--your" : ""}${index >= 3 ? " home-rsvp-word--emphasis" : ""}`}>{index === 2 ? <>Y<img src={mascot} className="home-rsvp-mascot" alt="" />UR</> : words[index]}</span></span>}
     </> : <>Edulience finds y<img src={mascot} className="heroimg" alt="" />ur<br/><u>suitable study strategy!</u><br/></>}
   </h1>;
 }

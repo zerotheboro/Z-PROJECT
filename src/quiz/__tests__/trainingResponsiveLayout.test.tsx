@@ -110,6 +110,8 @@ it("preserves the 263 established desktop rules outside the approved landing-pan
     // The approved hub consolidation is additive and checked above. Keep the
     // ORIGINAL checksum for every existing desktop rule, including method UI.
     if (rule.selector.startsWith("#training-hub ") && /\.training-(hero|motivation-copy|selection-panel)/.test(rule.selector)) return;
+    // The Individual Methods list is an explicitly scoped addition in this change.
+    if (rule.selector.includes(".training-page.method-picker-page")) return;
     desktop.push(rule.toString());
   });
   // Current working-tree desktop baseline, excluding conditional container rules.
@@ -144,6 +146,7 @@ it.each(viewports)("keeps the actual method grid, scroll region and actions acce
   const region = screen.getByRole("region", { name: "Available training methods" });
   expect(region.tabIndex).toBe(0);
   expect(getComputedStyle(region).overflowY).toBe("auto");
+  expect(getComputedStyle(region).gridTemplateColumns).toBe("minmax(0, 1fr)");
   expect(getComputedStyle(document.querySelector(".method-picker-grid")!).gridTemplateColumns).toBe("minmax(0, 1fr)");
   const start = screen.getByRole("button", { name: "Start training" });
   expect(region.contains(start)).toBe(false);
@@ -172,8 +175,9 @@ it.each(viewports)("keeps real Economics study figures above readable text at $w
   expect(styleFor(".economics-video-player iframe", viewport)["aspect-ratio"]).toBe("16/9");
 });
 
-it.each([{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }])("keeps normal desktop grids, typography and figure wrapping at $width x $height", viewport => {
-  expect(styleFor(".training-page .method-picker-grid", viewport)["grid-template-columns"]).toBe("repeat(3, minmax(0, 1fr))");
+it.each([{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }])("keeps the two-column category list, typography and figure wrapping at $width x $height", viewport => {
+  expect(styleFor(".training-page.method-picker-page .method-picker-groups", viewport)["grid-template-columns"]).toBe("repeat(2, minmax(0, 1fr))");
+  expect(styleFor(".training-page.method-picker-page .method-picker-grid", viewport)["grid-template-columns"]).toBe("minmax(0, 1fr)");
   expect(styleFor(".training-page .training-hero", viewport).padding).toBe("clamp(2.5rem, 6vw, 6rem)");
   expect(styleFor(".assessment.assessment-v2 .method-lab", viewport).padding).toBe("clamp(1.8rem, 2vw, 4rem)");
   expect(styleFor(".economics-study-layout .economics-topic-image", viewport).float).toBe("right");

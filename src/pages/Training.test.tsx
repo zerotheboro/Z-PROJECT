@@ -253,7 +253,7 @@ describe("training entry choices", () => {
     const daily = screen.getByText("DAILY TRAINING");
     const premium = screen.getByRole("button", { name: "Sign in to upgrade" });
     expect(testMe.compareDocumentPosition(individual) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(daily.closest(".training-streak-card")?.parentElement?.id).toBe("training-hub");
+    expect(daily.closest(".training-streak-profile-panel")?.parentElement?.id).toBe("training-hub");
     expect(document.querySelector(".training-hero")).toBeNull();
     expect(screen.queryByRole("heading",{name:"Train how you learn."})).toBeNull();
     expect(daily.compareDocumentPosition(testMe) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

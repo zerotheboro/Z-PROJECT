@@ -10,13 +10,12 @@ import {
   useNavigate
 } from "react-router-dom";
 
-import LearningProfileStatus
-  from "../components/LearningProfileStatus";
+import TrainingStreakProfilePanel
+  from "../components/TrainingStreakProfilePanel";
 import TrainingAccessCard
   from "../components/TrainingAccessCard";
-import TrainingStreakCard
-  from "../components/TrainingStreakCard";
-import OwnerExperimentEntry from "../components/OwnerExperimentEntry";
+const DevelopmentExperimentEntry = import.meta.env.DEV && !import.meta.env.PROD
+  ? lazy(() => import("../components/OwnerExperimentEntry")) : null;
 
 import {
   useAIRecommendationAccess
@@ -402,7 +401,12 @@ function Training() {
     <>
     <NAV/>
     <main className="training-page" id="training-hub">
-      <TrainingStreakCard {...trainingStreak} />
+      <TrainingStreakProfilePanel
+        {...trainingStreak}
+        onLogin={() => navigate("/login")}
+        onStartAssessment={() => navigate("/training/assessment")}
+        onViewProfile={() => navigate("/training/profile")}
+      />
 
       <section className="training-selection-panel" aria-label="Training selection">
       {!loading && owner?.kind === "user" && localCompletionConfig() && (
@@ -551,8 +555,9 @@ function Training() {
       </>}
       </section>
 
-      {!loading && owner?.kind === "user" && accessIdentityMatches &&
-        <OwnerExperimentEntry key={owner.uid} uid={owner.uid} />}
+      {DevelopmentExperimentEntry && <Suspense fallback={null}>
+        <DevelopmentExperimentEntry />
+      </Suspense>}
 
       {DevelopmentStudyGuidance && guidanceActive && !loading && !loadError && owner?.kind === "user" && accessIdentityMatches &&
         <Suspense fallback={<p role="status">Loading optional study guidance…</p>}>
@@ -561,26 +566,6 @@ function Training() {
         </Suspense>}
 
       {trainingStatus}
-
-      <LearningProfileStatus
-
-        onLogin={() =>
-          navigate("/login")
-        }
-
-        onStartAssessment={() =>
-          navigate(
-            "/training/assessment"
-          )
-        }
-
-        onViewProfile={() =>
-          navigate(
-            "/training/profile"
-          )
-        }
-
-      />
 
       {showDiscard && (
         <DiscardTrainingDialog

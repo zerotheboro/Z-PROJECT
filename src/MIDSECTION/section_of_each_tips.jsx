@@ -1,5 +1,5 @@
 
-import React, {useState, useEffect} from "react";
+import React, {lazy, Suspense, useState, useEffect} from "react";
 import Table from "./TABLE.jsx";
 import { get_list_of_tips, loadcustomized_user_list, Customize} from "./info_every_tips.jsx";
 import animation_of_each_tip from "./SCROLL_function.jsx";
@@ -10,16 +10,14 @@ import LOGO from "../../public/LOGO.png";
 import Premium from "../image/premium.png"
 import "./Library.scss" ;
 import {
-  Link
-} from "react-router-dom";
-import {
   createCheckoutTransaction,
   openPaddleCheckout
 } from "../services/billing";
 import { useTrainingAccess } from "../hooks/useTrainingAccess";
 import HomeHeadline from "../components/HomeHeadline";
-import OwnerExperimentEntry from "../components/OwnerExperimentEntry";
-import { auth } from "../firebase";
+import HomeFeatureShowcase from "../components/HomeFeatureShowcase";
+const DevelopmentExperimentEntry = import.meta.env.DEV && !import.meta.env.PROD
+  ? lazy(() => import("../components/OwnerExperimentEntry")) : null;
 
 
 
@@ -296,208 +294,15 @@ function handleClickfor1(section_id){
       </div>
       <div class="section_border border_header"></div>
     </header>
-      {trainingAccess.user && auth.currentUser?.uid === trainingAccess.user.uid &&
-        <OwnerExperimentEntry key={trainingAccess.user.uid} uid={trainingAccess.user.uid} surface="home" />}
+      {DevelopmentExperimentEntry && <Suspense fallback={null}>
+        <DevelopmentExperimentEntry surface="home" />
+      </Suspense>}
       <section
   className="options_of_tips_to_choose"
   id="ways_to_find"
   >
-    <div className="ways_intro">
+    <HomeFeatureShowcase mascot={LOGO} />
 
-      <p className="ways_eyebrow">
-        FIND YOUR METHODS
-      </p>
-
-      <h1>
-        3 ways to find what works for you.
-      </h1>
-
-      <p>
-        You don't have to discover your learning
-        methods in only one way. Test them,
-        get suggestions, or explore them yourself.
-      </p>
-
-    </div>
-
-
-    <div className="ways_grid">
-
-    {/* AI  */}
-    
-      <article className="way_card">
-
-        <span className="way_number">
-          01
-        </span>
-
-        <h2>
-          AI Deep Suggestion
-        </h2>
-
-        <p>
-          Describe what you're learning,
-          what you're struggling with, and
-          what you need. AI helps narrow down
-          methods worth trying.
-        </p>
-
-        <a href="#/library">
-          Ask AI →
-        </a>
-
-      </article>
-
-      {/* TRAINING */}
-
-      <article className="way_card">
-
-        <span className="way_number">
-          02
-        </span>
-
-        <h2>
-          Training
-        </h2>
-
-        <p>
-          Try learning methods in real tasks,
-          compare your performance, and build
-          a learning profile from actual evidence.
-        </p>
-
-       <Link
-        to="/training"
-        className="way_button"
-      >
-        Start training →
-      </Link>
-
-      </article>
-
-
-      {/* LIBRARY */}
-
-      <article className="way_card">
-
-        <span className="way_number">
-          03
-        </span>
-
-        <h2>
-          Explore the Library
-        </h2>
-
-        <p>
-          Browse the learning methods yourself,
-          understand how they work, compare them,
-          and choose what you want to experiment with.
-        </p>
-
-        <a href="#Library">
-          Explore methods →
-        </a>
-
-      </article>
-
-    </div>
-
-    
-{/* HOW IT WORKS */}
-
-<section className="home-process">
-
-  <div className="home-section-heading">
-
-    <span className="home-eyebrow">
-      HOW IT WORKS
-    </span>
-
-    <h2>
-      From “I don't know what works”
-      <br />
-      to your own study system.
-    </h2>
-
-  </div>
-
-
-  <div className="home-process-list">
-
-    <article className="home-process-step">
-
-      <div className="home-process-index">
-        1
-      </div>
-
-      <div>
-        <span>
-          DISCOVER
-        </span>
-
-        <h3>
-          Find methods for your situation.
-        </h3>
-
-        <p>
-          Browse the Library, get AI suggestions based on
-          what you're studying, or start directly with Training.
-        </p>
-      </div>
-
-    </article>
-
-
-    <article className="home-process-step">
-
-      <div className="home-process-index">
-        2
-      </div>
-
-      <div>
-        <span>
-          EXPERIMENT
-        </span>
-
-        <h3>
-          Try the methods yourself.
-        </h3>
-
-        <p>
-          Training turns study methods into small exercises
-          so you can see how each one fits your learning situation.
-        </p>
-      </div>
-
-    </article>
-
-
-    <article className="home-process-step">
-
-      <div className="home-process-index">
-        3
-      </div>
-
-      <div>
-        <span>
-          REFINE
-        </span>
-
-        <h3>
-          Build your study system over time.
-        </h3>
-
-        <p>
-          Keep the methods that help, replace the ones that don't,
-          and build a set of strategies for different study situations.
-        </p>
-      </div>
-
-    </article>
-
-  </div>
-
-</section>
 
 {import.meta.env.VITE_ANDROID_BUILD !== "1" && <section
       className="premium-section"

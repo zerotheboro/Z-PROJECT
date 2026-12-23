@@ -1,18 +1,24 @@
-/*import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  base: '/' // <-- VERY IMPORTANT
-});*/
-
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: "local-experiment-preview",
+    apply: "serve",
+    async configureServer(server) {
+      const [{ default: express }, { mountOwnerExperimentPreview }] = await Promise.all([
+        import("express"), import("./ownerExperimentPreview.js")
+      ]);
+      const app = express();
+      app.use(express.json({ limit: "16kb" }));
+      mountOwnerExperimentPreview(app, {
+        localDevelopment: true,
+        loadCatalog: () => server.ssrLoadModule("/local-experiment/catalog.ts")
+      });
+      server.middlewares.use(app);
+    }
+  }],
   base: "/",
   // Preserve Vite's default secret-file exclusions and never serve private
   // backend allowance receipts through the development website.

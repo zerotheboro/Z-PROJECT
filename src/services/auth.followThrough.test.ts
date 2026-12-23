@@ -20,7 +20,7 @@ vi.mock("firebase/auth", () => ({
   signInWithCredential: mocks.credentialSignIn, signOut: mocks.signOut,
   onAuthStateChanged: (_auth: unknown, listener: typeof mocks.listener) => { mocks.listener = listener; return mocks.unsubscribe; }
 }));
-import { getCurrentUser, loginWithGoogle, logoutUser, subscribeToAuth } from "./auth";
+import { getCurrentUser, getSignInErrorMessage, loginWithGoogle, logoutUser, subscribeToAuth } from "./auth";
 
 function seed() {
   const row = followRecord();
@@ -80,6 +80,12 @@ it("does not create a user when native Google sign-in returns no credential", as
   await expect(loginWithGoogle()).rejects.toThrow("ID token");
   expect(mocks.credentialSignIn).not.toHaveBeenCalled();
   expect(mocks.create).not.toHaveBeenCalled();
+});
+it("gives Android sign-in failures a safe, visible explanation", () => {
+  mocks.platform = "android";
+  expect(getSignInErrorMessage({ code: "auth/invalid-credential" })).toContain("Firebase Android setup");
+  expect(getSignInErrorMessage({ code: "auth/invalid-credential" })).toContain("auth/invalid-credential");
+  expect(getSignInErrorMessage({ code: "token:secret" })).not.toContain("token:secret");
 });
 it("clears before a failed login and does not create an unauthenticated user", async () => {
   mocks.signIn.mockRejectedValue(new Error("synthetic login failure"));

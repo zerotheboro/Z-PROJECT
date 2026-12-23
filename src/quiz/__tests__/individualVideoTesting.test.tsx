@@ -47,7 +47,7 @@ beforeEach(() => { vi.clearAllMocks(); mock.start.mockResolvedValue({ sessionId:
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 it.each(economicsPacks)("restores normal selectable video cards and removes preview controls for $topicId", pack => {
   picker(pack.topicId); const card = screen.getByRole("checkbox", { name: /2X video speed/i });
-  expect(card).toHaveProperty("disabled", false); expect(card.parentElement?.className).toBe("method-picker-grid");
+  expect(card).toHaveProperty("disabled", false); expect(card.closest(".method-picker-grid")).not.toBeNull();
   expect(card.querySelector(".method-availability-badge")).toBeNull();
   expect(screen.queryByText(/LOCAL TEST|Try 2? Video|awaiting review/)).toBeNull();
   fireEvent.click(card); expect(screen.getByText("1 / 3 selected")).toBeTruthy();

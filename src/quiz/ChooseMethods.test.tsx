@@ -154,17 +154,40 @@ function methodCheckbox(name: string) {
 }
 
 describe("manual method picker", () => {
+  it("expands details independently and keeps a selected row identifiable when collapsed", () => {
+    renderPicker();
+    const select = methodCheckbox("Active Recall");
+    const row = select.closest(".method-picker-row") as HTMLElement;
+    const details = row.querySelector(".method-picker-details") as HTMLElement;
+    const expand = within(row).getByRole("button", { name: "Show details for Active Recall" });
+    expect(details.hasAttribute("hidden")).toBe(true);
+    expect(expand.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(expand);
+    expect(select.getAttribute("aria-checked")).toBe("false");
+    expect(details.hasAttribute("hidden")).toBe(false);
+    expect(expand.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(select);
+    fireEvent.click(expand);
+    expect(details.hasAttribute("hidden")).toBe(true);
+    expect(row.classList.contains("selected")).toBe(true);
+    expect(within(row).getByText("Selected")).toBeTruthy();
+  });
   it("keeps canonical descriptions on disabled Economics cards, with separate name badges and explanations", () => {
     renderPicker();
     fireEvent.change(screen.getByRole("combobox", { name: "Training subject" }), { target: { value: "9708" } });
     for (const method of methodDefinitions) {
       const option = methodCheckbox(method.name), disabled = Boolean(economicsMethodGap(method.id));
       expect(option).toHaveProperty("disabled", disabled);
-      expect(option.querySelector(".method-picker-description")?.textContent).toBe(method.introduction.description);
+      const row = option.closest(".method-picker-row") as HTMLElement;
+      const details = row.querySelector(".method-picker-details") as HTMLElement;
+      expect(details.hasAttribute("hidden")).toBe(true);
+      fireEvent.click(within(row).getByRole("button", { name: `Show details for ${method.name}` }));
+      expect(details.hasAttribute("hidden")).toBe(false);
+      expect(details.querySelector(".method-picker-description")?.textContent).toBe(method.introduction.description);
       expect(option.querySelector(".method-picker-name strong")?.textContent).toBe(method.name);
       expect(option.getAttribute("aria-checked")).toBe("false");
       expect(option.querySelector(".method-availability-badge")?.textContent ?? null).toBe(disabled ? "Unavailable" : null);
-      expect(option.querySelector(".method-availability-message")?.textContent ?? null).toBe(disabled ? "Not available for this Economics topic yet." : null);
+      expect(details.querySelector(".method-availability-message")?.textContent ?? null).toBe(disabled ? "Not available for this Economics topic yet." : null);
       if (disabled) { fireEvent.click(option); expect(option.getAttribute("aria-checked")).toBe("false"); }
     }
     expect(screen.getByText("0 / 3 selected")).toBeTruthy(); expect(accessMocks.start).not.toHaveBeenCalled();

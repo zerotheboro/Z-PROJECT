@@ -6,6 +6,7 @@ import {
   fireEvent,
   render,
   screen,
+  within,
   waitFor
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -29,6 +30,7 @@ const authMocks = vi.hoisted(() => ({
 
 vi.mock("../services/auth", () => ({
   getCurrentUser: () => authMocks.currentUser,
+  getSignInErrorMessage: () => "Google sign-in could not open on this device.",
   loginWithGoogle: authMocks.loginWithGoogle,
   logoutUser: authMocks.logoutUser,
   subscribeToAuth: authMocks.subscribeToAuth
@@ -72,9 +74,18 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
 });
 
 describe("NAV authentication", () => {
+  it("shows a visible sign-in error when the native login fails", async () => {
+    authMocks.loginWithGoogle.mockRejectedValue(new Error("native sign-in failed"));
+    const report = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderHeader();
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Google sign-in could not open");
+    report.mockRestore();
+  });
   it("shows Sign in while signed out", () => {
     renderHeader();
 
@@ -162,5 +173,53 @@ describe("NAV route state", () => {
 
     expect(screen.getByText("Home").closest("a")?.getAttribute("href"))
       .toBe("/");
+  });
+});
+
+describe("compact navigation", () => {
+  beforeEach(() => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+  });
+
+  it("shows five existing destinations with one active item and opens a keyboard accessible menu", () => {
+    renderHeader("/training/profile");
+    const bottom = screen.getByRole("navigation", { name: "Bottom navigation" });
+    expect(within(bottom).getAllByRole("link")).toHaveLength(5);
+    expect(within(bottom).getByRole("link", { name: "Profile" }).getAttribute("aria-current")).toBe("page");
+    expect(within(bottom).getByRole("link", { name: "Training" }).getAttribute("aria-current")).toBeNull();
+    const toggle = screen.getByRole("button", { name: "Open menu" });
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Close menu" }).getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("navigation", { name: "Site menu" })).toBeTruthy();
+    expect(document.activeElement?.textContent).toContain("Home");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("navigation", { name: "Site menu" })).toBeNull();
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  it("switches at the 1000px boundary and keeps guest sign-in in the compact menu", () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    renderHeader();
+    expect(screen.queryByRole("navigation", { name: "Bottom navigation" })).toBeNull();
+    cleanup();
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    renderHeader();
+    expect(screen.getByRole("navigation", { name: "Bottom navigation" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    const menu = screen.getByRole("navigation", { name: "Site menu" });
+    fireEvent.click(within(menu).getByRole("button", { name: "Sign in" }));
+    expect(authMocks.loginWithGoogle).toHaveBeenCalledTimes(1);
+  });
+
+  it("preserves account actions and updates the active destination on navigation", async () => {
+    authMocks.currentUser = { uid: "user-1", displayName: "Ada Lovelace", email: "ada@example.com", photoURL: null };
+    renderHeader("/");
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getByText("ada@example.com")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Learning Profile" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Site menu" })).getByRole("link", { name: "Library" }));
+    await waitFor(() => expect(screen.queryByRole("navigation", { name: "Site menu" })).toBeNull());
+    expect(within(screen.getByRole("navigation", { name: "Bottom navigation" })).getByRole("link", { name: "Library" }).getAttribute("aria-current")).toBe("page");
   });
 });

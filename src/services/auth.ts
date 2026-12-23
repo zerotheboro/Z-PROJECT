@@ -16,6 +16,18 @@ import { resetProgressPilot, syncProgressPilotOwner } from "./economicsProgressP
 
 const provider = new GoogleAuthProvider();
 
+export function getSignInErrorMessage(error: unknown) {
+  const code = typeof error === "object" && error !== null && "code" in error && typeof error.code === "string"
+    ? error.code : "";
+  if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" || code === "SIGN_IN_CANCELED") {
+    return "Sign-in was cancelled. You can try again.";
+  }
+  const safeCode = /^[a-zA-Z0-9_./-]{1,64}$/.test(code) ? ` (${code})` : "";
+  return Capacitor.getPlatform() === "android"
+    ? `Google sign-in could not open on this device. Please try again or check the app's Firebase Android setup.${safeCode}`
+    : `Google sign-in failed. Please try again.${safeCode}`;
+}
+
 export async function loginWithGoogle() {
   if (import.meta.env.DEV) { resetStudyFollowThroughSession(); resetProgressPilot(); }
   const result = Capacitor.getPlatform() === "android"

@@ -73,12 +73,16 @@ it("retains functional labels with the original picker palette and selected/disa
   expect(styleFor(".training-page .method-picker-actions button:disabled").opacity).toBe("0.4");
   expect(training).toMatch(/\.method-picker-name\s*\{[^}]*flex-wrap: wrap;/);
 });
-it("retains the original two/three-column desktop grids and single-column mobile layout", () => {
+it("uses two category columns with compact single-column rows and one mobile column", () => {
   expect(styleFor(".training-page .training-entry-options")["grid-template-columns"]).toBe("repeat(2, minmax(0, 1fr))");
-  expect(styleFor(".training-page .method-picker-grid")["grid-template-columns"]).toBe("repeat(3, minmax(0, 1fr))");
+  expect(styleFor(".training-page.method-picker-page .method-picker-groups")["grid-template-columns"]).toBe("repeat(2, minmax(0, 1fr))");
+  expect(styleFor(".training-page.method-picker-page .method-picker-grid")["grid-template-columns"]).toBe("minmax(0, 1fr)");
+  expect(styleFor(".training-page.method-picker-page .method-picker-groups", "(max-width: 850px)")["grid-template-columns"]).toBe("minmax(0, 1fr)");
   expect(styleFor(".training-page", "(max-width: 720px)").padding).toBe("calc(5.5rem + var(--training-mobile-gap)) var(--training-mobile-gutter) calc(5rem + env(safe-area-inset-bottom, 0px))");
   for (const selector of [".training-page .training-entry-options", ".training-page .method-picker-grid"])
     expect(styleFor(selector, "(max-width: 720px)")["grid-template-columns"]).toBe("minmax(0, 1fr)");
+  expect(styleFor(".training-page.method-picker-page .method-picker .method-picker-grid .method-picker-card")["min-height"]).toBe("58px");
+  expect(styleFor(".training-page.method-picker-page .method-picker-details[hidden]").display).toBe("none");
 });
 it("preserves readable cards in the owner-required slim internal scroll region, outside the action buttons", () => {
   expect(styleFor(".training-page .method-picker")).toMatchObject({ display: "flex", "flex-direction": "column", "max-height": "calc(100svh - 7rem)" });

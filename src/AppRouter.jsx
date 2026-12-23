@@ -27,7 +27,8 @@ import Assessment
   from "./quiz/Assessment";
 import ChooseMethods
   from "./quiz/ChooseMethods";
-const OwnerExperimentPreview = lazy(() => import("./pages/OwnerExperimentPreview"));
+const OwnerExperimentPreview = import.meta.env.DEV && !import.meta.env.PROD
+  ? lazy(() => import("./pages/OwnerExperimentPreview")) : null;
 import AndroidBackNavigation from "./components/AndroidBackNavigation";
 // Retired overnight pilot: retained only for explicit legacy development work.
 const PostSleepPage = import.meta.env.DEV
@@ -128,7 +129,7 @@ export function AppRoutes() {
         element={<ChooseMethods />}
       />
       <Route path="/training/post-sleep" element={<Navigate to="/training/choose" replace />} />
-      <Route path="/training/experiment-preview" element={<Suspense fallback={<p role="status">Loading private preview…</p>}><OwnerExperimentPreview /></Suspense>} />
+      {OwnerExperimentPreview && <Route path="/training/experiment-preview" element={<Suspense fallback={<p role="status">Loading local preview…</p>}><OwnerExperimentPreview /></Suspense>} />}
       {import.meta.env.DEV && import.meta.env.VITE_POST_SLEEP_PILOT === "local-only" && PostSleepPage && <Route path="/training/post-sleep/preview" element={<Suspense fallback={<p role="status">Loading legacy pilot…</p>}><PostSleepPage ownerPreview /></Suspense>} />}
       <Route
         path="/training/profile"

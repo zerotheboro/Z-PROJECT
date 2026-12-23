@@ -73,7 +73,7 @@ it("selects 5-MINUTE DELAY in the real Memory grid, uses normal allowance/startu
     <Route path="/training/assessment" element={<RegisteredLab />} />
   </Routes></MemoryRouter>);
   const card = within(screen.getByRole("region", { name: "memory" })).getByRole("checkbox", { name: /5-MINUTE DELAY/ });
-  expect(card.className).toBe("method-picker-card"); expect(card.parentElement?.className).toBe("method-picker-grid");
+  expect(card.className).toBe("method-picker-card"); expect(card.closest(".method-picker-grid")).not.toBeNull();
   expect(screen.queryByText(/POST-SLEEP|OWNER PREVIEW|No saved delayed check/)).toBeNull();
   fireEvent.click(card); expect(card.getAttribute("aria-checked")).toBe("true"); expect(screen.getByText("1 / 3 selected")).toBeTruthy();
   await act(async () => { click("Start training"); await Promise.resolve(); });

@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
 import { Link } from "react-router-dom";
 import NAV from "../HEADER/header";
-import { auth } from "../firebase";
 import EconomicsReadingPassage from "../quiz/economics9708/EconomicsReadingPassage";
 import { methodIntroductionData } from "../quiz/methodIntroductionData";
 import type { TrainingMethodId } from "../quiz/type";
@@ -13,6 +11,7 @@ import "./OwnerExperimentPreview.scss";
 type Check = { topic: PreviewTopic; phase: "initial" | "mini-1" | "mini-2" | "immediate" | "delayed" | "practice"; label: string; questions: PreviewQuestion[] };
 const days = [1, 2, 4, 6, 8, 10, 12, 15, 17, 19, 21];
 const draftKey = (uid: string) => `edulience-owner-research-draft:${uid}`;
+const localPreviewId = "local-development";
 
 function readChoice(uid: string): { group: "A" | "B"; day: number } {
   try {
@@ -45,8 +44,7 @@ function checks(journey: PreviewJourney, day: number): Check[] {
 }
 
 export default function OwnerExperimentPreview() {
-  const [uid, setUid] = useState<string | null>(null);
-  const [loadingAuth, setLoadingAuth] = useState(true);
+  const uid = localPreviewId;
   const [allowed, setAllowed] = useState(false);
   const [journey, setJourney] = useState<PreviewJourney | null>(null);
   const [choice, setChoice] = useState({ group: "A" as "A" | "B", day: 1 });
@@ -55,23 +53,18 @@ export default function OwnerExperimentPreview() {
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => onAuthStateChanged(auth, user => {
-    setUid(user && !user.isAnonymous ? user.uid : null);
-    setLoadingAuth(false);
-    setAllowed(false); setJourney(null); setSelected(null); setAnswers({}); setResult(null); setError(null);
-    if (user && !user.isAnonymous) setChoice(readChoice(user.uid));
-  }), []);
+  useEffect(() => { setChoice(readChoice(uid)); }, []);
   useEffect(() => {
     if (!uid) return;
     let current = true;
-    void ownerPreviewAccess(uid).then(() => { if (current) setAllowed(true); })
+    void ownerPreviewAccess().then(() => { if (current) setAllowed(true); })
       .catch(() => { if (current) setAllowed(false); });
     return () => { current = false; };
   }, [uid]);
   useEffect(() => {
     if (!uid || !allowed) return;
     let current = true;
-    void ownerPreviewJourney(uid, choice.group).then(data => {
+    void ownerPreviewJourney(choice.group).then(data => {
       if (!current) return;
       setJourney(data); setError(null);
       try {
@@ -112,15 +105,14 @@ export default function OwnerExperimentPreview() {
   const method = suggestedMethod && topic?.methods.includes(suggestedMethod)
     ? methodIntroductionData[suggestedMethod as TrainingMethodId] : null;
 
-  if (loadingAuth || !uid || !allowed || !journey) return <><NAV /><main className="training-page owner-experiment-preview">
-    <p role="status">{loadingAuth ? "Checking access…" : !uid ? "Sign in to Edulience to continue." :
-      !allowed ? "This page is unavailable for this account." : error ?? "Loading private preview…"}</p>
+  if (!allowed || !journey) return <><NAV /><main className="training-page owner-experiment-preview">
+    <p role="status">{error ?? (!allowed ? "Checking local preview…" : "Loading local preview…")}</p>
     <Link to="/training">Back to Training</Link>
   </main></>;
 
   return <><NAV /><main className="training-page owner-experiment-preview">
     <header className="owner-experiment-intro">
-      <p className="owner-experiment-kicker">PRIVATE OWNER PREVIEW · SYNTHETIC JOURNEY</p>
+      <p className="owner-experiment-kicker">LOCAL DEVELOPMENT PREVIEW · SYNTHETIC JOURNEY</p>
       <h1>21-day Economics experiment</h1>
       <p>Review the proposed student journey. These candidate assessments are not approved for enrollment or learning-gain claims. Nothing here changes Training, Learning Profile, credits, streaks, Premium or rewards.</p>
       <Link to="/training">Back to Training</Link>
@@ -161,7 +153,7 @@ export default function OwnerExperimentPreview() {
             checked={answers[question.id] === option} onChange={() => selectAnswer(question.id, option)} /> {option}</label>)}
         </fieldset>)}
         <button type="button" disabled={!uid || selected.questions.some(question => !answers[question.id])}
-          onClick={() => { if (uid) void ownerPreviewCheck(uid, selected.topic.id, selected.phase, answers)
+          onClick={() => { if (uid) void ownerPreviewCheck(selected.topic.id, selected.phase, answers)
             .then(score => { sessionStorage.removeItem(draftKey(uid)); setResult(`Preview only: ${score.correct}/${score.total} correct. No Training or Profile result was recorded.`); })
             .catch(() => setResult("The preview check could not be graded. No result was recorded.")); }}>Check answers in preview</button>
         {result && <p role="status">{result}</p>}

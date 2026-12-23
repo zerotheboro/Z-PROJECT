@@ -62,6 +62,22 @@ it("uses a complete stationary sentence with reduced motion",()=>{
   motion.matches=true;render(<HomeHeadline mascot="/existing-mascot.png"/>);tick(10000);
   expect(screen.getByText(words.join(" "))).toBeTruthy();expect(word()).toBeUndefined();expect(vi.getTimerCount()).toBe(0);
 });
+it("dips and returns each mobile word within its unchanged 500 ms slot",()=>{
+  render(<HomeHeadline mascot="/existing-mascot.png"/>);
+  const first=document.querySelector(".home-rsvp-word");
+  tick(500);
+  expect(document.querySelector(".home-rsvp-word")).not.toBe(first);
+  const sheet=parse(compile("src/components/HomeHeadline.scss").css);
+  let animation="", start="", middle="";
+  sheet.walkRules(rule=>{
+    if(rule.selector===".home-headline .home-rsvp-word") rule.walkDecls("animation",decl=>{animation=decl.value;});
+    if(rule.selector==="0%, 100%") rule.walkDecls("transform",decl=>{start=decl.value;});
+    if(rule.selector==="50%") rule.walkDecls("transform",decl=>{middle=decl.value;});
+  });
+  expect(animation).toContain("500ms");
+  expect(start).toBe("translateY(0)");
+  expect(middle).toBe("translateY(0.16em)");
+});
 it("reserves a fixed centered word slot and scales long words within narrow mobile content (CSS, not browser QA)",()=>{
   const sheet=parse(compile("src/components/HomeHeadline.scss").css),rules:Record<string,Record<string,string>>={};
   sheet.walkRules(rule=>{expect(rule.parent?.type).toBe("atrule");const declarations:Record<string,string>={};rule.walkDecls(d=>{declarations[d.prop]=d.value;});rules[rule.selector]=declarations;});

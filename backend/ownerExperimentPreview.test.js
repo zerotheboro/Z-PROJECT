@@ -53,10 +53,8 @@ describe("owner-only experiment walkthrough", () => {
       expect(response.status).toBe(404);
     } finally { await new Promise(resolve => server.close(resolve)); }
   });
-  it("uses the existing verified Firebase bearer token on the actual backend route", async () => {
+  it("does not mount preview endpoints on the normal backend", async () => {
     const app = createRecommendationApp({
-      ownerExperimentPreviewUid: "owner-preview",
-      ownerExperimentPreviewCatalog: source,
       verifyFirebaseToken: async token => token === "owner-token"
         ? { uid: "owner-preview", firebase: { sign_in_provider: "google.com" } }
         : token === "other-token" ? { uid: "other-user", firebase: { sign_in_provider: "google.com" } }
@@ -68,10 +66,9 @@ describe("owner-only experiment walkthrough", () => {
     const base = `http://127.0.0.1:${server.address().port}/api/experiment-preview`;
     try {
       const response = token => fetch(`${base}/access`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-      expect((await response()).status).toBe(401);
-      expect((await response("other-token")).status).toBe(404);
-      expect((await response("owner-token")).status).toBe(200);
-      expect((await fetch(`${base}/journey?group=B`, { headers: { Authorization: "Bearer other-token" } })).status).toBe(404);
+      expect((await response()).status).toBe(404);
+      expect((await response("owner-token")).status).toBe(404);
+      expect((await fetch(`${base}/journey?group=B`, { headers: { Authorization: "Bearer owner-token" } })).status).toBe(404);
     } finally { await new Promise(resolve => server.close(resolve)); }
   });
 });

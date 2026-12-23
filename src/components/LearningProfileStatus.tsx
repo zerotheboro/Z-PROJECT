@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   useUserProfile
 } from "../hooks/useUserProfile";
@@ -6,23 +7,31 @@ type Props = {
   onStartAssessment: () => void;
   onViewProfile: () => void;
   onLogin: () => void;
+  onAvailability?: (availability: "loading" | "guest" | "no-profile" | "profile") => void;
 };
 
 import {
+    getSignInErrorMessage,
     loginWithGoogle
 } from "../services/auth";
 
 function LearningProfileStatus({
   onStartAssessment,
   onViewProfile,
-  onLogin
+  onLogin,
+  onAvailability
 }: Props) {
+  const [loginError, setLoginError] = useState("");
 
   const {
     user,
     learningProfile,
     loading
   } = useUserProfile();
+
+  useEffect(() => {
+    onAvailability?.(loading ? "loading" : !user ? "guest" : learningProfile ? "profile" : "no-profile");
+  }, [loading, user, learningProfile, onAvailability]);
 
 
   // Firebase is still checking login/profile
@@ -53,7 +62,7 @@ function LearningProfileStatus({
           type="button"
           className="nav-sign-in"
           onClick={async () => {
-
+              setLoginError("");
               try {
 
                   const user =
@@ -66,7 +75,7 @@ function LearningProfileStatus({
                   );
 
               } catch (error) {
-
+                  setLoginError(getSignInErrorMessage(error));
                   console.error(
                       "Login failed:",
                       error
@@ -77,6 +86,7 @@ function LearningProfileStatus({
       >
           Sign in
       </button>
+      {loginError && <p role="alert">{loginError}</p>}
 
       </section>
     );
